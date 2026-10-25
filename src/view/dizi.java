@@ -1,12 +1,12 @@
 package src.view;
 
-class dizi extends icerik {
+class Dizi extends icerik {
     int toplamBolumSayisi;
     int sezonSayisi;
     int izlenenBolumSayisi;
     int bolumBasiSure;
 
-    dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int toplamBolumSayisi,
+    Dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int toplamBolumSayisi,
             int sezonSayisi, int izlenenBolumSayisi) {
         super(id, sure, ad, tur, izlemeDurumu);
         this.bolumBasiSure = bolumBasiSure;

@@ -1,7 +1,7 @@
 package src.view;
 
-class film extends icerik {
-    film(int id, int sure, String ad, String tur) {
+class Film extends icerik {
+    Film(int id, int sure, String ad, String tur) {
         super(id, sure, ad, tur, tur);
     }
 

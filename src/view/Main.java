@@ -5,7 +5,7 @@ public class Main {
         // Main metodu testi + Arayüz tamamladığında bunlar silinip farklı doldurulacak
 
         // Film Nesnesinin Deneme Testi
-        film f1 = new film(11012, 154, "The Batman", "Aksiyon");
+        Film f1 = new Film(11012, 154, "The Batman", "Aksiyon");
         System.out.println("---------Film Sınıfı Deneme---------");
         System.out.println("Film Adi: " + f1.getad());
         System.out.println("Film Süresi " + f1.getsure() + " DK");
@@ -16,7 +16,7 @@ public class Main {
         System.out.println("");
 
         // Dizi Nesnesinin Deneme Testi
-        dizi d1 = new dizi(10002, 45, "Ömer Usta", "Dram", "İzleniyor", 45, 8, 49, 100);
+        Dizi d1 = new Dizi(10002, 45, "Mahmut Usta", "Dram", "İzleniyor", 45, 8, 49, 100);
         System.out.println("---------Dizi Sınıfı Deneme---------");
         System.out.println("Dizi Adi: " + d1.getad());
         System.out.println("Bölüm süresi " + d1.getsure() + " DK");
