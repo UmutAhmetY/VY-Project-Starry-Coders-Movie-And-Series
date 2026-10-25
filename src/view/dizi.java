@@ -1,18 +1,25 @@
 package src.view;
 
-class Dizi extends icerik {
+class dizi extends icerik {
     int toplamBolumSayisi;
     int sezonSayisi;
     int izlenenBolumSayisi;
     int bolumBasiSure;
 
-    Dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int toplamBolumSayisi,
+    // Dizi constructor
+    dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int toplamBolumSayisi,
             int sezonSayisi, int izlenenBolumSayisi) {
         super(id, sure, ad, tur, izlemeDurumu);
         this.bolumBasiSure = bolumBasiSure;
         this.toplamBolumSayisi = toplamBolumSayisi;
         this.sezonSayisi = sezonSayisi;
-        this.izlenenBolumSayisi = izlenenBolumSayisi;
+        this.izlenenBolumSayisi = 0;
+    }
+
+    void izlenenBolumArttir() {
+        if (izlenenBolumSayisi < toplamBolumSayisi) {
+            izlenenBolumSayisi++;
+        }
     }
 
     int gettoplamBolumSayisi() {
