@@ -1,62 +1,52 @@
 package src.view;
 
-class dizi extends icerik {
-    int toplamBolumSayisi;
-    int sezonSayisi;
-    int izlenenBolumSayisi;
-    int bolumBasiSure;
+public class Dizi extends Icerik {
+    private int izlenenBolumSayisi;
+    private int toplamBolumSayisi;
+    private int bolumBasiSure;
 
-    // Dizi constructor
-    dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int toplamBolumSayisi,
-            int sezonSayisi, int izlenenBolumSayisi) {
+    // Constructor
+    public Dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int izlenenBolumSayisi, int toplamBolumSayisi, int i) {
         super(id, sure, ad, tur, izlemeDurumu);
         this.bolumBasiSure = bolumBasiSure;
+        this.izlenenBolumSayisi = izlenenBolumSayisi;
         this.toplamBolumSayisi = toplamBolumSayisi;
-        this.sezonSayisi = sezonSayisi;
-        this.izlenenBolumSayisi = 0;
     }
 
-    void izlenenBolumArttir() {
+    @Override
+    public double tamamlanmaOraniHesapla() {
+        if (toplamBolumSayisi == 0) return 0.0;
+        return ((double) izlenenBolumSayisi / toplamBolumSayisi) * 100.0;
+    }
+
+    public void izlenenBolumArttir() {
         if (izlenenBolumSayisi < toplamBolumSayisi) {
             izlenenBolumSayisi++;
         }
     }
 
-    int gettoplamBolumSayisi() {
-        return toplamBolumSayisi;
-    }
-
-    void settoplamBolumSayisi(int toplamBolumSayisi) {
-        this.toplamBolumSayisi = toplamBolumSayisi;
-    }
-
-    int getbolumBasiSure() {
-        return bolumBasiSure;
-    }
-
-    void setbolumBasiSure(int bolumBasiSure) {
-        this.bolumBasiSure = bolumBasiSure;
-    }
-
-    int sezonSayisi() {
-        return sezonSayisi;
-    }
-
-    void sezonSayisi(int sezonSayisi) {
-        this.sezonSayisi = sezonSayisi;
-    }
-
-    int getizlenenBolumSayisi() {
+    // Getter ve Setter Metotları (Harf büyüklüklerine dikkat)
+    public int getIzlenenBolumSayisi() {
         return izlenenBolumSayisi;
     }
 
-    void setizlenenBolumSayisi(int izlenenBolumSayisi) {
+    public void setIzlenenBolumSayisi(int izlenenBolumSayisi) {
         this.izlenenBolumSayisi = izlenenBolumSayisi;
     }
 
-    // 3 Bölüm izlendi / Toplam bölümler 10 = 3/10 = 0.3 * 100 => %30 İzlendi
-    @Override
-    public double tamamlanmaOraniHesapla() {
-        return ((double) izlenenBolumSayisi / toplamBolumSayisi) * 100;
+    public int getToplamBolumSayisi() {
+        return toplamBolumSayisi;
+    }
+
+    public void setToplamBolumSayisi(int toplamBolumSayisi) {
+        this.toplamBolumSayisi = toplamBolumSayisi;
+    }
+
+    public int getBolumBasiSure() {
+        return bolumBasiSure;
+    }
+
+    public void setBolumBasiSure(int bolumBasiSure) {
+        this.bolumBasiSure = bolumBasiSure;
     }
 }

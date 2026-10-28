@@ -1,60 +1,63 @@
 package src.view;
 
-abstract class icerik {
+public abstract class Icerik {
     protected int id;
     protected int sure;
     protected String ad;
     protected String tur;
     protected String izlemeDurumu;
 
-    icerik(int id, int sure, String ad, String tur, String izlemeDurumu) {
+    public Icerik(int id, int sure, String ad, String tur, String izlemeDurumu) {
         this.id = id;
         this.sure = sure;
         this.ad = ad;
         this.tur = tur;
         this.izlemeDurumu = izlemeDurumu;
+    }
+
+    public Icerik(int id, int sure, String ad, String tur) {
+        this(id, sure, ad, tur, "İzlenmedi");
     }
 
     public abstract double tamamlanmaOraniHesapla();
 
-    int getid() {
+    public int getId() {
         return id;
     }
 
-    void setid(int id) {
+    public void setId(int id) {
         this.id = id;
     }
 
-    int getsure() {
+    public int getSure() {
         return sure;
     }
 
-    void setsure(int sure) {
+    public void setSure(int sure) {
         this.sure = sure;
     }
 
-    String getad() {
+    public String getAd() {
         return ad;
     }
 
-    void setad(String ad) {
+    public void setAd(String ad) {
         this.ad = ad;
     }
 
-    String gettur() {
+    public String getTur() {
         return tur;
     }
 
-    void settur(String tur) {
+    public void setTur(String tur) {
         this.tur = tur;
     }
 
-    String getizlemeDurumu() {
+    public String getIzlemeDurumu() {
         return izlemeDurumu;
     }
 
-    void setizlemeDurumu(String izlemeDurumu) {
+    public void setIzlemeDurumu(String izlemeDurumu) {
         this.izlemeDurumu = izlemeDurumu;
     }
-
 }
