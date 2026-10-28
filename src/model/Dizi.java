@@ -1,4 +1,4 @@
-package src.view;
+package model;
 
 public class Dizi extends Icerik {
     private int izlenenBolumSayisi;

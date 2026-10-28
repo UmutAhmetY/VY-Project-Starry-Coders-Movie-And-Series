@@ -1,4 +1,4 @@
-package src.view;
+package model;
 
 public abstract class Icerik {
     protected int id;

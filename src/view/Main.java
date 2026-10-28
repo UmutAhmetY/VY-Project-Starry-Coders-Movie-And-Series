@@ -1,4 +1,8 @@
-package src.view;
+package view;
+
+import model.Dizi;
+import model.Film;
+import model.Icerik;
 
 public class Main {
     public static void main(String[] args) {

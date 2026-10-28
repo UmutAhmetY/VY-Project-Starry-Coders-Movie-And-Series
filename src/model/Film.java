@@ -1,8 +1,8 @@
-package src.view;
+package model;
 
-class Film extends Icerik {
+public class Film extends Icerik {
 
-    Film(int id, int sure, String ad, String tur) {
+    public Film(int id, int sure, String ad, String tur) {
         super(id, sure, ad, tur, tur);
     }
 
