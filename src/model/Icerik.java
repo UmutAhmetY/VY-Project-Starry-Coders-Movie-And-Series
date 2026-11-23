@@ -5,7 +5,7 @@ public abstract class Icerik {
     protected int sure;
     protected String ad;
     protected String tur;
-    protected String izlemeDurumu;
+    protected String izlemeDurumu; //private/protected final araştır
 
     public Icerik(int id, int sure, String ad, String tur, String izlemeDurumu) {
         this.id = id;
