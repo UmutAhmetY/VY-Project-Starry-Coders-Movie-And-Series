@@ -31,8 +31,7 @@ public class IzlemePlani {
         
         for (int i = 0; i < elemanSayisi; i++) {
 
-            if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd())
-                    && icerikListesi[i].getClass() == icerik.getClass()) {
+            if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd()) && icerikListesi[i].getClass() == icerik.getClass()) {
 
                 return false;
             }
@@ -91,13 +90,11 @@ for (int i = 0; i< elemanSayisi;i++){
 }
 
 
-public void bolumIlerlemKaydet(int id, int yeniBolum) {
+public void bolumIlerlemeKaydet(int id, int yeniBolum) {
 
 for (int i = 0; i < elemanSayisi; i++) {
 
-        if (icerikListesi[i].getId() == id && icerikListesi[i] instanceof Dizi) {
-
-            Dizi dizi = (Dizi) icerikListesi[i];
+        if (icerikListesi[i].getId() == id && icerikListesi[i] instanceof Dizi dizi) {
 
 if (izlenenBolum >= 0 && izlenenBolum <= dizi.getToplamBolumSayisi()) {
         dizi.setIzlenenBolumSayisi(izlenenBolum);
@@ -209,10 +206,7 @@ return bulunanIcerikler;
     
     private void kapasiteArttir() {
 
-        int yeniKapasite = icerikListesi.length * 2;
-
-       
-        Icerik[] yeniDizi = new Icerik[yeniKapasite];
+    Icerik[] yeniDizi = new Icerik[icerikListesi.length * 2];
 
        
         for (int i = 0; i < elemanSayisi; i++) {
