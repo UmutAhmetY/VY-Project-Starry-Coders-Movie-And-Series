@@ -96,15 +96,15 @@ public void bolumIlerlemeKaydet(int id, int izlenenBolum) {
 
     for (int i = 0; i < elemanSayisi; i++) {
 
-        if (icerikListesi[i].getId() == id
+        if (icerikListesi[i].getId() == id                   //burada hem istediğimiz içerik mi ve dizi olup olmadığını kontrol ediyoruz.
                 && icerikListesi[i] instanceof Dizi) {
 
             Dizi dizi = (Dizi) icerikListesi[i];
 
-            if (izlenenBolum >= 0
+            if (izlenenBolum >= 0                   //burda izlenen bölüm değişkenimizi 0 dan küçük ve toplam bölümden az olduğundan emin oluyoruz.
                     && izlenenBolum <= dizi.getToplamBolumSayisi()) {
 
-                dizi.setIzlenenBolumSayisi(izlenenBolum);
+                dizi.setIzlenenBolumSayisi(izlenenBolum); //izlenen bölümü güncelliyoruz.
 
                 return;
             }
@@ -118,35 +118,35 @@ public void bolumIlerlemeKaydet(int id, int izlenenBolum) {
 public Icerik[] sorgula(String kelime) {
 
     if (kelime == null) {
-        return new Icerik[0];
+        return new Icerik[0];  //kelime yazılmazsa boş dizi döndür.
     }
-int bulunanElemanSayisi = 0;
+int bulunanElemanSayisi = 0;  // sayaç ekliyoruz
 
 
 
 for(int i = 0; i < elemanSayisi; i++){
 
-    if (icerikListesi[i].getAd().toLowerCase().contains(kelime.toLowerCase())) {
+    if (icerikListesi[i].getAd().toLowerCase().contains(kelime.toLowerCase())) {  // eğer isim eşleşiyorsa sayaç arttırıyoruz.
         bulunanElemanSayisi++;
     }
 }
-Icerik[] bulunanIcerikler = new Icerik[bulunanElemanSayisi];
+Icerik[] bulunanIcerikler = new Icerik[bulunanElemanSayisi]; // bulunan eleman sayısı kadar yeni bir dizi oluşturuyoruz.
 
 
 int indeks = 0;
 
 for (int i = 0; i < elemanSayisi; i++) {
 
-    if (icerikListesi[i].getAd().toLowerCase().contains(kelime.toLowerCase())) {
+    if (icerikListesi[i].getAd().toLowerCase().contains(kelime.toLowerCase())) { //eşleşen içerikleri yeni diziye ekliyoruz.
 
         bulunanIcerikler[indeks] = icerikListesi[i];
         indeks++;
 
     }
-return bulunanIcerikler;
+
 
 }
-
+        return bulunanIcerikler; // Oluşturduğumuz diziyi return ediyoruz.
 
 }
 
