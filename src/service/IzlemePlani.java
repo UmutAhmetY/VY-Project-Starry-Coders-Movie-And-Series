@@ -31,8 +31,7 @@ public class IzlemePlani {
         
         for (int i = 0; i < elemanSayisi; i++) {
 
-            if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd())
-                    && icerikListesi[i].getClass() == icerik.getClass()) {
+            if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd()) && icerikListesi[i].getClass() == icerik.getClass()) {
 
                 return false;
             }
@@ -208,10 +207,7 @@ for (int i = 0; i < elemanSayisi; i++) {
     
     private void kapasiteArttir() {
 
-        int yeniKapasite = icerikListesi.length * 2;
-
-       
-        Icerik[] yeniDizi = new Icerik[yeniKapasite];
+    Icerik[] yeniDizi = new Icerik[icerikListesi.length * 2];
 
        
         for (int i = 0; i < elemanSayisi; i++) {

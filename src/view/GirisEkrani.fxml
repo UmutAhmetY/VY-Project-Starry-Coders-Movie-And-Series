@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane fx:id="anaStackPane" alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #1a1300;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.GirisController">
+   <children>
+      <AnchorPane fx:id="anaAnchorPane" maxHeight="720.0" maxWidth="1280.0" minHeight="720.0" minWidth="1280.0" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #1a1300;">
+         <children>
+            <BorderPane prefHeight="720.0" prefWidth="1280.0" AnchorPane.bottomAnchor="10.0" AnchorPane.topAnchor="10.0">
+               <top>
+                  <HBox fx:id="ustSeritHBox" prefHeight="191.0" prefWidth="1457.0" spacing="13.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/breaking_bad.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/12_maymun.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/prison_break.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/the_office.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/inception.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/breaking_bad.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/12_maymun.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/prison_break.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/the_office.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/inception.jpg" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+               </top>
+               <bottom>
+                  <HBox fx:id="altSeritHBox" prefHeight="100.0" prefWidth="1280.0" spacing="13.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/stranger_things.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/interstellar.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="325.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/fight_club.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="320.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/godfather.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="305.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/esaretin_bedeli.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/stranger_things.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/interstellar.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="325.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/fight_club.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="320.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/godfather.jpg" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="191.0" fitWidth="305.0" opacity="0.4" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/esaretin_bedeli.jpg" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+               </bottom>
+            </BorderPane>
+            <VBox prefHeight="298.0" prefWidth="1260.0" style="-fx-background-color: rgba(18, 18, 18, 0.88); -fx-background-radius: 15; -fx-border-color: #d4af37; -fx-border-radius: 15; -fx-border-width: 1.5px;" translateY="210.0" AnchorPane.leftAnchor="10.0">
+               <children>
+                  <Label alignment="TOP_CENTER" contentDisplay="CENTER" style="-fx-text-fill: #ffffff;" text="Giriş Yap">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="580.0" top="15.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label style="-fx-text-fill: #ffffff;" text="Kullanıcı Adı">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="575.0" top="15.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="kullaniciAdiTextField" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #d4af37; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
+                     <VBox.margin>
+                        <Insets left="480.0" right="480.0" top="5.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Label style="-fx-text-fill: #ffffff;" text="Şifre">
+                     <VBox.margin>
+                        <Insets left="610.0" top="15.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="sifrePasswordField" prefHeight="26.0" prefWidth="1079.0" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #d4af37; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
+                     <VBox.margin>
+                        <Insets left="480.0" right="480.0" top="5.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </PasswordField>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <Button fx:id="girisYapBtn" mnemonicParsing="false" scaleX="1.3" scaleY="1.3" style="-fx-background-color: #d4af37; -fx-text-fill: #121212; -fx-background-radius: 15; -fx-padding: 8 20 8 20;" text="Giriş Yap">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="kayitOlBtn" mnemonicParsing="false" scaleX="1.3" scaleY="1.3" style="-fx-background-color: #d4af37; -fx-text-fill: #121212; -fx-background-radius: 15; -fx-padding: 8 20 8 20;" text="Kayıt Ol">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>
