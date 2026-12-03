@@ -73,7 +73,7 @@ public class IzlemePlani {
     return false;
 }
 
-public void icerikGuncelle(int id, Icerik yeniIcerik) {
+public void icerikGuncelle(int id, String yeniDurum) {
 
 for (int i = 0; i< elemanSayisi;i++){
 
@@ -91,30 +91,29 @@ for (int i = 0; i< elemanSayisi;i++){
 }
 
 
-public void bolumIlerlemKaydet(int id, int yeniBolum) {
 
-for (int i = 0; i < elemanSayisi; i++) {
+public void bolumIlerlemeKaydet(int id, int izlenenBolum) {
 
-        if (icerikListesi[i].getId() == id && icerikListesi[i] instanceof Dizi) {
+    for (int i = 0; i < elemanSayisi; i++) {
+
+        if (icerikListesi[i].getId() == id
+                && icerikListesi[i] instanceof Dizi) {
 
             Dizi dizi = (Dizi) icerikListesi[i];
 
-if (izlenenBolum >= 0 && izlenenBolum <= dizi.getToplamBolumSayisi()) {
-        dizi.setIzlenenBolumSayisi(izlenenBolum);
-        return;
-}
+            if (izlenenBolum >= 0
+                    && izlenenBolum <= dizi.getToplamBolumSayisi()) {
 
+                dizi.setIzlenenBolumSayisi(izlenenBolum);
 
-            dizi.setIzlenenBolum(yeniBolum);
+                return;
+            }
 
             return;
         }
     }
-
-
-
-
 }
+
 
 public Icerik[] sorgula(String kelime) {
 
