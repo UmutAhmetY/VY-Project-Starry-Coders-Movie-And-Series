@@ -182,6 +182,7 @@
                               <Font name="System Bold" size="12.0" />
                            </font>
                         </Button>
+                        <Button fx:id="kayitBilgileri" managed= "false" visible="false" mnemonicParsing="false" text="Button" />
                      </children>
                      <VBox.margin>
                         <Insets top="-10.0" />

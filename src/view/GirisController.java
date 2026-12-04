@@ -40,6 +40,7 @@ public class GirisController {
     @FXML private Button hesapOlusturBtn;
     @FXML private HBox bildirimHBox;
     @FXML private PasswordField sifreDogrulamaPasswordField;
+    @FXML private Button kayitBilgileriBtn;
 
 
     public void initialize() {
@@ -125,6 +126,8 @@ public class GirisController {
         kayitOlBtn.setManaged(false);
         hesapOlusturBtn.setVisible(true);
         hesapOlusturBtn.setManaged(true);
+        kayitBilgileriBtn.setVisible(true);
+        kayitBilgileriBtn.setManaged(true);
     }
 
     @FXML
@@ -144,6 +147,8 @@ public class GirisController {
             kayitOlBtn.setManaged(true);
             hesapOlusturBtn.setVisible(false);
             hesapOlusturBtn.setManaged(false);
+            sifreDogrulamaPasswordField.setVisible(false);
+            sifreDogrulamaPasswordField.setManaged(false);
             girisEkraniAnaLabel.setText("Giriş Yap");
         }
         else {
@@ -179,6 +184,7 @@ public class GirisController {
         animasyon.setOnFinished(e -> {bildirimHBox.setManaged(false);basariBildirimiLabel.setVisible(false);});
 
     }
+
 
     
 

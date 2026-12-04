@@ -30,7 +30,7 @@ public abstract class Kullanici {
     }
 
     public boolean setKullaniciAdi(String kullaniciAdi) {
-        if (kullaniciAdi.trim().length() < 4 || kullaniciAdi == null || kullaniciAdi.trim().length() > 15)
+        if (kullaniciAdi.contains(" ") || kullaniciAdi.trim().length() < 4 || kullaniciAdi == null || kullaniciAdi.trim().length() > 15)
             return false;
         this.kullaniciAdi = kullaniciAdi.trim();
         return true;

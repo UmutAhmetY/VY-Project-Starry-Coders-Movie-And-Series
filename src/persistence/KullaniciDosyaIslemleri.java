@@ -4,6 +4,7 @@ import model.Kullanici;
 import model.Admin;
 import model.NormalKullanici;
 import java.io.*;
+import java.util.Locale;
 
 public class KullaniciDosyaIslemleri {
     private static final String DOSYA_YOLU = "kullanicilar.txt";
@@ -16,7 +17,7 @@ public class KullaniciDosyaIslemleri {
                 rol = "ADMIN";
             else
                 rol = "NORMAL";
-            yazici.write(rol+";"+kullanici.getKullaniciAdi()+";"+kullanici.getSifre());
+            yazici.write(rol+";"+kullanici.getKullaniciAdi().trim().toLowerCase(Locale.ENGLISH)+";"+kullanici.getSifre());
             yazici.newLine();
 
         } catch (IOException e) {
@@ -29,7 +30,7 @@ public class KullaniciDosyaIslemleri {
 
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(DOSYA_YOLU, true))){
             String rol = "NORMAL";
-            yazici.write(rol+";"+kullaniciAdi+";"+sifre);
+            yazici.write(rol+";"+kullaniciAdi.trim().toLowerCase(Locale.ENGLISH)+";"+sifre);
             yazici.newLine();
             return true;
         } catch (IOException e) {
@@ -89,6 +90,35 @@ public class KullaniciDosyaIslemleri {
         }
 
         return sonucDizisi;
+    }
+
+
+    public boolean buKullaniciAdindaBiriVarMi(String kullaniciAdi) {
+        File dosya = new File(DOSYA_YOLU);
+        if (!(dosya.exists()))
+            return false;
+
+        try (BufferedReader okuyucu = new BufferedReader(new FileReader(dosya))) {
+
+
+            
+            String satir;
+            while ((satir = okuyucu.readLine()) != null) {
+                if (satir.trim().isEmpty())
+                    continue;
+
+                String[] ayrik = satir.split(";");
+                String ad = ayrik[1];
+                if (!(ad.equals(kullaniciAdi)))
+                    continue;
+
+                return true;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 
 }
