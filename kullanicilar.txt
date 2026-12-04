@@ -2,3 +2,6 @@ NORMAL;hasanadar;yakut
 NORMAL;hasanaadr;yaakt
 NORMAL;hasanadr;yakut
 NORMAL;hasanadar;yakut
+NORMAL;hasanadrar;vanımaadar
+NORMAL;mahmut_tumo;124382gvb828
+NORMAL;goksuvrl123;goksunger277

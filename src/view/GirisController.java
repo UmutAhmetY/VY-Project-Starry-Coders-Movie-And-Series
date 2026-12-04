@@ -39,6 +39,7 @@ public class GirisController {
     @FXML private Label girisEkraniAnaLabel;
     @FXML private Button hesapOlusturBtn;
     @FXML private HBox bildirimHBox;
+    @FXML private PasswordField sifreDogrulamaPasswordField;
 
 
     public void initialize() {
@@ -114,6 +115,10 @@ public class GirisController {
     @FXML
     private void kayıtOlTiklandi() {
         girisEkraniAnaLabel.setText(" Kayıt Ol");
+        kullaniciAdiTextField.clear();
+        sifrePasswordField.clear();
+        sifreDogrulamaPasswordField.setManaged(true);
+
         girisYapBtn.setVisible(false);
         girisYapBtn.setManaged(false);
         kayitOlBtn.setVisible(false);
@@ -126,7 +131,7 @@ public class GirisController {
     private void hesapOlusturTiklandi() {
         
 
-        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setKullaniciAdi(sifrePasswordField.getText()) == true) {
+        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setKullaniciAdi(sifrePasswordField.getText()) == true && sifreDogrulamaPasswordField.getText().equals(sifrePasswordField.getText())) {
             KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(kullaniciAdiTextField.getText(), sifrePasswordField.getText());
 
             bildirimGoster("Hesap Oluşturma Başarılı!", "#2ecc71");
@@ -145,6 +150,7 @@ public class GirisController {
             bildirimGoster("Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı İnceleyin.", "#d24133;");
             kullaniciAdiTextField.clear();
             sifrePasswordField.clear();
+            sifreDogrulamaPasswordField.clear();
         }
     }
 

@@ -132,7 +132,7 @@
                   </HBox>
                </bottom>
             </BorderPane>
-            <VBox prefHeight="298.0" prefWidth="1260.0" style="-fx-background-color: rgba(18, 18, 18, 0.88); -fx-background-radius: 15; -fx-border-color: #d4af37; -fx-border-radius: 15; -fx-border-width: 1.5px;" translateY="210.0" AnchorPane.leftAnchor="10.0">
+            <VBox prefHeight="298.0" prefWidth="1260.0" spacing="15.0" style="-fx-background-color: rgba(18, 18, 18, 0.88); -fx-background-radius: 15; -fx-border-color: #d4af37; -fx-border-radius: 15; -fx-border-width: 1.5px;" translateY="210.0" AnchorPane.leftAnchor="10.0">
                <children>
                   <Label fx:id="girisEkraniAnaLabel" alignment="TOP_CENTER" contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" style="-fx-text-fill: #ffffff;" text="Giriş Yap">
                      <font>
@@ -142,38 +142,29 @@
                         <Insets left="580.0" top="15.0" />
                      </VBox.margin>
                   </Label>
-                  <Label style="-fx-text-fill: #ffffff;" text="Kullanıcı Adı">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
+                  <TextField fx:id="kullaniciAdiTextField" promptText="Kullanıcı Adı" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #d4af37; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
                      <VBox.margin>
-                        <Insets left="575.0" top="15.0" />
-                     </VBox.margin>
-                  </Label>
-                  <TextField fx:id="kullaniciAdiTextField" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #d4af37; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
-                     <VBox.margin>
-                        <Insets left="480.0" right="480.0" top="5.0" />
+                        <Insets left="480.0" right="480.0" top="-2.0" />
                      </VBox.margin>
                      <font>
                         <Font size="15.0" />
                      </font>
                   </TextField>
-                  <Label style="-fx-text-fill: #ffffff;" text="Şifre">
+                  <PasswordField fx:id="sifrePasswordField" prefHeight="26.0" prefWidth="1079.0" promptText="Şifre" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #d4af37; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
                      <VBox.margin>
-                        <Insets left="610.0" top="15.0" />
-                     </VBox.margin>
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Label>
-                  <PasswordField fx:id="sifrePasswordField" prefHeight="26.0" prefWidth="1079.0" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #d4af37; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
-                     <VBox.margin>
-                        <Insets left="480.0" right="480.0" top="5.0" />
+                        <Insets left="480.0" right="480.0" top="15.0" />
                      </VBox.margin>
                      <font>
                         <Font size="15.0" />
                      </font>
                   </PasswordField>
+                  <PasswordField fx:id="sifreDogrulamaPasswordField" managed="false" prefHeight="26.0" prefWidth="1079.0" promptText="Şifre Tekrarı" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #d4af37; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
+                     <VBox.margin>
+                        <Insets left="480.0" right="480.0" top="15.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="15.0" />
+                     </font></PasswordField>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0">
                      <children>
                         <Button fx:id="girisYapBtn" mnemonicParsing="false" onAction="#girisYapTiklandi" scaleX="1.3" scaleY="1.3" style="-fx-background-color: #d4af37; -fx-text-fill: #121212; -fx-background-radius: 15; -fx-padding: 8 20 8 20;" text="Giriş Yap">
@@ -193,7 +184,7 @@
                         </Button>
                      </children>
                      <VBox.margin>
-                        <Insets />
+                        <Insets top="-10.0" />
                      </VBox.margin>
                   </HBox>
                </children>

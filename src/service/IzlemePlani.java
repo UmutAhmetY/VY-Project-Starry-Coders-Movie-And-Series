@@ -200,7 +200,7 @@ for (int i = 0; i < elemanSayisi; i++) {
             System.out.println("Sure: " + icerikListesi[i].getSure());
             System.out.println("Izleme Durumu: " + icerikListesi[i].getIzlemeDurumu());
 
-            System.out.println("--------------------");
+            System.out.println("-------------------");
         }
     }
 
