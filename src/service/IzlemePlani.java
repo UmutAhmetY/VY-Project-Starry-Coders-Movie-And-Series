@@ -66,8 +66,8 @@ public class IzlemePlani {
 
     public void icerikGuncelle(int id, String yeniDurum) {
 
-        for (int i = 0; i < elemanSayisi; i++) {
-
+        for (int i = 0; i < elemanSayisi; i++) {        // tüm icerik listesini dolaşıyoruz ve aradığımız içerikse izleme durumunu
+                                                        // değişiyoruz
             if (icerikListesi[i].getId() == id) {
 
                 icerikListesi[i].setIzlemeDurumu(yeniDurum);
@@ -137,21 +137,59 @@ public class IzlemePlani {
 
     }
 
-    public void sırala(String kriter) {
+    
+private int karsilastir(Icerik birinci, Icerik ikinci, String kriter) {
 
-        for (int i = 1; i < elemanSayisi; i++) {
-
-            Icerik secilen = icerikListesi[i];
-            int j = i - 1;
-            while (j >= 0 && icerikListesi[j].getSure() > secilen.getSure()) {
-                icerikListesi[j + 1] = icerikListesi[j];
-                j--;
-            }
-
-            icerikListesi[j + 1] = secilen;
-
-        }
+    if ("süre".equalsIgnoreCase(kriter)) {
+        return Integer.compare(birinci.getSure(), ikinci.getSure());
     }
+
+    if ("ad".equalsIgnoreCase(kriter)) {
+        return birinci.getAd().compareToIgnoreCase(ikinci.getAd());
+    }
+
+    if ("tamamlanma".equalsIgnoreCase(kriter)) {
+        return Double.compare(
+            birinci.tamamlanmaOraniHesapla(),
+            ikinci.tamamlanmaOraniHesapla()
+        );
+    }
+
+    throw new IllegalArgumentException("Gecersiz siralama kriteri");
+}
+
+
+
+
+    
+public void sirala(String kriter) {
+
+    if (kriter == null ||
+        (!"ad".equalsIgnoreCase(kriter) &&
+         !"sure".equalsIgnoreCase(kriter) &&
+         !"tamamlanma".equalsIgnoreCase(kriter))) {
+
+        throw new IllegalArgumentException("Gecersiz siralama kriteri");
+    }
+
+    for (int i = 1; i < elemanSayisi; i++) {
+
+        Icerik secilen = icerikListesi[i];
+
+        int j = i - 1;
+
+        while (j >= 0 &&
+               karsilastir(icerikListesi[j], secilen, kriter) > 0) {
+
+            icerikListesi[j + 1] = icerikListesi[j];
+
+            j--;
+        }
+
+        icerikListesi[j + 1] = secilen;
+    }
+}
+
 
     public void planiListele() {
 
@@ -187,5 +225,25 @@ public class IzlemePlani {
 
         icerikListesi = yeniDizi;
     }
+
+
+public Icerik[] getAktifIcerikler() {
+
+    Icerik[] aktifIcerikler = new Icerik[elemanSayisi];
+
+    for (int i = 0; i < elemanSayisi; i++) {
+        aktifIcerikler[i] = icerikListesi[i];
+    }
+
+    return aktifIcerikler;
+}
+
+
+
+
+
+
+
+
 
 }
