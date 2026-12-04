@@ -9,6 +9,10 @@ import java.util.Locale;
 public class KullaniciDosyaIslemleri {
     private static final String DOSYA_YOLU = "kullanicilar.txt";
 
+    public static String getDOSYA_YOLU() {
+        return DOSYA_YOLU;
+    }
+
     public static void txtDosyasinaKullaniciKaydet(Kullanici kullanici) {
 
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(DOSYA_YOLU, true))){
@@ -93,10 +97,10 @@ public class KullaniciDosyaIslemleri {
     }
 
 
-    public boolean buKullaniciAdindaBiriVarMi(String kullaniciAdi) {
+    public static boolean buKullaniciAdindaBiriVarMi(String kullaniciAdi) {
         File dosya = new File(DOSYA_YOLU);
         if (!(dosya.exists()))
-            return false;
+            return true; //dosya olmadığı için true demek zorundayız.
 
         try (BufferedReader okuyucu = new BufferedReader(new FileReader(dosya))) {
 

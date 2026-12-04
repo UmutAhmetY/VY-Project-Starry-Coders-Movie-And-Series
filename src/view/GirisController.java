@@ -1,22 +1,36 @@
 package view;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
 import javafx.animation.PauseTransition;
 import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.AudioClip;
 import javafx.scene.transform.Scale;
+import javafx.stage.Stage;
 import javafx.util.Duration;
+import model.Admin;
+import model.Kullanici;
 import model.NormalKullanici;
 import persistence.KullaniciDosyaIslemleri;
 
@@ -41,11 +55,34 @@ public class GirisController {
     @FXML private HBox bildirimHBox;
     @FXML private PasswordField sifreDogrulamaPasswordField;
     @FXML private Button kayitBilgileriBtn;
+    @FXML private Button zatenHesabinVarMiBtn;
 
 
     public void initialize() {
         Scale olcek = new Scale(1, 1);
         anaAnchorPane.getTransforms().add(olcek);
+
+        Tooltip tooltip = new Tooltip(
+            "Kayıt Şartları:\n"+
+            "- Kullanıcı adı boşluk ve özel karakter içeremez.\n"+
+            "- Kullanıcı adı benzersiz olmalıdır.\n"+
+            "- Kullanıcı adı en az 4, en fazla 15 karakter olmalıdır.\n"+
+            "- Şifre en az 6 karakter olmalıdır.\n"
+        );
+
+        tooltip.setShowDelay(Duration.millis(200));
+        tooltip.setShowDuration(Duration.seconds(10));
+        tooltip.setStyle(
+            "-fx-background-color: #303030; " +
+            "-fx-text-fill: #f8f8f2; " +
+            "-fx-font-size: 15px; " +
+            "-fx-padding: 8 12; " +
+            "-fx-background-radius: 6; " +
+            "-fx-border-color: #d4af37; " +
+            "-fx-border-radius: 6;"
+        );
+
+        kayitBilgileriBtn.setTooltip(tooltip);
 
 
         bildirimHBox.setManaged(false);
@@ -69,6 +106,7 @@ public class GirisController {
         butonEfekti(girisYapBtn);
         butonEfekti(kayitOlBtn);
         butonEfekti(hesapOlusturBtn);
+        butonEfekti(zatenHesabinVarMiBtn);
         hesapOlusturBtn.setManaged(false);
 
     }
@@ -103,9 +141,9 @@ public class GirisController {
     }
 
     private void butonEfekti(Button buton) {
-        String normalStil = "-fx-background-color: #d4af37; -fx-text-fill: #121212; -fx-background-radius: 15; -fx-padding: 8 20 8 20;";
-        String hoverStil = "-fx-background-color: #b59224; -fx-text-fill: #121212; -fx-background-radius: 20; -fx-padding: 8 20 8 20; -fx-cursor: hand;";
-        String basmaStil = "-fx-background-color: #8f7118; -fx-text-fill: #121212; -fx-background-radius: 20; -fx-padding: 8 20 8 20; -fx-cursor: hand;";
+        String normalStil = "-fx-background-color: #d4af37; -fx-text-fill: #121212; -fx-background-radius: 15; -fx-font-weight: bold; -fx-padding: 8 20 8 20;";
+        String hoverStil = "-fx-background-color: #b59224; -fx-text-fill: #121212; -fx-background-radius: 20; -fx-font-weight: bold; -fx-padding: 8 20 8 20; -fx-cursor: hand;";
+        String basmaStil = "-fx-background-color: #8f7118; -fx-text-fill: #121212; -fx-background-radius: 20; -fx-font-weight: bold; -fx-padding: 8 20 8 20; -fx-cursor: hand;";
 
         buton.setOnMouseEntered(e -> buton.setStyle(hoverStil));
         buton.setOnMouseExited(e -> buton.setStyle(normalStil));
@@ -119,6 +157,7 @@ public class GirisController {
         kullaniciAdiTextField.clear();
         sifrePasswordField.clear();
         sifreDogrulamaPasswordField.setManaged(true);
+        sifreDogrulamaPasswordField.setVisible(true);
 
         girisYapBtn.setVisible(false);
         girisYapBtn.setManaged(false);
@@ -126,15 +165,33 @@ public class GirisController {
         kayitOlBtn.setManaged(false);
         hesapOlusturBtn.setVisible(true);
         hesapOlusturBtn.setManaged(true);
-        kayitBilgileriBtn.setVisible(true);
-        kayitBilgileriBtn.setManaged(true);
+        zatenHesabinVarMiBtn.setVisible(true);
+        zatenHesabinVarMiBtn.setManaged(true);
+    }
+
+    @FXML
+    private void zatenHesabinVarMiTiklandi() {
+        girisEkraniAnaLabel.setText("Giriş Yap");
+        kullaniciAdiTextField.clear();
+        sifrePasswordField.clear();
+        sifreDogrulamaPasswordField.setManaged(false);
+        sifreDogrulamaPasswordField.setVisible(false);
+
+        girisYapBtn.setVisible(true);
+        girisYapBtn.setManaged(true);
+        kayitOlBtn.setVisible(true);
+        kayitOlBtn.setManaged(true);
+        hesapOlusturBtn.setVisible(false);
+        hesapOlusturBtn.setManaged(false);
+        zatenHesabinVarMiBtn.setVisible(false);
+        zatenHesabinVarMiBtn.setManaged(false);
     }
 
     @FXML
     private void hesapOlusturTiklandi() {
         
 
-        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setKullaniciAdi(sifrePasswordField.getText()) == true && sifreDogrulamaPasswordField.getText().equals(sifrePasswordField.getText())) {
+        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setKullaniciAdi(sifrePasswordField.getText()) == true && sifreDogrulamaPasswordField.getText().equals(sifrePasswordField.getText()) && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false) {
             KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(kullaniciAdiTextField.getText(), sifrePasswordField.getText());
 
             bildirimGoster("Hesap Oluşturma Başarılı!", "#2ecc71");
@@ -149,10 +206,12 @@ public class GirisController {
             hesapOlusturBtn.setManaged(false);
             sifreDogrulamaPasswordField.setVisible(false);
             sifreDogrulamaPasswordField.setManaged(false);
+            zatenHesabinVarMiBtn.setVisible(false);
+            zatenHesabinVarMiBtn.setManaged(false);
             girisEkraniAnaLabel.setText("Giriş Yap");
         }
         else {
-            bildirimGoster("Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı İnceleyin.", "#d24133;");
+            bildirimGoster("Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı (\"?\") İnceleyin.", "#d24133;");
             kullaniciAdiTextField.clear();
             sifrePasswordField.clear();
             sifreDogrulamaPasswordField.clear();
@@ -160,8 +219,74 @@ public class GirisController {
     }
 
     @FXML
-    private void girisYapTiklandi() {
-        girisYapmaSesi.play();
+    private void girisYapTiklandi(ActionEvent event) {
+        
+        File dosya = new File(KullaniciDosyaIslemleri.getDOSYA_YOLU());
+
+        if (!(dosya.exists())) {
+            bildirimGoster("Sunucularda bir sorun var. Daha sonra tekrar deneyiniz.", "#ec2b21");
+            return;
+        }
+
+        try (BufferedReader okuyucu = new BufferedReader(new FileReader(dosya))) {
+
+            String satir;
+            while ((satir = okuyucu.readLine()) != null) {
+
+                if (satir.trim().isEmpty())
+                    continue;
+
+                String[] parcalar = satir.split(";");
+
+                String rol = parcalar[0].trim();
+                String kullaniciAdi = parcalar[1].trim();
+                String sifre = parcalar[2].trim();
+
+
+                if ((kullaniciAdi.equals(kullaniciAdiTextField.getText())) && sifre.equals(sifrePasswordField.getText())) {
+
+                    bildirimGoster("Giriş başarılı!", "#2be02e");
+                    if (rol.equals("ADMIN")) {
+                        Admin admin = new Admin(kullaniciAdi, sifre);
+                        ekranDegistir(event, "/view/AdminPaneli.fxml", admin);
+                        girisYapmaSesi.play();
+                        return;
+                    }
+                    else {
+                        NormalKullanici normalKullanici = new NormalKullanici(kullaniciAdi, sifre);
+                        ekranDegistir(event, "/view/KullaniciPaneli.fxml", normalKullanici);
+                        girisYapmaSesi.play();
+                        return;
+                    }
+                }
+
+            }
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public void ekranDegistir(ActionEvent event, String fxmlYolu, Kullanici kullanici) {
+
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlYolu));
+            Parent kok = loader.load();
+
+            Stage pencere = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            pencere.setScene(new Scene(kok));
+            pencere.centerOnScreen();
+            pencere.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            bildirimGoster("Ekran yüklenirken bir hata oluştu.", "#ec1212");
+        }
+
+
     }
 
     private void bildirimGoster(String mesaj, String renk) {
