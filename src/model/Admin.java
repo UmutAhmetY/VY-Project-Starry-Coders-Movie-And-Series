@@ -8,7 +8,6 @@ public class Admin extends Kullanici{
 
     public Admin(String kullaniciAdi, String sifre) {
         super(kullaniciAdi, sifre);
-        kullaniciEkle(this);
     }
 
 }

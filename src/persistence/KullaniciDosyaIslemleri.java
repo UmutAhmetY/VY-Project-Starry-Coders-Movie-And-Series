@@ -8,7 +8,8 @@ import java.io.*;
 public class KullaniciDosyaIslemleri {
     private static final String DOSYA_YOLU = "kullanicilar.txt";
 
-    public static void kullaniciKaydet(Kullanici kullanici) {
+    public static void txtDosyasinaKullaniciKaydet(Kullanici kullanici) {
+
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(DOSYA_YOLU, true))){
             String rol;
             if (kullanici instanceof Admin)
@@ -17,12 +18,28 @@ public class KullaniciDosyaIslemleri {
                 rol = "NORMAL";
             yazici.write(rol+";"+kullanici.getKullaniciAdi()+";"+kullanici.getSifre());
             yazici.newLine();
+
         } catch (IOException e) {
+
             e.printStackTrace();
         }
     }
 
-    public static Kullanici[] tumKullanicilariDiziyeKaydet() {
+    public static boolean txtDosyasinaNormalKullaniciKaydet(String kullaniciAdi, String sifre) {
+
+        try (BufferedWriter yazici = new BufferedWriter(new FileWriter(DOSYA_YOLU, true))){
+            String rol = "NORMAL";
+            yazici.write(rol+";"+kullaniciAdi+";"+sifre);
+            yazici.newLine();
+            return true;
+        } catch (IOException e) {
+
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static Kullanici[] tumKullanicilariDiziOlarakDondur() {
         int kapasite = 10;
         int elemanSayisi = 0;
         Kullanici[] kullanicilar = new Kullanici[kapasite];
@@ -32,13 +49,12 @@ public class KullaniciDosyaIslemleri {
             return new Kullanici[0];
 
         try (BufferedReader okuyucu = new BufferedReader(new FileReader(dosya))){
-            String satir = okuyucu.readLine();
+            
+            String satir;
+            while ((satir = okuyucu.readLine()) != null) {
 
-            while (satir != null) {
-                if (satir.trim().isEmpty()) {
-                    satir = okuyucu.readLine();
+                if (satir.trim().isEmpty())
                     continue;
-                }
 
                 String[] parcalar = satir.split(";");
                 String rol = parcalar[0];
@@ -50,13 +66,14 @@ public class KullaniciDosyaIslemleri {
                     kapasite *= 2;
                     kullanicilar = new Kullanici[kapasite];
 
-                    for (int i = 0; i < kapasite/2; i++) {
-                        kullanicilar[i] = geciciDizi[i];
+                    for (int j = 0; j < kapasite/2; j++) {
+                        kullanicilar[j] = geciciDizi[j];
                     }
                 }
 
-                if (rol == "ADMIN")
+                if (rol.equals("ADMIN"))
                     kullanicilar[elemanSayisi++] = new Admin(kullaniciAdi, sifre);
+
                 else
                     kullanicilar[elemanSayisi++] = new NormalKullanici(kullaniciAdi, sifre);
             }
@@ -73,4 +90,5 @@ public class KullaniciDosyaIslemleri {
 
         return sonucDizisi;
     }
+
 }

@@ -14,6 +14,9 @@ public class NormalKullanici extends Kullanici {
 
         public NormalKullanici(String kullaniciAdi, String sifre) {
             super(kullaniciAdi, sifre);
-            kullaniciEkle(this);
         }
-}
+
+        public NormalKullanici() {
+            
+        }
+} 

@@ -1,0 +1,4 @@
+NORMAL;hasanadar;yakut
+NORMAL;hasanaadr;yaakt
+NORMAL;hasanadr;yakut
+NORMAL;hasanadar;yakut

@@ -29,8 +29,11 @@ public abstract class Kullanici {
         return true;
     }
 
-    public void setKullaniciAdi(String kullaniciAdi) {
-        this.kullaniciAdi = kullaniciAdi;
+    public boolean setKullaniciAdi(String kullaniciAdi) {
+        if (kullaniciAdi.trim().length() < 4 || kullaniciAdi == null || kullaniciAdi.trim().length() > 15)
+            return false;
+        this.kullaniciAdi = kullaniciAdi.trim();
+        return true;
     }
 
     public void kullaniciEkle(Kullanici kullanici) {
@@ -59,6 +62,10 @@ public abstract class Kullanici {
     public Kullanici(String kullaniciAdi, String sifre) {
         setKullaniciAdi(kullaniciAdi);
         setSifre(sifre);
+    }
+
+    public Kullanici() {
+        
     }
 
 }
