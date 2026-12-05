@@ -3,7 +3,7 @@ package model;
 public class Film extends Icerik {
 
     public Film(int id, int sure, String ad, String tur) {
-        super(id, sure, ad, tur, tur);
+        super(id, sure, ad, tur,"İzlenmedi");
     }
 
     /*
