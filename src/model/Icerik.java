@@ -1,11 +1,11 @@
 package model;
 
 public abstract class Icerik {
-    protected int id;
+    protected final int id;
     protected int sure;
-    protected String ad;
-    protected String tur;
-    protected String izlemeDurumu; //private/protected final araştır
+    protected final String ad;
+    protected final String tur;
+    protected String izlemeDurumu;
 
     public Icerik(int id, int sure, String ad, String tur, String izlemeDurumu) {
         this.id = id;
@@ -25,10 +25,6 @@ public abstract class Icerik {
         return id;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public int getSure() {
         return sure;
     }
@@ -41,16 +37,8 @@ public abstract class Icerik {
         return ad;
     }
 
-    public void setAd(String ad) {
-        this.ad = ad;
-    }
-
     public String getTur() {
         return tur;
-    }
-
-    public void setTur(String tur) {
-        this.tur = tur;
     }
 
     public String getIzlemeDurumu() {
