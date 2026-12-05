@@ -37,53 +37,68 @@ import persistence.KullaniciDosyaIslemleri;
 public class GirisController {
 
     NormalKullanici k = new NormalKullanici();
-    private final AudioClip uygulamaAcilisSesi = new AudioClip(getClass().getResource("/view/sounds/acilis.wav").toExternalForm());
-    private final AudioClip girisYapmaSesi = new AudioClip(getClass().getResource("/view/sounds/giris_yap.wav").toExternalForm());
-    private final AudioClip bildirimBasariSesi = new AudioClip(getClass().getResource("/view/sounds/basarili.wav").toExternalForm());
-    @FXML private StackPane acilisStackPane;
-    @FXML private Label basariBildirimiLabel;
-    @FXML private StackPane anaStackPane;
-    @FXML private Pane anaAnchorPane;
-    @FXML private HBox ustSeritHBox;
-    @FXML private HBox altSeritHBox;
-    @FXML private TextField kullaniciAdiTextField;
-    @FXML private PasswordField sifrePasswordField;
-    @FXML private Button girisYapBtn;
-    @FXML private Button kayitOlBtn;
-    @FXML private Label girisEkraniAnaLabel;
-    @FXML private Button hesapOlusturBtn;
-    @FXML private HBox bildirimHBox;
-    @FXML private PasswordField sifreDogrulamaPasswordField;
-    @FXML private Button kayitBilgileriBtn;
-    @FXML private Button zatenHesabinVarMiBtn;
-
+    private final AudioClip uygulamaAcilisSesi = new AudioClip(
+            getClass().getResource("/view/sounds/acilis.wav").toExternalForm());
+    private final AudioClip girisYapmaSesi = new AudioClip(
+            getClass().getResource("/view/sounds/giris_yap.wav").toExternalForm());
+    private final AudioClip bildirimBasariSesi = new AudioClip(
+            getClass().getResource("/view/sounds/basarili.wav").toExternalForm());
+    @FXML
+    private StackPane acilisStackPane;
+    @FXML
+    private Label basariBildirimiLabel;
+    @FXML
+    private StackPane anaStackPane;
+    @FXML
+    private Pane anaAnchorPane;
+    @FXML
+    private HBox ustSeritHBox;
+    @FXML
+    private HBox altSeritHBox;
+    @FXML
+    private TextField kullaniciAdiTextField;
+    @FXML
+    private PasswordField sifrePasswordField;
+    @FXML
+    private Button girisYapBtn;
+    @FXML
+    private Button kayitOlBtn;
+    @FXML
+    private Label girisEkraniAnaLabel;
+    @FXML
+    private Button hesapOlusturBtn;
+    @FXML
+    private HBox bildirimHBox;
+    @FXML
+    private PasswordField sifreDogrulamaPasswordField;
+    @FXML
+    private Button kayitBilgileriBtn;
+    @FXML
+    private Button zatenHesabinVarMiBtn;
 
     public void initialize() {
         Scale olcek = new Scale(1, 1);
         anaAnchorPane.getTransforms().add(olcek);
 
         Tooltip tooltip = new Tooltip(
-            "Kayıt Şartları:\n"+
-            "- Kullanıcı adı boşluk ve özel karakter içeremez.\n"+
-            "- Kullanıcı adı benzersiz olmalıdır.\n"+
-            "- Kullanıcı adı en az 4, en fazla 15 karakter olmalıdır.\n"+
-            "- Şifre en az 6 karakter olmalıdır.\n"
-        );
+                "Kayıt Şartları:\n" +
+                        "- Kullanıcı adı boşluk ve özel karakter içeremez.\n" +
+                        "- Kullanıcı adı benzersiz olmalıdır.\n" +
+                        "- Kullanıcı adı en az 4, en fazla 15 karakter olmalıdır.\n" +
+                        "- Şifre en az 6 karakter olmalıdır.\n");
 
         tooltip.setShowDelay(Duration.millis(200));
         tooltip.setShowDuration(Duration.seconds(10));
         tooltip.setStyle(
-            "-fx-background-color: #303030; " +
-            "-fx-text-fill: #f8f8f2; " +
-            "-fx-font-size: 15px; " +
-            "-fx-padding: 8 12; " +
-            "-fx-background-radius: 6; " +
-            "-fx-border-color: #d4af37; " +
-            "-fx-border-radius: 6;"
-        );
+                "-fx-background-color: #303030; " +
+                        "-fx-text-fill: #f8f8f2; " +
+                        "-fx-font-size: 15px; " +
+                        "-fx-padding: 8 12; " +
+                        "-fx-background-radius: 6; " +
+                        "-fx-border-color: #d4af37; " +
+                        "-fx-border-radius: 6;");
 
         kayitBilgileriBtn.setTooltip(tooltip);
-
 
         bildirimHBox.setManaged(false);
         acilisStackPane.setVisible(true);
@@ -93,7 +108,10 @@ public class GirisController {
         kaybolma.setFromValue(1);
         kaybolma.setToValue(0);
 
-        kaybolma.setOnFinished(e -> {acilisStackPane.setVisible(false);acilisStackPane.setManaged(false);});
+        kaybolma.setOnFinished(e -> {
+            acilisStackPane.setVisible(false);
+            acilisStackPane.setManaged(false);
+        });
         SequentialTransition animasyon = new SequentialTransition(bekleme, kaybolma);
         animasyon.play();
         uygulamaAcilisSesi.play();
@@ -111,7 +129,7 @@ public class GirisController {
 
     }
 
-    private void seritKaydir(HBox serit, double baslangicX, double bitisX, double sureSaniye) { 
+    private void seritKaydir(HBox serit, double baslangicX, double bitisX, double sureSaniye) {
         TranslateTransition transition = new TranslateTransition(Duration.seconds(sureSaniye), serit);
 
         transition.setFromX(baslangicX);
@@ -123,7 +141,6 @@ public class GirisController {
         transition.play();
     }
 
-
     private void olcekGuncelle(Scale olcek) {
         double yeniGenislikOrani = anaStackPane.getWidth() / 1280;
         double yeniYukseklikOrani = anaStackPane.getHeight() / 720;
@@ -132,8 +149,8 @@ public class GirisController {
         olcek.setX(genelOran);
         olcek.setY(genelOran);
 
-        double yatayBosluk = anaStackPane.getWidth() - (1280*genelOran);
-        double dikeyBosluk = anaStackPane.getHeight() - (720*genelOran);
+        double yatayBosluk = anaStackPane.getWidth() - (1280 * genelOran);
+        double dikeyBosluk = anaStackPane.getHeight() - (720 * genelOran);
 
         anaAnchorPane.setTranslateX(yatayBosluk / 2);
         anaAnchorPane.setTranslateY(dikeyBosluk / 2);
@@ -189,10 +206,13 @@ public class GirisController {
 
     @FXML
     private void hesapOlusturTiklandi() {
-        
 
-        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setKullaniciAdi(sifrePasswordField.getText()) == true && sifreDogrulamaPasswordField.getText().equals(sifrePasswordField.getText()) && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false) {
-            KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(kullaniciAdiTextField.getText(), sifrePasswordField.getText());
+        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true
+                && k.setKullaniciAdi(sifrePasswordField.getText()) == true
+                && sifreDogrulamaPasswordField.getText().equals(sifrePasswordField.getText())
+                && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false) {
+            KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(kullaniciAdiTextField.getText(),
+                    sifrePasswordField.getText());
 
             bildirimGoster("Hesap Oluşturma Başarılı!", "#2ecc71");
             bildirimBasariSesi.play();
@@ -209,9 +229,10 @@ public class GirisController {
             zatenHesabinVarMiBtn.setVisible(false);
             zatenHesabinVarMiBtn.setManaged(false);
             girisEkraniAnaLabel.setText("Giriş Yap");
-        }
-        else {
-            bildirimGoster("Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı (\"?\") İnceleyin.", "#d24133;");
+        } else {
+            bildirimGoster(
+                    "Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı (\"?\") İnceleyin.",
+                    "#d24133;");
             kullaniciAdiTextField.clear();
             sifrePasswordField.clear();
             sifreDogrulamaPasswordField.clear();
@@ -220,7 +241,7 @@ public class GirisController {
 
     @FXML
     private void girisYapTiklandi(ActionEvent event) {
-        
+
         File dosya = new File(KullaniciDosyaIslemleri.getDOSYA_YOLU());
 
         if (!(dosya.exists())) {
@@ -242,8 +263,8 @@ public class GirisController {
                 String kullaniciAdi = parcalar[1].trim();
                 String sifre = parcalar[2].trim();
 
-
-                if ((kullaniciAdi.equals(kullaniciAdiTextField.getText())) && sifre.equals(sifrePasswordField.getText())) {
+                if ((kullaniciAdi.equals(kullaniciAdiTextField.getText()))
+                        && sifre.equals(sifrePasswordField.getText())) {
 
                     bildirimGoster("Giriş başarılı!", "#2be02e");
                     if (rol.equals("ADMIN")) {
@@ -251,8 +272,7 @@ public class GirisController {
                         ekranDegistir(event, "/view/AdminPaneli.fxml", admin);
                         girisYapmaSesi.play();
                         return;
-                    }
-                    else {
+                    } else {
                         NormalKullanici normalKullanici = new NormalKullanici(kullaniciAdi, sifre);
                         ekranDegistir(event, "/view/KullaniciPaneli.fxml", normalKullanici);
                         girisYapmaSesi.play();
@@ -261,15 +281,13 @@ public class GirisController {
                 }
 
             }
-            
+
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-
     public void ekranDegistir(ActionEvent event, String fxmlYolu, Kullanici kullanici) {
-
 
         try {
 
@@ -286,14 +304,13 @@ public class GirisController {
             bildirimGoster("Ekran yüklenirken bir hata oluştu.", "#ec1212");
         }
 
-
     }
 
     private void bildirimGoster(String mesaj, String renk) {
         String normalStil = "-fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 8; -fx-font-weight: bold;";
         basariBildirimiLabel.setText(mesaj);
-        basariBildirimiLabel.setStyle(normalStil+" -fx-background-color: "+renk+";");
-        basariBildirimiLabel.setLayoutX(anaAnchorPane.getWidth()/2 - (basariBildirimiLabel.getWidth()/2));
+        basariBildirimiLabel.setStyle(normalStil + " -fx-background-color: " + renk + ";");
+        basariBildirimiLabel.setLayoutX(anaAnchorPane.getWidth() / 2 - (basariBildirimiLabel.getWidth() / 2));
         bildirimHBox.setManaged(true);
         basariBildirimiLabel.setVisible(true);
 
@@ -306,11 +323,11 @@ public class GirisController {
         SequentialTransition animasyon = new SequentialTransition(bekleme, kaybolma);
         animasyon.play();
 
-        animasyon.setOnFinished(e -> {bildirimHBox.setManaged(false);basariBildirimiLabel.setVisible(false);});
+        animasyon.setOnFinished(e -> {
+            bildirimHBox.setManaged(false);
+            basariBildirimiLabel.setVisible(false);
+        });
 
     }
-
-
-    
 
 }
