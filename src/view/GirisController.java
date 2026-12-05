@@ -37,55 +37,38 @@ import persistence.KullaniciDosyaIslemleri;
 public class GirisController {
 
     NormalKullanici k = new NormalKullanici();
-    private final AudioClip uygulamaAcilisSesi = new AudioClip(
-            getClass().getResource("/view/sounds/acilis.wav").toExternalForm());
-    private final AudioClip girisYapmaSesi = new AudioClip(
-            getClass().getResource("/view/sounds/giris_yap.wav").toExternalForm());
-    private final AudioClip bildirimBasariSesi = new AudioClip(
-            getClass().getResource("/view/sounds/basarili.wav").toExternalForm());
-    @FXML
-    private StackPane acilisStackPane;
-    @FXML
-    private Label basariBildirimiLabel;
-    @FXML
-    private StackPane anaStackPane;
-    @FXML
-    private Pane anaAnchorPane;
-    @FXML
-    private HBox ustSeritHBox;
-    @FXML
-    private HBox altSeritHBox;
-    @FXML
-    private TextField kullaniciAdiTextField;
-    @FXML
-    private PasswordField sifrePasswordField;
-    @FXML
-    private Button girisYapBtn;
-    @FXML
-    private Button kayitOlBtn;
-    @FXML
-    private Label girisEkraniAnaLabel;
-    @FXML
-    private Button hesapOlusturBtn;
-    @FXML
-    private HBox bildirimHBox;
-    @FXML
-    private PasswordField sifreDogrulamaPasswordField;
-    @FXML
-    private Button kayitBilgileriBtn;
-    @FXML
-    private Button zatenHesabinVarMiBtn;
+    private final AudioClip uygulamaAcilisSesi = new AudioClip(getClass().getResource("/view/sounds/acilis.wav").toExternalForm());
+    private final AudioClip ekranlarArasiGecisSesi = new AudioClip(getClass().getResource("/view/sounds/ekranlar_arasi_gecis.wav").toExternalForm());
+    private final AudioClip bildirimBasariSesi = new AudioClip(getClass().getResource("/view/sounds/basarili.wav").toExternalForm());
+    @FXML private StackPane acilisStackPane;
+    @FXML private Label basariBildirimiLabel;
+    @FXML private StackPane anaStackPane;
+    @FXML private Pane anaAnchorPane;
+    @FXML private HBox ustSeritHBox;
+    @FXML private HBox altSeritHBox;
+    @FXML private TextField kullaniciAdiTextField;
+    @FXML private PasswordField sifrePasswordField;
+    @FXML private Button girisYapBtn;
+    @FXML private Button kayitOlBtn;
+    @FXML private Label girisEkraniAnaLabel;
+    @FXML private Button hesapOlusturBtn;
+    @FXML private HBox bildirimHBox;
+    @FXML private PasswordField sifreDogrulamaPasswordField;
+    @FXML private Button kayitBilgileriBtn;
+    @FXML private Button zatenHesabinVarMiBtn;
+
 
     public void initialize() {
         Scale olcek = new Scale(1, 1);
         anaAnchorPane.getTransforms().add(olcek);
 
         Tooltip tooltip = new Tooltip(
-                "Kayıt Şartları:\n" +
-                        "- Kullanıcı adı boşluk ve özel karakter içeremez.\n" +
-                        "- Kullanıcı adı benzersiz olmalıdır.\n" +
-                        "- Kullanıcı adı en az 4, en fazla 15 karakter olmalıdır.\n" +
-                        "- Şifre en az 6 karakter olmalıdır.\n");
+            "Kayıt Şartları:\n"+
+            "- Kullanıcı adı boşluk, türkçe karakter ve özel karakter içeremez.\n"+
+            "- Kullanıcı adı benzersiz olmalıdır.\n"+
+            "- Kullanıcı adı en az 4, en fazla 15 karakter olmalıdır.\n"+
+            "- Şifre en az 6 karakter olmalıdır.\n"
+        );
 
         tooltip.setShowDelay(Duration.millis(200));
         tooltip.setShowDuration(Duration.seconds(10));
@@ -103,7 +86,7 @@ public class GirisController {
         bildirimHBox.setManaged(false);
         acilisStackPane.setVisible(true);
         PauseTransition bekleme = new PauseTransition(Duration.seconds(3));
-        FadeTransition kaybolma = new FadeTransition(Duration.seconds(1.3), acilisStackPane);
+        FadeTransition kaybolma = new FadeTransition(Duration.seconds(1.5), acilisStackPane);
 
         kaybolma.setFromValue(1);
         kaybolma.setToValue(0);
@@ -206,13 +189,10 @@ public class GirisController {
 
     @FXML
     private void hesapOlusturTiklandi() {
+        
 
-        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true
-                && k.setKullaniciAdi(sifrePasswordField.getText()) == true
-                && sifreDogrulamaPasswordField.getText().equals(sifrePasswordField.getText())
-                && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false) {
-            KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(kullaniciAdiTextField.getText(),
-                    sifrePasswordField.getText());
+        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setKullaniciAdi(sifrePasswordField.getText()) == true && sifreDogrulamaPasswordField.getText().equals(sifrePasswordField.getText()) && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false && kullaniciAdiTextField.getText().matches("^[a-zA-Z0-9_]+$")) {
+            KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(kullaniciAdiTextField.getText(), sifrePasswordField.getText());
 
             bildirimGoster("Hesap Oluşturma Başarılı!", "#2ecc71");
             bildirimBasariSesi.play();
@@ -266,22 +246,41 @@ public class GirisController {
                 if ((kullaniciAdi.equals(kullaniciAdiTextField.getText()))
                         && sifre.equals(sifrePasswordField.getText())) {
 
-                    bildirimGoster("Giriş başarılı!", "#2be02e");
-                    if (rol.equals("ADMIN")) {
-                        Admin admin = new Admin(kullaniciAdi, sifre);
-                        ekranDegistir(event, "/view/AdminPaneli.fxml", admin);
-                        girisYapmaSesi.play();
-                        return;
-                    } else {
-                        NormalKullanici normalKullanici = new NormalKullanici(kullaniciAdi, sifre);
-                        ekranDegistir(event, "/view/KullaniciPaneli.fxml", normalKullanici);
-                        girisYapmaSesi.play();
-                        return;
-                    }
+                    ekranlarArasiGecisSesi.play();
+                    bildirimGoster("Giriş başarılı, yönlendiriliyorsunuz...", "#2be02e");
+
+                    
+                    acilisStackPane.setManaged(true);
+                    acilisStackPane.setVisible(true);
+                    FadeTransition ortayaCikis = new FadeTransition(Duration.seconds(1.5), acilisStackPane);
+                    PauseTransition bekleme = new PauseTransition(Duration.seconds(3));
+
+                    ortayaCikis.setFromValue(0);
+                    ortayaCikis.setToValue(1);
+
+                    SequentialTransition animasyon = new SequentialTransition(ortayaCikis, bekleme);
+                    animasyon.play();
+
+                    animasyon.setOnFinished( e -> {
+                        if (rol.equals("ADMIN")) {
+                            Admin admin = new Admin(kullaniciAdi, sifre);
+                            ekranDegistir(event, "/view/AdminPaneli.fxml", admin);
+                            return;
+                        }
+                        else {
+                            NormalKullanici normalKullanici = new NormalKullanici(kullaniciAdi, sifre);
+                            ekranDegistir(event, "/view/KullaniciPaneli.fxml", normalKullanici);
+                            return;
+                            }
+                    });
+
                 }
 
+                
             }
-
+            bildirimGoster("Kullanıcı adı veya şifre yanlış.", "#e51b1b");
+            return;
+            
         } catch (IOException e) {
             e.printStackTrace();
         }
