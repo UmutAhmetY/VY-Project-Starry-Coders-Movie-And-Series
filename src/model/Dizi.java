@@ -6,7 +6,7 @@ public class Dizi extends Icerik {
     private int bolumBasiSure;
 
     // Constructor
-    public Dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int izlenenBolumSayisi, int toplamBolumSayisi, int i) {
+    public Dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int izlenenBolumSayisi, int toplamBolumSayisi) {
         super(id, sure, ad, tur, izlemeDurumu);
         this.bolumBasiSure = bolumBasiSure;
         this.izlenenBolumSayisi = izlenenBolumSayisi;
