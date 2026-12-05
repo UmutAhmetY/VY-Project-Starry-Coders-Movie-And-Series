@@ -20,23 +20,23 @@ public class IzlemePlani {
     public boolean icerikEkle(Icerik icerik) {
 
         if (icerik == null) {
-            return false;
+            return false;               // içerik null ise ekleme yapmamamk için false döndürüyoruz.
         }
 
         for (int i = 0; i < elemanSayisi; i++) {
 
             if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd())
-                    && icerikListesi[i].getClass() == icerik.getClass()) {
+                    && icerikListesi[i].getClass() == icerik.getClass()) {  //aynı içerik varsa eklememek için false döndürüyoruz.
 
                 return false;
             }
         }
 
-        if (elemanSayisi == icerikListesi.length) {
+        if (elemanSayisi == icerikListesi.length) { // kapasite dolarsa kapasite arttır metodumuzu çağırıyoruz.
             kapasiteArttir();
         }
 
-        icerikListesi[elemanSayisi] = icerik;
+        icerikListesi[elemanSayisi] = icerik; // yeni içeriği en son kaldığımız indexe ekliyoruz.
 
         elemanSayisi++;
 
@@ -45,17 +45,17 @@ public class IzlemePlani {
 
     public boolean icerikSil(int id) {
 
-        for (int i = 0; i < elemanSayisi; i++) {
+        for (int i = 0; i < elemanSayisi; i++) { // i ile sileceğimiz içeriği arıyoruz
 
-            if (icerikListesi[i].getId() == id) {
+            if (icerikListesi[i].getId() == id) { // bulduktan sonra j ile kaydırma yapmak için yeni bir döngü başlatıyoruz.
 
-                for (int j = i; j < elemanSayisi - 1; j++) {
+                for (int j = i; j < elemanSayisi - 1; j++) { // elemanlarımızı kaydırarak istediğimiz inxdeki elemani siliyoruz. 
                     icerikListesi[j] = icerikListesi[j + 1];
                 }
 
-                icerikListesi[elemanSayisi - 1] = null;
+                icerikListesi[elemanSayisi - 1] = null; // son iki eleman aynı olduğu için sonuncusunu null yapıyoruz.
 
-                elemanSayisi--;
+                elemanSayisi--; // 1 eleman sildiğimiz için eleman sayımızı bir azaltıyoruz.
 
                 return true;
             }
@@ -83,15 +83,13 @@ public class IzlemePlani {
 
         for (int i = 0; i < elemanSayisi; i++) {
 
-            if (icerikListesi[i].getId() == id // burada hem istediğimiz içerik mi ve dizi olup olmadığını kontrol
-                                               // ediyoruz.
-                    && icerikListesi[i] instanceof Dizi) {
+     if (icerikListesi[i].getId() == id   && icerikListesi[i] instanceof Dizi) {          // burada hem istediğimiz içerik mi ve dizi olup olmadığını kontrol
+                                                                                        // ediyoruz.
+                 
+                Dizi dizi = (Dizi) icerikListesi[i]; // dizi nesnesine erişebilmek için yeni bir referans oluşturyoruz.
 
-                Dizi dizi = (Dizi) icerikListesi[i];
-
-                if (izlenenBolum >= 0 // burda izlenen bölüm değişkenimizi 0 dan küçük ve toplam bölümden az
-                                      // olduğundan emin oluyoruz.
-                        && izlenenBolum <= dizi.getToplamBolumSayisi()) {
+     if (izlenenBolum >= 0  && izlenenBolum <= dizi.getToplamBolumSayisi()) {    // burda izlenen bölüm değişkenimizi 0 dan küçük ve toplam bölümden az
+                                                                                // olduğundan emin oluyoruz.
 
                     dizi.setIzlenenBolumSayisi(izlenenBolum); // izlenen bölümü güncelliyoruz.
 
@@ -125,7 +123,7 @@ public class IzlemePlani {
         for (int i = 0; i < elemanSayisi; i++) {
 
             if (icerikListesi[i].getAd().toLowerCase().contains(kelime.toLowerCase())) { // eşleşen içerikleri yeni
-                                                                                         // diziye ekliyoruz.
+                                                                                         // diziye kopyalıyoruz.
 
                 bulunanIcerikler[indeks] = icerikListesi[i];
                 indeks++;
@@ -141,7 +139,7 @@ public class IzlemePlani {
 private int karsilastir(Icerik birinci, Icerik ikinci, String kriter) {
 
     if ("süre".equalsIgnoreCase(kriter)) {
-        return Integer.compare(birinci.getSure(), ikinci.getSure());
+        return Integer.compare(birinci.getSure(), ikinci.getSure()); // süreye göre değer döndürüyoruz.
     }
 
     if ("ad".equalsIgnoreCase(kriter)) {
@@ -164,10 +162,7 @@ private int karsilastir(Icerik birinci, Icerik ikinci, String kriter) {
     
 public void sirala(String kriter) {
 
-    if (kriter == null ||
-        (!"ad".equalsIgnoreCase(kriter) &&
-         !"sure".equalsIgnoreCase(kriter) &&
-         !"tamamlanma".equalsIgnoreCase(kriter))) {
+    if (kriter == null || (!"ad".equalsIgnoreCase(kriter) && !"sure".equalsIgnoreCase(kriter) && !"tamamlanma".equalsIgnoreCase(kriter))) {
 
         throw new IllegalArgumentException("Gecersiz siralama kriteri");
     }
@@ -178,8 +173,7 @@ public void sirala(String kriter) {
 
         int j = i - 1;
 
-        while (j >= 0 &&
-               karsilastir(icerikListesi[j], secilen, kriter) > 0) {
+        while (j >= 0 && karsilastir(icerikListesi[j], secilen, kriter) > 0) {
 
             icerikListesi[j + 1] = icerikListesi[j];
 
