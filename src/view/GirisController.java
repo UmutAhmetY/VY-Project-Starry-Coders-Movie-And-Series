@@ -211,6 +211,8 @@ public class GirisController {
             sifrePasswordField.clear();
             isimTextField.setVisible(false);
             isimTextField.setManaged(false);
+            hesapOlusturVBox.setManaged(false);
+            hesapOlusturVBox.setVisible(false);
             girisYapBtn.setVisible(true);
             girisYapBtn.setManaged(true);
             kayitOlBtn.setVisible(true);

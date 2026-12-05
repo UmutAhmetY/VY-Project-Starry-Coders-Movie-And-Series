@@ -6,6 +6,7 @@
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
@@ -48,9 +49,10 @@
                <VBox.margin>
                   <Insets bottom="5.0" left="8.0" right="8.0" top="5.0" />
                </VBox.margin></Button>
-            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="60.0" prefWidth="240.0" style="-fx-background-color: transparent;" text="{kullanıcı adı}" textFill="WHITE">
+            <Region prefHeight="321.0" prefWidth="237.0" />
+            <Button fx:id="hesapBtn" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="60.0" prefWidth="240.0" style="-fx-background-color: transparent;" text="{kullanıcı adı}" textFill="WHITE">
                <VBox.margin>
-                  <Insets bottom="10.0" left="5.0" right="5.0" top="330.0" />
+                  <Insets bottom="10.0" left="5.0" right="5.0" />
                </VBox.margin>
                <graphic>
                   <Button fx:id="ilkHarfiIcerenBtn" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: orange; -fx-border-width: 0; -fx-border-color: black; -fx-border-radius: 50;" text="A" textOverrun="CENTER_ELLIPSIS">

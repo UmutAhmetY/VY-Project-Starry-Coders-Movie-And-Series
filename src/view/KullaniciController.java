@@ -12,6 +12,7 @@ public class KullaniciController {
 
     @FXML private Label merhabaLabel;
     @FXML private Button ilkHarfiIcerenBtn;
+    @FXML private Button hesapBtn;
     
 
     @FXML
@@ -26,6 +27,7 @@ public class KullaniciController {
 
     private void sahneyiAyarla() {
         merhabaLabel.setText("Merhaba, "+kullanici.getIsim());
+        hesapBtn.setText(kullanici.getKullaniciAdi());
         ilkHarfiIcerenBtn.setText(kullanici.getIsim().substring(0, 1));
     }
 
