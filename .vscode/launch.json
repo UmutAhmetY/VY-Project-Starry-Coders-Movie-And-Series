@@ -1,31 +1,20 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
-
-
-
-
-
-
-
-
+        {
+            "type": "java",
+            "name": "AppStarter",
+            "request": "launch",
+            "mainClass": "view.AppStarter",
+            "projectName": "VY-Project-Starry-Coders_af3abb7c",
+            "vmArgs": "--module-path \"C:/javafx-sdk-25.0.5.1/lib\" --add-modules javafx.controls,javafx.fxml,javafx.media -Djava.library.path=\"C:/javafx-sdk-25.0.5.1/bin\""
+        },
         {
             "type": "java",
             "name": "Current File",
             "request": "launch",
-            "mainClass": "${file}"
-        },
-        {
-            "type": "java",
-            "name": "Main",
-            "request": "launch",
-            "mainClass": "view.Main",
-            "projectName": "VY-Project-Starry-Coders_af3abb7c",
-            "vmArgs": "--module-path \"C:/javafx-sdk-25.0.5.1/lib\" --add-modules \"javafx.controls,javafx.fxml\""
+            "mainClass": "${file}",
+            "vmArgs": "--module-path \"C:/javafx-sdk-25.0.5.1/lib\" --add-modules javafx.controls,javafx.fxml,javafx.media -Djava.library.path=\"C:/javafx-sdk-25.0.5.1/bin\""
         }
     ]
 }
