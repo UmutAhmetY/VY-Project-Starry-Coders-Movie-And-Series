@@ -16,12 +16,17 @@ public class KullaniciDosyaIslemleri {
     public static void txtDosyasinaKullaniciKaydet(Kullanici kullanici) {
 
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(DOSYA_YOLU, true))){
-            String rol;
-            if (kullanici instanceof Admin)
-                rol = "ADMIN";
-            else
-                rol = "NORMAL";
-            yazici.write(rol+";"+kullanici.getKullaniciAdi().trim().toLowerCase(Locale.ENGLISH)+";"+kullanici.getSifre());
+
+            String tamIsim = "";
+            String[] isimAyarla;
+            isimAyarla = kullanici.getIsim().split("\\s+");
+
+            for (int i = 0; i < isimAyarla.length; i++) {
+                isimAyarla[i] = isimAyarla[i].trim().substring(0, 1).toUpperCase()+isimAyarla[i].trim().substring(1).toLowerCase();
+                tamIsim = tamIsim+isimAyarla[i]+" ";
+            }
+
+            yazici.write(kullanici.getRol()+";"+tamIsim.trim()+";"+kullanici.getKullaniciAdi().trim().toLowerCase(Locale.ENGLISH)+";"+kullanici.getSifre());
             yazici.newLine();
 
         } catch (IOException e) {
@@ -30,11 +35,21 @@ public class KullaniciDosyaIslemleri {
         }
     }
 
-    public static boolean txtDosyasinaNormalKullaniciKaydet(String kullaniciAdi, String sifre) {
+    public static boolean txtDosyasinaNormalKullaniciKaydet(String isim, String kullaniciAdi, String sifre) {
 
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(DOSYA_YOLU, true))){
             String rol = "NORMAL";
-            yazici.write(rol+";"+kullaniciAdi.trim().toLowerCase(Locale.ENGLISH)+";"+sifre);
+
+            String tamIsim = "";
+            String[] isimAyarla;
+            isimAyarla = isim.split("\\s+");
+
+            for (int i = 0; i < isimAyarla.length; i++) {
+                isimAyarla[i] = isimAyarla[i].trim().substring(0, 1).toUpperCase()+isimAyarla[i].trim().substring(1).toLowerCase();
+                tamIsim = tamIsim+isimAyarla[i]+" ";
+            }
+
+            yazici.write(rol+";"+tamIsim.trim()+";"+kullaniciAdi.trim().toLowerCase(Locale.ENGLISH)+";"+sifre);
             yazici.newLine();
             return true;
         } catch (IOException e) {
@@ -63,8 +78,9 @@ public class KullaniciDosyaIslemleri {
 
                 String[] parcalar = satir.split(";");
                 String rol = parcalar[0];
-                String kullaniciAdi = parcalar[1];
-                String sifre = parcalar[2];
+                String isim = parcalar[1];
+                String kullaniciAdi = parcalar[2];
+                String sifre = parcalar[3];
 
                 if (kapasite == elemanSayisi) {
                     Kullanici[] geciciDizi = kullanicilar;
@@ -77,10 +93,10 @@ public class KullaniciDosyaIslemleri {
                 }
 
                 if (rol.equals("ADMIN"))
-                    kullanicilar[elemanSayisi++] = new Admin(kullaniciAdi, sifre);
+                    kullanicilar[elemanSayisi++] = new Admin(rol, isim, kullaniciAdi, sifre);
 
                 else
-                    kullanicilar[elemanSayisi++] = new NormalKullanici(kullaniciAdi, sifre);
+                    kullanicilar[elemanSayisi++] = new NormalKullanici(rol, isim, kullaniciAdi, sifre);
             }
             
         } catch (Exception e) {

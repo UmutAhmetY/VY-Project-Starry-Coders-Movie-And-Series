@@ -5,9 +5,27 @@ public abstract class Kullanici {
     private int kullaniciSayisi;
     protected String kullaniciAdi;
     protected String sifre;
+    protected String rol;
+    protected String isim;
     private Kullanici[] kullanicilar = new Kullanici[kullaniciKapasitesi];
 
     public abstract void girisBilgileriKontrol(String kullaniciAdi, String sifre);
+
+    public String getRol() {
+        return rol;
+    }
+
+    public String getIsim() {
+        return isim;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
+    }
+
+    public void setIsim(String isim) {
+        this.isim = isim;
+    }
 
     public int getKullaniciKapasitesi() {
         return kullaniciKapasitesi;
@@ -59,7 +77,9 @@ public abstract class Kullanici {
         }
     }
 
-    public Kullanici(String kullaniciAdi, String sifre) {
+    public Kullanici(String rol, String isim, String kullaniciAdi, String sifre) {
+        setRol(rol);
+        setIsim(isim);
         setKullaniciAdi(kullaniciAdi);
         setSifre(sifre);
     }

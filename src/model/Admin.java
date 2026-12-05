@@ -6,8 +6,8 @@ public class Admin extends Kullanici{
 
     }
 
-    public Admin(String kullaniciAdi, String sifre) {
-        super(kullaniciAdi, sifre);
+    public Admin(String rol, String isim, String kullaniciAdi, String sifre) {
+        super(rol, isim, kullaniciAdi, sifre);
     }
 
 }

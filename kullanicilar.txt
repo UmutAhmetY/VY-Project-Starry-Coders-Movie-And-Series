@@ -1,5 +1,1 @@
-NORMAL;goksu;göksu
-NORMAL;dvtdmrl;47634763
-NORMAL;hasanadaryakut;21diyarbakir21
-ADMIN;umutahmety;umutahmet1
-NORMAL;omer;omer1
+NORMAL;Umut Ahmet Yıldırım;umutahmety;umutahmet1

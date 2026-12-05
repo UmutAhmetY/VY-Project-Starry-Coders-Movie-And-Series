@@ -12,8 +12,8 @@ public class NormalKullanici extends Kullanici {
         return kullanici;
     }*/
 
-        public NormalKullanici(String kullaniciAdi, String sifre) {
-            super(kullaniciAdi, sifre);
+        public NormalKullanici(String rol, String isim, String kullaniciAdi, String sifre) {
+            super(rol, isim, kullaniciAdi, sifre);
         }
 
         public NormalKullanici() {
