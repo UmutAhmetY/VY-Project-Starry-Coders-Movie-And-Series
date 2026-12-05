@@ -1,9 +1,12 @@
 package view;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import model.Kullanici;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 
 
 public class KullaniciController {
@@ -11,6 +14,7 @@ public class KullaniciController {
     private Kullanici kullanici;
     private Button seciliButton = null;
 
+    @FXML private ScrollPane anaScrollPane;
     @FXML private Label merhabaLabel;
     @FXML private Button ilkHarfiIcerenBtn;
     @FXML private Button hesapBtn;
@@ -18,15 +22,26 @@ public class KullaniciController {
     @FXML private Button icerikAraBtn;
     @FXML private Button planimBtn;
     @FXML private Button katalogBtn;
+    @FXML private Button kullanicilarBtn;
     
 
     @FXML
     public void initialize() {
+
+        anaScrollPane.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
+        Platform.runLater(() -> {
+            Node viewport = anaScrollPane.lookup(".viewport");
+            if (viewport != null)
+                viewport.setStyle("-fx-background-color: transparent;");
+        });
+
         butonEfektiEkle(hesapBtn);
         butonEfektiEkle(icerikAraBtn);
         butonEfektiEkle(anaSayfaBtn);
         butonEfektiEkle(planimBtn);
         butonEfektiEkle(katalogBtn);
+        butonEfektiEkle(kullanicilarBtn);
     }
 
     public void setKullanici(Kullanici kullanici) {
