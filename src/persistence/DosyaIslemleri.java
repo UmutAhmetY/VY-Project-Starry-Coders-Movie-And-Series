@@ -22,7 +22,7 @@ public class DosyaIslemleri {
     private static final int DIZI_ALAN_SAYISI = 10;
 
     private final String dosyaYolu;
-    
+
 
     public DosyaIslemleri(String dosyaYolu) {
         this.dosyaYolu = dosyaYolu;
@@ -65,6 +65,59 @@ public class DosyaIslemleri {
         }
     }
 
+
+    public Icerik[] okumaYap(String sahip) {
+        File dosya = new File(dosyaYolu);
+        if (!dosya.exists()) {
+            return new Icerik[0];
+        }
+
+        String aranacakSahip = alaniTemizle(sahip);
+        Icerik[] icerikler = new Icerik[BASLANGIC_KAPASITESI];
+        int icerikSayisi = 0;
+
+        try (BufferedReader okuyucu = new BufferedReader(new FileReader(dosya, StandardCharsets.UTF_8))) {
+            String satir;
+            while ((satir = okuyucu.readLine()) != null) {
+                if (satir.trim().isEmpty()) {
+                    continue;
+                }
+
+                String satirinSahibi = satir.split(AYIRICI)[0];
+                if (!satirinSahibi.equals(aranacakSahip)) {
+                    continue;
+                }
+
+                Icerik icerik = satirdanIcerikOlustur(satir);
+                if (icerik == null) {
+                    continue;
+                }
+
+                if (icerikSayisi == icerikler.length) {
+                    icerikler = icerikDizisiniBuyut(icerikler);
+                }
+                icerikler[icerikSayisi] = icerik;
+                icerikSayisi++;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+
+        Icerik[] sonuc = new Icerik[icerikSayisi];
+        for (int i = 0; i < icerikSayisi; i++) {
+            sonuc[i] = icerikler[i];
+        }
+        return sonuc;
+    }
+
+    public Icerik[] katalogOku() {
+        return okumaYap(KATALOG_SAHIBI);
+    }
+
+    public boolean katalogKaydet(Icerik[] icerikler) {
+        return kayitYap(KATALOG_SAHIBI, icerikler);
+    }
 
 
     private String satiraCevir(String sahip, Icerik icerik) {
@@ -185,5 +238,14 @@ public class DosyaIslemleri {
         }
 
         return null;
+    }
+
+
+    private Icerik[] icerikDizisiniBuyut(Icerik[] eskiDizi) {
+        Icerik[] yeniDizi = new Icerik[eskiDizi.length * 2];
+        for (int i = 0; i < eskiDizi.length; i++) {
+            yeniDizi[i] = eskiDizi[i];
+        }
+        return yeniDizi;
     }
 }
