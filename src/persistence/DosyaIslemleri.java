@@ -11,21 +11,26 @@ public class DosyaIslemleri {
     public static void icerikKaydet(Icerik icerik) {
 
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(ICERİK_DOSYALARI, true))) {
-            String contentType;
+            String contentType; // Değişken türü belirtmek için
             if (icerik instanceof Film) {
                 contentType = "FILM";
-                yazici.write(contentType + ";" + icerik.getId() + ";" + icerik.getAd() + ";" + icerik.getSure());
+
+                yazici.write(contentType + ";" + icerik.getId() + ";" + icerik.getAd() + ";"
+                        + icerik.getSure() + ";" + icerik.getTur() + ";" + icerik.getIzlemeDurumu());
+
                 yazici.newLine();
             } else {
                 contentType = "DIZI";
-                yazici.write(contentType + ";" + ((Dizi) icerik).getAd() + ";" + ((Dizi) icerik).getTur() + ";"
-                        + ((Dizi) icerik).getSure());
+
+                yazici.write(contentType + ";" + icerik.getId() + ";" + icerik.getAd() + ";"
+                        + icerik.getSure() + ";" + icerik.getTur() + ";" + ((Dizi) icerik).getToplamBolumSayisi() + ";"
+                        + ((Dizi) icerik).getBolumBasiSure() + ";" + ((Dizi) icerik).getIzlenenBolumSayisi() + ";"
+                        + ((Dizi) icerik).getIzlemeDurumu());
+
                 yazici.newLine();
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
-
 }
