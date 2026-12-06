@@ -40,7 +40,7 @@ public class DosyaIslemleri {
             return false;
         }
 
-        try (BufferedWriter yazici = new BufferedWriter(new FileWriter(dosyaYolu, StandardCharsets.UTF_8, false))) { //true yazmadık çünkü silinmek istenen dosya üstte kalıyor false yazınca dosyayı baştan tekrar yazıyor
+        try (BufferedWriter yazici = new BufferedWriter(new FileWriter(dosyaYolu, StandardCharsets.UTF_8, false))) { //true yazmadık çünkü silinmek istenen satır üstte kalıyor false yazınca dosyayı baştan tekrar yazıyor
             for (int i = 0; i < korunanSatirlar.length; i++) { //korunan satırları yazıyoruz
                 yazici.write(korunanSatirlar[i]);
                 yazici.newLine();
