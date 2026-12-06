@@ -9,6 +9,7 @@ import model.Dizi;
 import model.Icerik;
 import java.io.BufferedWriter;
 import java.io.FileWriter; 
+import model.Film;
 
 public class DosyaIslemleri {
 
@@ -17,8 +18,11 @@ public class DosyaIslemleri {
     private static final String DIZI_ETIKETI = "DIZI";
     private static final String KATALOG_SAHIBI = "KATALOG";
     private static final int BASLANGIC_KAPASITESI = 10;
+    private static final int FILM_ALAN_SAYISI = 7;
+    private static final int DIZI_ALAN_SAYISI = 10;
 
     private final String dosyaYolu;
+    
 
     public DosyaIslemleri(String dosyaYolu) {
         this.dosyaYolu = dosyaYolu;
@@ -101,6 +105,7 @@ public class DosyaIslemleri {
         return metin.replace(AYIRICI, ",").trim();
     }
 
+
     private String[] digerSatirlariOku(String sahip) {
         File dosya = new File(dosyaYolu);
         if (!dosya.exists()) {  //Dosya yoksa boş bir dizi döndürür
@@ -150,4 +155,35 @@ public class DosyaIslemleri {
         return yeniDizi;
     }
     
+
+    private Icerik satirdanIcerikOlustur(String satir) {
+        String[] parcalar = satir.split(AYIRICI, -1);
+
+        try {
+            String etiket = parcalar[1].trim();
+            int id = Integer.parseInt(parcalar[2].trim());
+            String ad = parcalar[3].trim();
+            String tur = parcalar[4].trim();
+            int sure = Integer.parseInt(parcalar[5].trim());
+            String izlemeDurumu = parcalar[6].trim();
+
+            if (etiket.equals(FILM_ETIKETI) && parcalar.length == FILM_ALAN_SAYISI) {
+                Film film = new Film(id, sure, ad, tur);
+                film.setIzlemeDurumu(izlemeDurumu);
+                return film;
+            }
+
+            if (etiket.equals(DIZI_ETIKETI) && parcalar.length == DIZI_ALAN_SAYISI) {
+                int bolumBasiSure = Integer.parseInt(parcalar[7].trim());
+                int izlenenBolumSayisi = Integer.parseInt(parcalar[8].trim());
+                int toplamBolumSayisi = Integer.parseInt(parcalar[9].trim());
+                return new Dizi(id, sure, ad, tur, izlemeDurumu, bolumBasiSure, izlenenBolumSayisi, toplamBolumSayisi);
+            }
+
+        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+            System.out.println("Bozuk satır atlandı: " + satir);
+        }
+
+        return null;
+    }
 }
