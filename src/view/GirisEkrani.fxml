@@ -178,16 +178,72 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="40.0">
                      <children>
-                        <PasswordField fx:id="sifrePasswordField" maxWidth="300.0" minWidth="300.0" prefWidth="300.0" promptText="Şifre" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #7711d6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </PasswordField>
-                        <PasswordField fx:id="sifreDogrulamaPasswordField" managed="false" maxWidth="300.0" minWidth="300.0" prefWidth="300.0" promptText="Şifre Tekrarı" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #7711d6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </PasswordField>
+                        <HBox fx:id="sifreHBox" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <StackPane fx:id="sifreStackPane" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <PasswordField fx:id="sifrePasswordField" maxWidth="300.0" minWidth="300.0" prefWidth="300.0" promptText="Şifre" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #7711d6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
+                                       <font>
+                                          <Font size="15.0" />
+                                       </font>
+                                    </PasswordField>
+                                    <TextField fx:id="sifreTextField" managed="false" maxWidth="300.0" minWidth="300.0" prefWidth="300.0" promptText="Şifre" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #7711d6; -fx-padding: 5 5 5 5; -fx-background-radius: 8; -fx-border-radius: 8;" visible="false">
+                                       <font>
+                                          <Font size="15.0" />
+                                       </font>
+                                    </TextField>
+                                    <Button fx:id="sifreyiGorBtn" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                                       <graphic>
+                                          <ImageView fx:id="sifreyiGorBtnImage" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/eye-crossed.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <StackPane.margin>
+                                          <Insets left="260.0" />
+                                       </StackPane.margin>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                 </children>
+                              </StackPane>
+                           </children>
+                        </HBox>
+                        <HBox fx:id="sifreTekrariHBox" managed="false" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <StackPane fx:id="sifreTekrariStackPane" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <PasswordField fx:id="sifreDogrulamaPasswordField" managed="false" maxWidth="300.0" minWidth="300.0" prefWidth="300.0" promptText="Şifre Tekrarı" style="-fx-background-color: #1f1f1f; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-color: #7711d6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;">
+                                       <font>
+                                          <Font size="15.0" />
+                                       </font>
+                                    </PasswordField>
+                                    <TextField fx:id="sifreTekrariTextField" managed="false" promptText="Şifre Tekrarı" style="-fx-background-color: #1f1f1f; -fx-border-color: #7711d6; -fx-text-fill: white; -fx-prompt-text-fill: #888888; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5 5 5 5;" visible="false">
+                                       <font>
+                                          <Font size="15.0" />
+                                       </font>
+                                    </TextField>
+                                    <Button fx:id="sifreyiGorBtn2" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-border-color: transparent;" visible="false">
+                                       <graphic>
+                                          <ImageView fx:id="sifreyiGorBtn2Image" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/eye-crossed.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <StackPane.margin>
+                                          <Insets left="260.0" />
+                                       </StackPane.margin>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                 </children>
+                              </StackPane>
+                           </children>
+                        </HBox>
                      </children>
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="45.0">
