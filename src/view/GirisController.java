@@ -278,7 +278,7 @@ public class GirisController {
                     animasyon.setOnFinished( e -> {
                         if (rol.equals("ADMIN")) {
                             Admin admin = new Admin(rol, isim, kullaniciAdi, sifre);
-                            ekranDegistir(event, "/view/AdminPaneli.fxml", admin);
+                            ekranDegistir(event, "/view/KullaniciPaneli.fxml", admin);
                         }
                         else {
                             NormalKullanici normalKullanici = new NormalKullanici(rol, isim, kullaniciAdi, sifre);

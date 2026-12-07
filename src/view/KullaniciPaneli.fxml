@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
@@ -10,13 +11,14 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="anaBorderPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #1e1824;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.KullaniciController">
    <left>
-      <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="280.0" minHeight="0.0" minWidth="240.0" prefWidth="260.0" style="-fx-background-color: #170030; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 0 3 0 0; -fx-border-color: #320157;" BorderPane.alignment="CENTER">
+      <VBox fx:id="solMenuVBox" alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="280.0" minHeight="0.0" minWidth="240.0" prefWidth="260.0" style="-fx-background-color: #170030; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 0 3 0 0; -fx-border-color: #320157;" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER" prefHeight="76.0" prefWidth="237.0" spacing="5.0" style="-fx-border-width: 0; -fx-border-color: #320157;">
                <VBox.margin>
@@ -33,7 +35,7 @@
                   </Label>
                </children>
             </HBox>
-            <Button fx:id="anaSayfaBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;" text="Ana Sayfa" textFill="WHITE">
+            <Button fx:id="anaSayfaBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#anaEkranListele" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-font-size: 13;" text="Ana Sayfa" textFill="WHITE">
                <VBox.margin>
                   <Insets bottom="5.0" left="8.0" right="8.0" top="5.0" />
                </VBox.margin>
@@ -49,8 +51,12 @@
                         <Image url="@images/home.png" />
                      </image>
                   </ImageView>
-               </graphic></Button>
-            <Button fx:id="planimBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;" text="Planım" textFill="WHITE">
+               </graphic>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="planimBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#planimListele" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-font-size: 13;" text="Planım" textFill="WHITE">
                <VBox.margin>
                   <Insets bottom="5.0" left="8.0" right="8.0" top="5.0" />
                </VBox.margin>
@@ -66,8 +72,12 @@
                         <Image url="@images/plan.png" />
                      </image>
                   </ImageView>
-               </graphic></Button>
-            <Button fx:id="icerikAraBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;" text="İçerik Ara">
+               </graphic>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="icerikAraBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#icerikAra" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-font-size: 13;" text="İçerik Ara">
                <VBox.margin>
                   <Insets bottom="5.0" left="8.0" right="8.0" top="5.0" />
                </VBox.margin>
@@ -83,8 +93,12 @@
                         <Image url="@images/search.png" />
                      </image>
                   </ImageView>
-               </graphic></Button>
-            <Button fx:id="katalogBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;" text="Katalog">
+               </graphic>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="katalogBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#katalogListele" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-font-size: 13;" text="Katalog">
                <VBox.margin>
                   <Insets bottom="5.0" left="8.0" right="8.0" top="5.0" />
                </VBox.margin>
@@ -100,13 +114,18 @@
                         <Image url="@images/book.png" />
                      </image>
                   </ImageView>
-               </graphic></Button>
-            <Button fx:id="kullanicilarBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-font-weight: bold;" text="Kullanıcılar">
+               </graphic>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="adminPaneliBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#adminPaneliListele" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 13;" text="Admin Paneli">
                <graphic>
                   <ImageView fitHeight="25.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@images/user.png" />
-                     </image></ImageView>
+                        <Image url="@images/admin-alt.png" />
+                     </image>
+                  </ImageView>
                </graphic>
                <font>
                   <Font size="13.0" />
@@ -114,22 +133,78 @@
                <padding>
                   <Insets left="30.0" />
                </padding>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
             </Button>
             <Region maxHeight="1.7976931348623157E308" minHeight="0.0" prefHeight="0.0" prefWidth="257.0" VBox.vgrow="ALWAYS" />
-            <Button fx:id="hesapBtn" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="60.0" prefWidth="240.0" style="-fx-background-color: #26004d; -fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 12;" text="{kullanıcı adı}" textFill="WHITE">
+            <Button fx:id="hesapBtn" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="60.0" prefWidth="240.0" style="-fx-background-color: #26004d; -fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 12;" textFill="WHITE">
                <VBox.margin>
                   <Insets bottom="10.0" left="5.0" right="5.0" />
                </VBox.margin>
-               <graphic>
-                  <Button fx:id="ilkHarfiIcerenBtn" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: orange; -fx-border-width: 0; -fx-border-color: black; -fx-border-radius: 50;" text="A" textOverrun="CENTER_ELLIPSIS">
-                     <padding>
-                        <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
-                     </padding>
-                  </Button>
-               </graphic>
                <font>
                   <Font size="14.0" />
                </font>
+               <graphic>
+                  <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="240.0">
+                     <children>
+                        <Label fx:id="ilkHarfiIcerenLabel" style="-fx-background-color: orange; -fx-border-radius: 25; -fx-background-radius: 25; -fx-border-width: 2px; -fx-border-color: black;" text="A">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                           <padding>
+                              <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+                           </padding>
+                        </Label>
+                        <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label fx:id="kullaniciAdiLabel" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="142.0" text="{kullanıcı adı}" textFill="WHITE" VBox.vgrow="ALWAYS">
+                                 <padding>
+                                    <Insets left="8.0" />
+                                 </padding>
+                                 <VBox.margin>
+                                    <Insets top="3.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="122.0">
+                                 <children>
+                                    <Label fx:id="rolLabel" text="{rol}" textFill="#625194">
+                                       <padding>
+                                          <Insets left="8.0" />
+                                       </padding>
+                                    </Label>
+                                    <Label text="." textFill="#625194">
+                                       <padding>
+                                          <Insets bottom="5.0" />
+                                       </padding>
+                                       <HBox.margin>
+                                          <Insets left="5.0" />
+                                       </HBox.margin>
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <Button fx:id="cikisYapBtn" mnemonicParsing="false" prefHeight="25.0" prefWidth="64.0" style="-fx-background-color: transparent; -fx-border-color: transparent;" text="Çıkış Yap" textFill="#625194">
+                                       <HBox.margin>
+                                          <Insets left="3.0" />
+                                       </HBox.margin>
+                                       <padding>
+                                          <Insets left="-25.0" right="-25.0" />
+                                       </padding>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </graphic>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
             </Button>
          </children>
          <effect>
@@ -142,29 +217,56 @@
       </VBox>
    </left>
    <center>
-      <VBox prefHeight="107.0" prefWidth="975.0" BorderPane.alignment="TOP_LEFT">
+      <StackPane BorderPane.alignment="TOP_LEFT">
          <BorderPane.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </BorderPane.margin>
          <children>
-            <ScrollPane fx:id="anaScrollPane" fitToWidth="true" prefHeight="681.0" prefWidth="980.0" style="-fx-background-color: #1e1824;">
-               <content>
-                  <VBox prefHeight="680.0" prefWidth="965.0">
-                     <children>
-                        <Label fx:id="merhabaLabel" style="-fx-text-fill: white; -fx-font-weight: bold;">
-                           <font>
-                              <Font size="25.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets left="25.0" top="10.0" />
-                           </VBox.margin>
-                        </Label>
-                        <HBox prefHeight="252.0" prefWidth="978.0" spacing="25.0" />
-                     </children>
-                  </VBox>
-               </content>
-            </ScrollPane>
+            <VBox prefHeight="107.0" prefWidth="975.0">
+               <children>
+                  <ScrollPane fx:id="anaScrollPane" fitToWidth="true" prefHeight="681.0" prefWidth="980.0" style="-fx-background-color: #1e1824;">
+                     <content>
+                        <VBox prefHeight="680.0" prefWidth="965.0">
+                           <children>
+                              <Label fx:id="merhabaLabel" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 25px;">
+                                 <font>
+                                    <Font size="25.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets left="25.0" top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox alignment="CENTER" prefHeight="252.0" prefWidth="978.0" spacing="25.0">
+                                 <children>
+                                    <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #29252b;" HBox.hgrow="ALWAYS" />
+                                    <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #29252b;" HBox.hgrow="ALWAYS" />
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
+                                 </padding>
+                                 <VBox.margin>
+                                    <Insets top="15.0" />
+                                 </VBox.margin>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
+            <HBox fx:id="bildirimHBox" alignment="TOP_CENTER" managed="false" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label fx:id="bildirimLabel" scaleX="1.6" scaleY="1.5" style="-fx-font-weight: bold;">
+                     <HBox.margin>
+                        <Insets top="40.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+               <StackPane.margin>
+                  <Insets top="20.0" />
+               </StackPane.margin>
+            </HBox>
          </children>
-      </VBox>
+      </StackPane>
    </center>
 </BorderPane>

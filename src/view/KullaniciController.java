@@ -1,12 +1,25 @@
 package view;
 
+import java.io.IOException;
+import javafx.util.Duration;
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.SequentialTransition;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import model.Kullanici;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 
 public class KullaniciController {
@@ -14,15 +27,22 @@ public class KullaniciController {
     private Kullanici kullanici;
     private Button seciliButton = null;
 
+    @FXML private BorderPane anaBorderPane;
     @FXML private ScrollPane anaScrollPane;
     @FXML private Label merhabaLabel;
-    @FXML private Button ilkHarfiIcerenBtn;
+    @FXML private Label ilkHarfiIcerenLabel;
     @FXML private Button hesapBtn;
+    @FXML private Label kullaniciAdiLabel;
+    @FXML private Label rolLabel;
     @FXML private Button anaSayfaBtn;
     @FXML private Button icerikAraBtn;
     @FXML private Button planimBtn;
     @FXML private Button katalogBtn;
-    @FXML private Button kullanicilarBtn;
+    @FXML private Button adminPaneliBtn;
+    @FXML private Button cikisYapBtn;
+    @FXML private Label bildirimLabel;
+    @FXML private HBox bildirimHBox;
+    @FXML private VBox solMenuVBox;
     
 
     @FXML
@@ -36,23 +56,93 @@ public class KullaniciController {
                 viewport.setStyle("-fx-background-color: transparent;");
         });
 
-        butonEfektiEkle(hesapBtn);
+
+        anaBorderPane.widthProperty().addListener((obs, eski, yeni) -> bildirimiOrtala());
+        solMenuVBox.widthProperty().addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
+
+        anaScrollPane.setFocusTraversable(false);
+
+        
         butonEfektiEkle(icerikAraBtn);
         butonEfektiEkle(anaSayfaBtn);
         butonEfektiEkle(planimBtn);
         butonEfektiEkle(katalogBtn);
-        butonEfektiEkle(kullanicilarBtn);
+        butonEfektiEkle(adminPaneliBtn);
+        cikisYapButonEfekti(cikisYapBtn);
     }
-
+    
     public void setKullanici(Kullanici kullanici) {
         this.kullanici = kullanici;
         sahneyiAyarla();
     }
 
+    private void bildirimiOrtala() {
+
+        double solMenuGenisligi = solMenuVBox.getWidth();
+        bildirimHBox.setTranslateX(-(solMenuGenisligi/2));
+    }
+    
     private void sahneyiAyarla() {
         merhabaLabel.setText("Merhaba, "+kullanici.getIsim());
-        hesapBtn.setText(kullanici.getKullaniciAdi());
-        ilkHarfiIcerenBtn.setText(kullanici.getIsim().substring(0, 1));
+        kullaniciAdiLabel.setText(kullanici.getKullaniciAdi());
+        ilkHarfiIcerenLabel.setText(kullanici.getIsim().substring(0, 1));
+        if (kullanici.getRol().equals("ADMIN"))
+            rolLabel.setText("Admin");
+        else {
+            rolLabel.setText("Üye");
+            adminPaneliBtn.setVisible(false);
+            adminPaneliBtn.setManaged(false);
+        }
+
+    }
+
+    public void ekranDegistir(ActionEvent event, String fxmlYolu) {
+
+        try {
+            
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlYolu));
+            Parent kok = loader.load();
+            Stage pencere = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            pencere.setScene(new Scene(kok));
+            pencere.centerOnScreen();
+            pencere.show();
+
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    private void bildirimGoster(String mesaj, String renk) {
+        String normalStil = "-fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 8; -fx-font-weight: bold;";
+        bildirimLabel.setText(mesaj);
+        bildirimLabel.setStyle(normalStil + " -fx-background-color: " + renk + ";");
+        bildirimHBox.setManaged(true);
+        bildirimHBox.setVisible(true);
+        bildirimLabel.setVisible(true);
+        bildirimLabel.setManaged(true);
+
+        PauseTransition bekleme = new PauseTransition(Duration.seconds(4));
+        FadeTransition kaybolma = new FadeTransition(Duration.seconds(0.6), bildirimLabel);
+        FadeTransition ortayaCikma = new FadeTransition(Duration.seconds(0.3), bildirimLabel);
+
+        ortayaCikma.setFromValue(0);
+        ortayaCikma.setToValue(1);
+        kaybolma.setFromValue(1);
+        kaybolma.setToValue(0);
+
+        SequentialTransition animasyon = new SequentialTransition(ortayaCikma, bekleme, kaybolma);
+        animasyon.play();
+
+        animasyon.setOnFinished(e -> {
+            bildirimHBox.setManaged(false);
+            bildirimHBox.setVisible(false);
+            bildirimLabel.setVisible(false);
+            bildirimLabel.setManaged(false);
+        });
+
     }
 
 
@@ -90,4 +180,38 @@ public class KullaniciController {
                 seciliButton = buton;
         });
     }
+
+    private void cikisYapButonEfekti(Button buton) {
+        String normalStil = "-fx-background-color: transparent; -fx-border-color: transparent; textFill= #625194;";
+        String hoverStil = "-fx-background-color: transparent; -fx-border-color: transparent; textFill= #625194; -fx-underline: true";
+        buton.setOnMouseEntered(e -> buton.setStyle(hoverStil));
+        buton.setOnMouseExited(e -> buton.setStyle(normalStil));
+    }
+
+
+    @FXML
+    private void anaEkranListele() {
+        bildirimGoster("deneme", "#ff0000");
+    }
+
+    @FXML
+    private void planimListele() {
+
+    }
+
+    @FXML 
+    private void icerikAra() {
+
+    }
+
+    @FXML
+    private void katalogListele() {
+
+    }
+
+    @FXML 
+    private void adminPaneliListele() {
+
+    }
 }
+
