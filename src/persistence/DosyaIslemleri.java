@@ -10,18 +10,32 @@ import model.Icerik;
 import java.io.BufferedWriter;
 import java.io.FileWriter; 
 import model.Film;
+import service.IzlemePlani;
 
 public class DosyaIslemleri {
 
     private static final String AYIRICI = ";";
     private static final String FILM_ETIKETI = "FILM";
     private static final String DIZI_ETIKETI = "DIZI";
+    private static final String PLAN_ETIKETI = "PLAN";
     private static final String KATALOG_SAHIBI = "KATALOG";
     private static final int BASLANGIC_KAPASITESI = 10;
     private static final int FILM_ALAN_SAYISI = 7;
     private static final int DIZI_ALAN_SAYISI = 10;
 
     private final String dosyaYolu;
+
+
+    private String planSatirinaCevir(String sahip, IzlemePlani plan) {
+
+    String satir = alaniTemizle(sahip)
+            + AYIRICI + PLAN_ETIKETI
+            + AYIRICI + plan.getPlanId()
+            + AYIRICI + alaniTemizle(plan.getPlanAdi());
+
+    return satir;
+}
+
 
 
     public DosyaIslemleri(String dosyaYolu) {

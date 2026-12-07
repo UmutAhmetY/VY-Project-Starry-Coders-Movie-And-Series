@@ -1,6 +1,7 @@
 
 package service;
 
+import java.util.UUID;
 import model.Icerik;
 import model.Film;
 import model.Dizi;
@@ -9,13 +10,43 @@ public class IzlemePlani {
 
     private Icerik[] icerikListesi;
     private int elemanSayisi;
+    private String planAdi;
+    private final String planId;
 
-    public IzlemePlani() {
+    
+public IzlemePlani() {
+    this(UUID.randomUUID().toString(), "Yeni İzleme Planı");
+}
 
-        icerikListesi = new Icerik[100];
+public IzlemePlani(String planId, String planAdi) {
 
-        elemanSayisi = 0;
+    if (planId == null || planId.isBlank()) {
+        throw new IllegalArgumentException("Plan ID bos olamaz");
     }
+
+    this.planId = planId;
+    this.planAdi = "Yeni İzleme Planı";
+    setPlanAdi(planAdi);
+
+    icerikListesi = new Icerik[10];
+    elemanSayisi = 0;
+}
+
+
+            public String getPlanId() {
+            return planId;
+            }
+        
+    public String getPlanAdi() {
+        return planAdi;
+        }
+     public boolean setPlanAdi(String yeniAd) {
+            if (yeniAd == null || yeniAd.trim().isEmpty()) {
+                return false; // plan adı null veya boş ise false döndür.
+            }
+           planAdi = yeniAd.trim(); // plan adını günceller
+            return true;
+        }
 
     public boolean icerikEkle(Icerik icerik) {
 
@@ -138,7 +169,7 @@ public class IzlemePlani {
     
 private int karsilastir(Icerik birinci, Icerik ikinci, String kriter) {
 
-    if ("süre".equalsIgnoreCase(kriter)) {
+    if ("sure".equalsIgnoreCase(kriter)) {
         return Integer.compare(birinci.getSure(), ikinci.getSure()); // süreye göre değer döndürüyoruz.
     }
 
@@ -187,6 +218,10 @@ public void sirala(String kriter) {
 
     public void planiListele() {
 
+       System.out.println("Izleme Plani: " + planAdi);
+       System.out.println("--------------------");
+       
+       
         if (elemanSayisi == 0) {
             System.out.println("Izleme plani bos.");
             return;
@@ -232,9 +267,7 @@ public Icerik[] getAktifIcerikler() {
     return aktifIcerikler;
 }
 
-public int getElemanSayisi() {
-    return elemanSayisi;
-}
+
 
 
 
