@@ -1,5 +1,7 @@
 package view;
 
+import service.IzlemePlani;
+
 import java.io.IOException;
 import javafx.util.Duration;
 import javafx.animation.FadeTransition;
@@ -89,10 +91,6 @@ public class KullaniciController {
             adminPaneliBtn.setManaged(false);
         }
 
-    }
-
-    public void oranAyarla() {
-        
     }
 
 

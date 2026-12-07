@@ -1,15 +1,40 @@
 package model;
 
+import service.IzlemePlani;
+
 public abstract class Kullanici {
-    private int kullaniciKapasitesi = 5;
-    private int kullaniciSayisi;
     protected String kullaniciAdi;
     protected String sifre;
     protected String rol;
     protected String isim;
-    private Kullanici[] kullanicilar = new Kullanici[kullaniciKapasitesi];
+    private int izlemePlaniIcerikKapasitesi = 5;
+    private int izlemePlaniKapasitesi = 2;
+    private int mevcutIzlemePlaniSayisi;
+    protected IzlemePlani[] izlemePlaniListesi = new IzlemePlani[izlemePlaniIcerikKapasitesi]; 
+    
+    public void izlemePlaniOlustur() {
+
+        int isaretci = 0;
+        if (izlemePlaniKapasitesi == mevcutIzlemePlaniSayisi) {
+
+            IzlemePlani[] geciciIzlemePlani = izlemePlaniListesi;
+            izlemePlaniKapasitesi *= 2;
+            izlemePlaniListesi = new IzlemePlani[izlemePlaniKapasitesi];
+
+            for (int i = 0; i < geciciIzlemePlani.length; i++) {
+                if (geciciIzlemePlani[i] != null) {
+                    izlemePlaniListesi[isaretci] = geciciIzlemePlani[i];
+                    isaretci++;
+                }
+            }
+        } 
+
+
+        //BU METOT YARIM!!! HENÜZ TAMAMLANMADI DOKUNMA
+    }
 
     public abstract void girisBilgileriKontrol(String kullaniciAdi, String sifre);
+
 
     public String getRol() {
         return rol;
@@ -25,10 +50,6 @@ public abstract class Kullanici {
 
     public void setIsim(String isim) {
         this.isim = isim;
-    }
-
-    public int getKullaniciKapasitesi() {
-        return kullaniciKapasitesi;
     }
 
     public String getKullaniciAdi() {
@@ -52,29 +73,6 @@ public abstract class Kullanici {
             return false;
         this.kullaniciAdi = kullaniciAdi.trim();
         return true;
-    }
-
-    public void kullaniciEkle(Kullanici kullanici) {
-        for (int i = 0; i < kullanicilar.length; i++) {
-            
-            if (kullaniciKapasitesi == kullaniciSayisi) {
-                Kullanici[] geciciDizi = kullanicilar;
-                kullaniciKapasitesi *= 2;
-
-                kullanicilar = new Kullanici[kullaniciKapasitesi];
-                for (int j = 0; j < kullaniciKapasitesi/2; j++) {
-                    kullanicilar[j] = geciciDizi[j];
-                }
-            }
-
-            if (kullanicilar[i] != null)
-                continue;
-            else {
-                kullanicilar[i] = kullanici;
-                kullaniciSayisi++;
-                return;
-            }
-        }
     }
 
     public Kullanici(String rol, String isim, String kullaniciAdi, String sifre) {
