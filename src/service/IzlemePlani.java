@@ -3,6 +3,7 @@ package service;
 
 import java.util.UUID;
 import model.Icerik;
+import model.Kullanici;
 import model.Film;
 import model.Dizi;
 
@@ -12,13 +13,17 @@ public class IzlemePlani {
     private int elemanSayisi;
     private String planAdi;
     private final String planId;
-
+    private Kullanici sahip;
     
-public IzlemePlani() {
-    this(UUID.randomUUID().toString(), "Yeni İzleme Planı");
+public IzlemePlani(Kullanici sahip) {
+    this.sahip = sahip;
+    this.planId = UUID.randomUUID().toString();
+    this.planAdi = "Yeni İzleme Planı";
 }
 
-public IzlemePlani(String planId, String planAdi) {
+//geçici olarak askıya alındı
+
+/*public IzlemePlani(String planId, String planAdi, Kullanici sahip) {
 
     if (planId == null || planId.isBlank()) {
         throw new IllegalArgumentException("Plan ID bos olamaz");
@@ -30,7 +35,8 @@ public IzlemePlani(String planId, String planAdi) {
 
     icerikListesi = new Icerik[10];
     elemanSayisi = 0;
-}
+    this.sahip = sahip;
+}*/
 
 
             public String getPlanId() {
@@ -268,7 +274,9 @@ public Icerik[] getAktifIcerikler() {
 }
 
 
-
+    public void izlemePlaniOlustur() {
+        
+    }
 
 
 

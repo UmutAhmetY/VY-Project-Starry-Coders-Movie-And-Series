@@ -11,7 +11,9 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import model.Dizi;
 import model.Kullanici;
+import persistence.DosyaIslemleri;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -28,6 +30,9 @@ import javafx.stage.Stage;
 public class KullaniciController {
 
     private Kullanici kullanici;
+    private DosyaIslemleri dosyaIslemleri = new DosyaIslemleri("icerikler.txt");
+    private final Dizi dizi1 = new Dizi(80, 100, "Breaking Bad", "Aksiyon", "İzlenmedi", 10,
+    3, 10);
     
     @FXML private Pane izlemeOrani;
     @FXML private Pane izlemeOraniArkaPlan;
@@ -102,7 +107,8 @@ public class KullaniciController {
             Parent kok = loader.load();
             Stage pencere = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-            pencere.setScene(new Scene(kok));
+            pencere.setScene(new Scene(kok, 1280, 720));
+            pencere.setResizable(true);
             pencere.centerOnScreen();
             pencere.show();
 
@@ -179,8 +185,8 @@ public class KullaniciController {
     }
 
     private void cikisYapButonEfekti(Button buton) {
-        String normalStil = "-fx-background-color: transparent; -fx-border-color: transparent; textFill= #625194;";
-        String hoverStil = "-fx-background-color: transparent; -fx-border-color: transparent; textFill= #625194; -fx-underline: true";
+        String normalStil = "-fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: #625194;";
+        String hoverStil = "-fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: #625194; -fx-underline: true;";
         buton.setOnMouseEntered(e -> buton.setStyle(hoverStil));
         buton.setOnMouseExited(e -> buton.setStyle(normalStil));
     }
@@ -198,7 +204,8 @@ public class KullaniciController {
 
     @FXML 
     private void icerikAra() {
-
+        kullanici.getIzlemePlaniListeleri()[0].icerikEkle(dizi1);
+        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), dosyaIslemleri.okumaYap("umutahmety")));
     }
 
     @FXML
@@ -210,5 +217,11 @@ public class KullaniciController {
     private void adminPaneliListele() {
 
     }
+
+    @FXML 
+    private void cikisYapTiklandi(ActionEvent event) {
+        ekranDegistir(event, "/view/GirisEkrani.fxml");
+    }
+
 }
 

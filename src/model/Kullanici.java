@@ -7,23 +7,32 @@ public abstract class Kullanici {
     protected String sifre;
     protected String rol;
     protected String isim;
-    private int izlemePlaniIcerikKapasitesi = 5;
     private int izlemePlaniKapasitesi = 2;
-    private int mevcutIzlemePlaniSayisi;
-    protected IzlemePlani[] izlemePlaniListesi = new IzlemePlani[izlemePlaniIcerikKapasitesi]; 
+    private int mevcutIzlemePlaniSayisi = 0;
+    protected IzlemePlani[] izlemePlaniListeleri = new IzlemePlani[izlemePlaniKapasitesi];
     
+
+    public void izlemePlaniListesiEkle() {
+        izlemePlaniListeleri = new IzlemePlani[izlemePlaniKapasitesi];
+    }
+
+    public IzlemePlani[] getIzlemePlaniListeleri() {
+        return izlemePlaniListeleri;
+    }
+
+
     public void izlemePlaniOlustur() {
 
         int isaretci = 0;
         if (izlemePlaniKapasitesi == mevcutIzlemePlaniSayisi) {
 
-            IzlemePlani[] geciciIzlemePlani = izlemePlaniListesi;
+            IzlemePlani[] geciciIzlemePlani = izlemePlaniListeleri;
             izlemePlaniKapasitesi *= 2;
-            izlemePlaniListesi = new IzlemePlani[izlemePlaniKapasitesi];
+            izlemePlaniListeleri = new IzlemePlani[izlemePlaniKapasitesi];
 
             for (int i = 0; i < geciciIzlemePlani.length; i++) {
                 if (geciciIzlemePlani[i] != null) {
-                    izlemePlaniListesi[isaretci] = geciciIzlemePlani[i];
+                    izlemePlaniListeleri[isaretci] = geciciIzlemePlani[i];
                     isaretci++;
                 }
             }

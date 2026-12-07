@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
@@ -55,7 +56,6 @@ public class GirisController {
     @FXML private StackPane sifreTekrariStackPane;
     @FXML private HBox sifreHBox;
     @FXML private HBox sifreTekrariHBox;
-    @FXML private StackPane kayitOlStackPane;
     @FXML private VBox hesapOlusturVBox;
     @FXML private StackPane acilisStackPane;
     @FXML private Label basariBildirimiLabel;
@@ -180,51 +180,19 @@ public class GirisController {
     @FXML
     private void kayıtOlTiklandi() {
         girisEkraniAnaLabel.setText(" Kayıt Ol");
-        sifreTekrariHBox.setVisible(true);
-        sifreTekrariHBox.setManaged(true);
-        sifreTekrariStackPane.setVisible(true);
-        sifreTekrariStackPane.setManaged(true);
-        sifreyiGorBtn2.setVisible(true);
-        sifreyiGorBtn2.setManaged(true);
-        hesapOlusturVBox.setManaged(true);
-        hesapOlusturVBox.setVisible(true);
-        isimTextField.setVisible(true);
-        isimTextField.setManaged(true);
-        sifreDogrulamaPasswordField.setManaged(true);
-        sifreDogrulamaPasswordField.setVisible(true);
-        hesapOlusturBtn.setVisible(true);
-        hesapOlusturBtn.setManaged(true);
-        zatenHesabinVarMiBtn.setVisible(true);
-        zatenHesabinVarMiBtn.setManaged(true);
-        
-        
-        sifreTextField.setVisible(false);
-        sifreTextField.setManaged(false);
-        sifreTekrariTextField.setVisible(false);
-        sifreTekrariTextField.setManaged(false);
+
+        sifreTekrariBilesenleriniAyarla(true);
+        hesapOlusturmaBilesenleriniAyarla(true);
+
+
         girisYapBtn.setVisible(false);
         girisYapBtn.setManaged(false);
         kayitOlBtn.setVisible(false);
         kayitOlBtn.setManaged(false);
         
-
-        kullaniciAdiTextField.clear();
-        isimTextField.clear();
-        sifreTextField.clear();
-        sifrePasswordField.clear();
-        sifreDogrulamaPasswordField.clear();
-        sifreTekrariTextField.clear();
-
-
-        sifreGorunuyorMu = false;
-        sifreyiGorBtnImage.setImage(kapaliGozIkonu);
-        sifreTextField.setVisible(false);
-        sifreTextField.setManaged(false);
-
-        sifreTekrariGorunuyorMu = false;
-        sifreyiGorBtn2Image.setImage(kapaliGozIkonu);
-        sifreTekrariTextField.setVisible(false);
-        sifreTekrariTextField.setManaged(false);
+        sifreTekrariGorunurluguDegistir(false);
+        sifreGorunurluguDegistir(false);
+        textFieldVePasswordFieldTemizle();
         
     }
 
@@ -233,39 +201,17 @@ public class GirisController {
         girisEkraniAnaLabel.setText("Giriş Yap");
         
 
-        sifreTekrariStackPane.setVisible(false);
-        sifreTekrariStackPane.setManaged(false);
+        hesapOlusturmaBilesenleriniAyarla(false);
+        sifreGorunurluguDegistir(false);
+        sifreTekrariGorunurluguDegistir(false);
+
+        textFieldVePasswordFieldTemizle();
+
+        
         sifreTekrariHBox.setVisible(false);
         sifreTekrariHBox.setManaged(false);
-        sifreyiGorBtn2.setVisible(false);
-        sifreyiGorBtn.setManaged(false);
-        hesapOlusturVBox.setVisible(false);
-        hesapOlusturVBox.setManaged(false);
-        isimTextField.setVisible(false);
-        isimTextField.setManaged(false);
-        sifreDogrulamaPasswordField.setManaged(false);
-        sifreDogrulamaPasswordField.setVisible(false);
-        hesapOlusturBtn.setVisible(false);
-        hesapOlusturBtn.setManaged(false);
-        zatenHesabinVarMiBtn.setVisible(false);
-        zatenHesabinVarMiBtn.setManaged(false);
-
-
-        kullaniciAdiTextField.clear();
-        sifrePasswordField.clear();
-        sifreTextField.clear();
-
-
-        sifreTekrariGorunuyorMu = false;
-        sifreyiGorBtn2Image.setImage(kapaliGozIkonu);
-        sifreTekrariTextField.setVisible(false);
-        sifreTekrariTextField.setManaged(false);
-
-
-        sifreGorunuyorMu = false;
-        sifreyiGorBtnImage.setImage(kapaliGozIkonu);
-        sifreTextField.setVisible(false);
-        sifreTextField.setManaged(false);
+        sifreTekrariStackPane.setVisible(false);
+        sifreTekrariStackPane.setManaged(false);
         
         girisYapBtn.setVisible(true);
         girisYapBtn.setManaged(true);
@@ -289,55 +235,32 @@ public class GirisController {
                 KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(isimTextField.getText().trim(), kullaniciAdiTextField.getText(), sifrePasswordField.getText());
 
             else {
-            bildirimGoster(
-                    "Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı (\"?\") İnceleyin.",
-                    "#d24133;");
-            kullaniciAdiTextField.clear();
-            sifrePasswordField.clear();
-            sifreTextField.clear();
-            sifreTekrariTextField.clear();
-            sifreDogrulamaPasswordField.clear();
-            return;
-        }
+                bildirimGoster("Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı (\"?\") İnceleyin.", "#d24133;");
+
+                textFieldVePasswordFieldTemizle();
+                return;
+            }
 
             bildirimGoster("Hesap Oluşturma Başarılı!", "#2ecc71");
             bildirimBasariSesi.play();
-            kullaniciAdiTextField.clear();
-            isimTextField.clear();
-            sifrePasswordField.clear();
-            sifreDogrulamaPasswordField.clear();
-            sifreTextField.clear();
-            sifreTekrariTextField.clear();
-            sifreTekrariStackPane.setVisible(false);
-            sifreTekrariStackPane.setManaged(false);
-            sifreTekrariHBox.setVisible(false);
-            sifreTekrariHBox.setManaged(false);
-            kayitOlStackPane.setVisible(false);
-            kayitOlStackPane.setManaged(false);
-            isimTextField.setVisible(false);
-            isimTextField.setManaged(false);
-            hesapOlusturVBox.setManaged(false);
-            hesapOlusturVBox.setVisible(false);
+
+            textFieldVePasswordFieldTemizle();
+
+            sifreGorunurluguDegistir(false);
+            hesapOlusturmaBilesenleriniAyarla(false);
+            sifreTekrariBilesenleriniAyarla(false);
+            
+
             girisYapBtn.setVisible(true);
             girisYapBtn.setManaged(true);
             kayitOlBtn.setVisible(true);
             kayitOlBtn.setManaged(true);
-            hesapOlusturBtn.setVisible(false);
-            hesapOlusturBtn.setManaged(false);
-            sifreDogrulamaPasswordField.setVisible(false);
-            sifreDogrulamaPasswordField.setManaged(false);
-            zatenHesabinVarMiBtn.setVisible(false);
-            zatenHesabinVarMiBtn.setManaged(false);
             girisEkraniAnaLabel.setText("Giriş Yap");
         }
         
         else {
-            bildirimGoster(
-                    "Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı (\"?\") İnceleyin.",
-                    "#e12817");
-            kullaniciAdiTextField.clear();
-            sifrePasswordField.clear();
-            sifreDogrulamaPasswordField.clear();
+            bildirimGoster("Hesap Oluşturma Başarısız. Daha Fazla Bilgi İçin\nKullanıcı Adı Kurallarımızı (\"?\") İnceleyin.", "#e12817");
+            textFieldVePasswordFieldTemizle();
         }
     }
 
@@ -460,41 +383,88 @@ public class GirisController {
             if (buton == sifreyiGorBtn) {
 
                 if (sifreGorunuyorMu == true) {
-                    sifreTextField.setVisible(false);
-                    sifreTextField.setManaged(false);
                     sifrePasswordField.setText(sifreTextField.getText());
-                    sifreyiGorBtnImage.setImage(kapaliGozIkonu);
-                    sifreGorunuyorMu = false;
+                    sifreGorunurluguDegistir(false);
                 }
                 else {
-                    sifreTextField.setVisible(true);
-                    sifreTextField.setManaged(true);
                     sifreTextField.setText(sifrePasswordField.getText());
-                    sifreyiGorBtnImage.setImage(acikGozIkonu);
-                    sifreGorunuyorMu = true;
+                    sifreGorunurluguDegistir(true);
                 }
             }
 
             else if (buton == sifreyiGorBtn2) {
 
                 if (sifreTekrariGorunuyorMu == true) {
-                    sifreTekrariTextField.setVisible(false);
-                    sifreTekrariTextField.setManaged(false);
                     sifreDogrulamaPasswordField.setText(sifreTekrariTextField.getText());
-                    sifreyiGorBtn2Image.setImage(kapaliGozIkonu);
-                    sifreTekrariGorunuyorMu = false;
+                    sifreTekrariGorunurluguDegistir(false);
                 }
                 else {
-                    sifreTekrariTextField.setVisible(true);
-                    sifreTekrariTextField.setManaged(true);
                     sifreTekrariTextField.setText(sifreDogrulamaPasswordField.getText());
-                    sifreyiGorBtn2Image.setImage(acikGozIkonu);
-                    sifreTekrariGorunuyorMu = true;
+                    sifreTekrariGorunurluguDegistir(true);
                 }
             }
         });
 
 
+    }
+
+    private void sifreGorunurluguDegistir(boolean bool) {
+
+        sifreGorunuyorMu = bool;
+
+        if (sifreGorunuyorMu == true)
+            sifreyiGorBtnImage.setImage(acikGozIkonu);
+
+        else 
+            sifreyiGorBtnImage.setImage(kapaliGozIkonu);
+
+        sifreTextField.setVisible(sifreGorunuyorMu);
+        sifreTextField.setManaged(sifreGorunuyorMu);
+    }
+
+    private void sifreTekrariGorunurluguDegistir(boolean bool) {
+
+        sifreGorunuyorMu = bool;
+
+        if (bool == true)
+            sifreyiGorBtn2Image.setImage(acikGozIkonu);
+        else
+            sifreyiGorBtn2Image.setImage(kapaliGozIkonu);
+
+
+        sifreTekrariTextField.setVisible(sifreGorunuyorMu);
+        sifreTekrariTextField.setManaged(sifreGorunuyorMu);
+    }
+
+    private void textFieldVePasswordFieldTemizle() {
+        kullaniciAdiTextField.clear();
+        isimTextField.clear();
+        sifreTextField.clear();
+        sifrePasswordField.clear();
+        sifreDogrulamaPasswordField.clear();
+        sifreTekrariTextField.clear();
+    }
+
+    private void sifreTekrariBilesenleriniAyarla(boolean bool) {
+        sifreTekrariStackPane.setVisible(bool);
+        sifreTekrariStackPane.setManaged(bool);
+        sifreTekrariHBox.setVisible(bool);
+        sifreTekrariHBox.setManaged(bool);
+        sifreyiGorBtn2.setVisible(bool);
+        sifreyiGorBtn2.setManaged(bool);
+    }
+
+    private void hesapOlusturmaBilesenleriniAyarla(boolean bool) {
+        hesapOlusturVBox.setManaged(bool);
+        hesapOlusturVBox.setVisible(bool);
+        isimTextField.setVisible(bool);
+        isimTextField.setManaged(bool);
+        sifreDogrulamaPasswordField.setManaged(bool);
+        sifreDogrulamaPasswordField.setVisible(bool);
+        hesapOlusturBtn.setVisible(bool);
+        hesapOlusturBtn.setManaged(bool);
+        zatenHesabinVarMiBtn.setVisible(bool);
+        zatenHesabinVarMiBtn.setManaged(bool);
     }
 
 }
