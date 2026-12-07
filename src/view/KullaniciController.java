@@ -18,6 +18,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -25,8 +26,9 @@ import javafx.stage.Stage;
 public class KullaniciController {
 
     private Kullanici kullanici;
-    private Button seciliButton = null;
-
+    
+    @FXML private Pane izlemeOrani;
+    @FXML private Pane izlemeOraniArkaPlan;
     @FXML private BorderPane anaBorderPane;
     @FXML private ScrollPane anaScrollPane;
     @FXML private Label merhabaLabel;
@@ -43,11 +45,12 @@ public class KullaniciController {
     @FXML private Label bildirimLabel;
     @FXML private HBox bildirimHBox;
     @FXML private VBox solMenuVBox;
+    private Button seciliButton;
     
-
+    
     @FXML
     public void initialize() {
-
+        seciliButton = anaSayfaBtn;
         anaScrollPane.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
         Platform.runLater(() -> {
@@ -57,11 +60,9 @@ public class KullaniciController {
         });
 
 
-        anaBorderPane.widthProperty().addListener((obs, eski, yeni) -> bildirimiOrtala());
         solMenuVBox.widthProperty().addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
 
         anaScrollPane.setFocusTraversable(false);
-
         
         butonEfektiEkle(icerikAraBtn);
         butonEfektiEkle(anaSayfaBtn);
@@ -74,12 +75,6 @@ public class KullaniciController {
     public void setKullanici(Kullanici kullanici) {
         this.kullanici = kullanici;
         sahneyiAyarla();
-    }
-
-    private void bildirimiOrtala() {
-
-        double solMenuGenisligi = solMenuVBox.getWidth();
-        bildirimHBox.setTranslateX(-(solMenuGenisligi/2));
     }
     
     private void sahneyiAyarla() {
@@ -95,6 +90,11 @@ public class KullaniciController {
         }
 
     }
+
+    public void oranAyarla() {
+        
+    }
+
 
     public void ekranDegistir(ActionEvent event, String fxmlYolu) {
 
@@ -167,13 +167,12 @@ public class KullaniciController {
         );
 
 
-        buton.setOnMouseClicked(e -> 
-            {
-                if (seciliButton != null) {
-                    seciliButton.setStyle(normalStil);
-                    if (seciliButton == hesapBtn)
-                        seciliButton.setStyle(hoverStil+ "-fx-background-radius: 12; -fx-font-size: 14px;");
-                }
+        buton.setOnMouseClicked(e -> {
+
+                seciliButton.setStyle(normalStil);
+                if (seciliButton == hesapBtn)
+                    seciliButton.setStyle(hoverStil+ "-fx-background-radius: 12; -fx-font-size: 14px;");
+
                 buton.setStyle(basisStil+" -fx-background-radius: 8;");
                 if (buton == hesapBtn)
                     buton.setStyle(basisStil+" -fx-background-radius: 18; -fx-font-size: 14px;");
@@ -191,7 +190,7 @@ public class KullaniciController {
 
     @FXML
     private void anaEkranListele() {
-        bildirimGoster("deneme", "#ff0000");
+        
     }
 
     @FXML

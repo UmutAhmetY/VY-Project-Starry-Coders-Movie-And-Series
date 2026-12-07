@@ -232,7 +232,9 @@ public Icerik[] getAktifIcerikler() {
     return aktifIcerikler;
 }
 
-
+public int getElemanSayisi() {
+    return elemanSayisi;
+}
 
 
 

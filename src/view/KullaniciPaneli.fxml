@@ -10,6 +10,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -35,7 +36,7 @@
                   </Label>
                </children>
             </HBox>
-            <Button fx:id="anaSayfaBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#anaEkranListele" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-font-size: 13;" text="Ana Sayfa" textFill="WHITE">
+            <Button fx:id="anaSayfaBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#anaEkranListele" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: #45008e; -fx-background-radius: 8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: WHITE;" text="Ana Sayfa" textFill="WHITE">
                <VBox.margin>
                   <Insets bottom="5.0" left="8.0" right="8.0" top="5.0" />
                </VBox.margin>
@@ -238,7 +239,43 @@
                               </Label>
                               <HBox alignment="CENTER" prefHeight="252.0" prefWidth="978.0" spacing="25.0">
                                  <children>
-                                    <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #29252b;" HBox.hgrow="ALWAYS" />
+                                    <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="30.0" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #29252b;" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label alignment="TOP_CENTER" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold; -fx-alignment: top-center;" text="İzleme listenizde {sayı} içerik var">
+                                             <VBox.margin>
+                                                <Insets top="8.0" />
+                                             </VBox.margin>
+                                          </Label>
+                                          <StackPane prefHeight="20.0" prefWidth="200.0">
+                                             <children>
+                                                <Pane fx:id="izlemeOraniArkaPlan" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #591c85; -fx-background-radius: 10;">
+                                                   <StackPane.margin>
+                                                      <Insets left="15.0" right="15.0" />
+                                                   </StackPane.margin>
+                                                </Pane>
+                                                <HBox prefHeight="20.0" prefWidth="352.0">
+                                                   <children>
+                                                      <Pane fx:id="izlemeOrani" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #9f32ed; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                                                         <effect>
+                                                            <DropShadow>
+                                                               <color>
+                                                                  <Color red="0.6235294342041016" green="0.19607843458652496" blue="0.929411768913269" />
+                                                               </color>
+                                                            </DropShadow>
+                                                         </effect>
+                                                      </Pane>
+                                                      <Region maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                                                   </children>
+                                                   <StackPane.margin>
+                                                      <Insets left="15.0" right="15.0" />
+                                                   </StackPane.margin>
+                                                </HBox>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets left="15.0" right="15.0" />
+                                             </VBox.margin>
+                                          </StackPane>
+                                       </children></VBox>
                                     <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #29252b;" HBox.hgrow="ALWAYS" />
                                  </children>
                                  <padding>
