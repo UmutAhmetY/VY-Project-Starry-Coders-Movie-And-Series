@@ -12,6 +12,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import model.Dizi;
+import model.IcerikTuru;
+import model.IzlemeDurumu;
 import model.Kullanici;
 import persistence.DosyaIslemleri;
 import javafx.scene.Node;
@@ -26,35 +28,51 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-
 public class KullaniciController {
 
     private Kullanici kullanici;
     private DosyaIslemleri dosyaIslemleri = new DosyaIslemleri("icerikler.txt");
-    private final Dizi dizi1 = new Dizi(80, 100, "Breaking Bad", "Aksiyon", "İzlenmedi", 10,
-    3, 10);
-    
-    @FXML private Pane izlemeOrani;
-    @FXML private Pane izlemeOraniArkaPlan;
-    @FXML private BorderPane anaBorderPane;
-    @FXML private ScrollPane anaScrollPane;
-    @FXML private Label merhabaLabel;
-    @FXML private Label ilkHarfiIcerenLabel;
-    @FXML private Button hesapBtn;
-    @FXML private Label kullaniciAdiLabel;
-    @FXML private Label rolLabel;
-    @FXML private Button anaSayfaBtn;
-    @FXML private Button icerikAraBtn;
-    @FXML private Button planimBtn;
-    @FXML private Button katalogBtn;
-    @FXML private Button adminPaneliBtn;
-    @FXML private Button cikisYapBtn;
-    @FXML private Label bildirimLabel;
-    @FXML private HBox bildirimHBox;
-    @FXML private VBox solMenuVBox;
+    private final Dizi dizi1 = new Dizi(80, 100, "Breaking Bad", IcerikTuru.AKSIYON, IzlemeDurumu.IZLENMEDI, 10,
+            3, 10);
+
+    @FXML
+    private Pane izlemeOrani;
+    @FXML
+    private Pane izlemeOraniArkaPlan;
+    @FXML
+    private BorderPane anaBorderPane;
+    @FXML
+    private ScrollPane anaScrollPane;
+    @FXML
+    private Label merhabaLabel;
+    @FXML
+    private Label ilkHarfiIcerenLabel;
+    @FXML
+    private Button hesapBtn;
+    @FXML
+    private Label kullaniciAdiLabel;
+    @FXML
+    private Label rolLabel;
+    @FXML
+    private Button anaSayfaBtn;
+    @FXML
+    private Button icerikAraBtn;
+    @FXML
+    private Button planimBtn;
+    @FXML
+    private Button katalogBtn;
+    @FXML
+    private Button adminPaneliBtn;
+    @FXML
+    private Button cikisYapBtn;
+    @FXML
+    private Label bildirimLabel;
+    @FXML
+    private HBox bildirimHBox;
+    @FXML
+    private VBox solMenuVBox;
     private Button seciliButton;
-    
-    
+
     @FXML
     public void initialize() {
         seciliButton = anaSayfaBtn;
@@ -66,11 +84,11 @@ public class KullaniciController {
                 viewport.setStyle("-fx-background-color: transparent;");
         });
 
-
-        solMenuVBox.widthProperty().addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
+        solMenuVBox.widthProperty()
+                .addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
 
         anaScrollPane.setFocusTraversable(false);
-        
+
         butonEfektiEkle(icerikAraBtn);
         butonEfektiEkle(anaSayfaBtn);
         butonEfektiEkle(planimBtn);
@@ -78,14 +96,14 @@ public class KullaniciController {
         butonEfektiEkle(adminPaneliBtn);
         cikisYapButonEfekti(cikisYapBtn);
     }
-    
+
     public void setKullanici(Kullanici kullanici) {
         this.kullanici = kullanici;
         sahneyiAyarla();
     }
-    
+
     private void sahneyiAyarla() {
-        merhabaLabel.setText("Merhaba, "+kullanici.getIsim());
+        merhabaLabel.setText("Merhaba, " + kullanici.getIsim());
         kullaniciAdiLabel.setText(kullanici.getKullaniciAdi());
         ilkHarfiIcerenLabel.setText(kullanici.getIsim().substring(0, 1));
         if (kullanici.getRol().equals("ADMIN"))
@@ -98,11 +116,10 @@ public class KullaniciController {
 
     }
 
-
     public void ekranDegistir(ActionEvent event, String fxmlYolu) {
 
         try {
-            
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlYolu));
             Parent kok = loader.load();
             Stage pencere = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -112,12 +129,10 @@ public class KullaniciController {
             pencere.centerOnScreen();
             pencere.show();
 
-
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-
 
     private void bildirimGoster(String mesaj, String renk) {
         String normalStil = "-fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 8; -fx-font-weight: bold;";
@@ -149,7 +164,6 @@ public class KullaniciController {
 
     }
 
-
     private void butonEfektiEkle(Button buton) {
         String normalStil = "-fx-background-color: transparent; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: WHITE;";
         String hoverStil = "-fx-background-color: #26004d; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: WHITE;";
@@ -157,30 +171,28 @@ public class KullaniciController {
 
         buton.setOnMouseEntered(e -> {
             if (seciliButton != buton)
-                buton.setStyle(hoverStil+" -fx-background-radius: 8;");
+                buton.setStyle(hoverStil + " -fx-background-radius: 8;");
             if (buton == hesapBtn)
-                buton.setStyle(hoverStil+" -fx-background-radius: 12; -fx-font-size: 14px;");
+                buton.setStyle(hoverStil + " -fx-background-radius: 12; -fx-font-size: 14px;");
         });
 
         buton.setOnMouseExited(e -> {
             if (seciliButton != buton)
-                buton.setStyle(normalStil+" -fx-background-radius: 8;");
+                buton.setStyle(normalStil + " -fx-background-radius: 8;");
             if (buton == hesapBtn && seciliButton != buton)
-                buton.setStyle(hoverStil+" -fx-background-radius: 12; -fx-font-size: 14px;");
-        }
-        );
-
+                buton.setStyle(hoverStil + " -fx-background-radius: 12; -fx-font-size: 14px;");
+        });
 
         buton.setOnMouseClicked(e -> {
 
-                seciliButton.setStyle(normalStil);
-                if (seciliButton == hesapBtn)
-                    seciliButton.setStyle(hoverStil+ "-fx-background-radius: 12; -fx-font-size: 14px;");
+            seciliButton.setStyle(normalStil);
+            if (seciliButton == hesapBtn)
+                seciliButton.setStyle(hoverStil + "-fx-background-radius: 12; -fx-font-size: 14px;");
 
-                buton.setStyle(basisStil+" -fx-background-radius: 8;");
-                if (buton == hesapBtn)
-                    buton.setStyle(basisStil+" -fx-background-radius: 18; -fx-font-size: 14px;");
-                seciliButton = buton;
+            buton.setStyle(basisStil + " -fx-background-radius: 8;");
+            if (buton == hesapBtn)
+                buton.setStyle(basisStil + " -fx-background-radius: 18; -fx-font-size: 14px;");
+            seciliButton = buton;
         });
     }
 
@@ -191,10 +203,9 @@ public class KullaniciController {
         buton.setOnMouseExited(e -> buton.setStyle(normalStil));
     }
 
-
     @FXML
     private void anaEkranListele() {
-        
+
     }
 
     @FXML
@@ -202,7 +213,7 @@ public class KullaniciController {
 
     }
 
-    @FXML 
+    @FXML
     private void icerikAra() {
         System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), dosyaIslemleri.okumaYap("umutahmety")));
     }
@@ -212,15 +223,14 @@ public class KullaniciController {
 
     }
 
-    @FXML 
+    @FXML
     private void adminPaneliListele() {
 
     }
 
-    @FXML 
+    @FXML
     private void cikisYapTiklandi(ActionEvent event) {
         ekranDegistir(event, "/view/GirisEkrani.fxml");
     }
 
 }
-
