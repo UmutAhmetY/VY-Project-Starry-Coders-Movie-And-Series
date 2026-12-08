@@ -4,10 +4,10 @@ public abstract class Icerik {
     protected final int id;
     protected int sure;
     protected final String ad;
-    protected final String tur;
-    protected String izlemeDurumu;
+    protected final IcerikTuru tur;
+    protected IzlemeDurumu izlemeDurumu;
 
-    public Icerik(int id, int sure, String ad, String tur, String izlemeDurumu) {
+    public Icerik(int id, int sure, String ad, IcerikTuru tur, IzlemeDurumu izlemeDurumu) {
         this.id = id;
         this.sure = sure;
         this.ad = ad;
@@ -15,8 +15,8 @@ public abstract class Icerik {
         this.izlemeDurumu = izlemeDurumu;
     }
 
-    public Icerik(int id, int sure, String ad, String tur) {
-        this(id, sure, ad, tur, "İzlenmedi");
+    public Icerik(int id, int sure, String ad, IcerikTuru tur) {
+        this(id, sure, ad, tur, IzlemeDurumu.IZLENMEDI);
     }
 
     public abstract double tamamlanmaOraniHesapla();
@@ -37,15 +37,15 @@ public abstract class Icerik {
         return ad;
     }
 
-    public String getTur() {
+    public IcerikTuru getTur() {
         return tur;
     }
 
-    public String getIzlemeDurumu() {
+    public IzlemeDurumu getIzlemeDurumu() {
         return izlemeDurumu;
     }
 
-    public void setIzlemeDurumu(String izlemeDurumu) {
+    public void setIzlemeDurumu(IzlemeDurumu izlemeDurumu) {
         this.izlemeDurumu = izlemeDurumu;
     }
 }
