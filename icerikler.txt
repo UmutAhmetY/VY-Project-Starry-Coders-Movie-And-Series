@@ -1,1 +1,2 @@
-umutahmety;DIZI;80;Breaking Bad;Aksiyon;100;İzlenmedi;10;3;10
+umutahmety;DIZI;80;Breaking Bad;AKSIYON;100;IZLENMEDI;10;3;10
+umutahmety;FILM;1;Interstellar;BILIM_KURGU;120;IZLENMEDI
