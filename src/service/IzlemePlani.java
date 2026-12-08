@@ -1,4 +1,3 @@
-
 package service;
 
 import model.Icerik;
@@ -33,13 +32,14 @@ public class IzlemePlani {
     public boolean icerikEkle(Icerik icerik) {
 
         if (icerik == null) {
-            return false;               // içerik null ise ekleme yapmamamk için false döndürüyoruz.
+            return false; // içerik null ise ekleme yapmamamk için false döndürüyoruz.
         }
 
         for (int i = 0; i < elemanSayisi; i++) {
 
             if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd())
-                    && icerikListesi[i].getClass() == icerik.getClass()) {  //aynı içerik varsa eklememek için false döndürüyoruz.
+                    && icerikListesi[i].getClass() == icerik.getClass()) { // aynı içerik varsa eklememek için false
+                                                                           // döndürüyoruz.
 
                 return false;
             }
@@ -60,9 +60,11 @@ public class IzlemePlani {
 
         for (int i = 0; i < elemanSayisi; i++) { // i ile sileceğimiz içeriği arıyoruz
 
-            if (icerikListesi[i].getId() == id) { // bulduktan sonra j ile kaydırma yapmak için yeni bir döngü başlatıyoruz.
+            if (icerikListesi[i].getId() == id) { // bulduktan sonra j ile kaydırma yapmak için yeni bir döngü
+                                                  // başlatıyoruz.
 
-                for (int j = i; j < elemanSayisi - 1; j++) { // elemanlarımızı kaydırarak istediğimiz inxdeki elemani siliyoruz. 
+                for (int j = i; j < elemanSayisi - 1; j++) { // elemanlarımızı kaydırarak istediğimiz inxdeki elemani
+                                                             // siliyoruz.
                     icerikListesi[j] = icerikListesi[j + 1];
                 }
 
@@ -77,10 +79,11 @@ public class IzlemePlani {
         return false;
     }
 
-    public void icerikGuncelle(int id, String yeniDurum) {
+    public void icerikGuncelle(int id, IzlemeDurumu yeniDurum) {
 
-        for (int i = 0; i < elemanSayisi; i++) {        // tüm icerik listesini dolaşıyoruz ve aradığımız içerikse izleme durumunu
-                                                        // değişiyoruz
+        for (int i = 0; i < elemanSayisi; i++) { // tüm icerik listesini dolaşıyoruz ve aradığımız içerikse izleme
+                                                 // durumunu
+                                                 // değişiyoruz
             if (icerikListesi[i].getId() == id) {
 
                 icerikListesi[i].setIzlemeDurumu(yeniDurum);
@@ -96,13 +99,17 @@ public class IzlemePlani {
 
         for (int i = 0; i < elemanSayisi; i++) {
 
-     if (icerikListesi[i].getId() == id   && icerikListesi[i] instanceof Dizi) {          // burada hem istediğimiz içerik mi ve dizi olup olmadığını kontrol
-                                                                                        // ediyoruz.
-                 
+            if (icerikListesi[i].getId() == id && icerikListesi[i] instanceof Dizi) { // burada hem istediğimiz içerik
+                                                                                      // mi ve dizi olup olmadığını
+                                                                                      // kontrol
+                                                                                      // ediyoruz.
+
                 Dizi dizi = (Dizi) icerikListesi[i]; // dizi nesnesine erişebilmek için yeni bir referans oluşturyoruz.
 
-     if (izlenenBolum >= 0  && izlenenBolum <= dizi.getToplamBolumSayisi()) {    // burda izlenen bölüm değişkenimizi 0 dan küçük ve toplam bölümden az
-                                                                                // olduğundan emin oluyoruz.
+                if (izlenenBolum >= 0 && izlenenBolum <= dizi.getToplamBolumSayisi()) { // burda izlenen bölüm
+                                                                                        // değişkenimizi 0 dan küçük ve
+                                                                                        // toplam bölümden az
+                                                                                        // olduğundan emin oluyoruz.
 
                     dizi.setIzlenenBolumSayisi(izlenenBolum); // izlenen bölümü güncelliyoruz.
 
@@ -148,55 +155,49 @@ public class IzlemePlani {
 
     }
 
-    
-private int karsilastir(Icerik birinci, Icerik ikinci, String kriter) {
+    private int karsilastir(Icerik birinci, Icerik ikinci, String kriter) {
 
-    if ("süre".equalsIgnoreCase(kriter)) {
-        return Integer.compare(birinci.getSure(), ikinci.getSure()); // süreye göre değer döndürüyoruz.
-    }
+        if ("süre".equalsIgnoreCase(kriter)) {
+            return Integer.compare(birinci.getSure(), ikinci.getSure()); // süreye göre değer döndürüyoruz.
+        }
 
-    if ("ad".equalsIgnoreCase(kriter)) {
-        return birinci.getAd().compareToIgnoreCase(ikinci.getAd());
-    }
+        if ("ad".equalsIgnoreCase(kriter)) {
+            return birinci.getAd().compareToIgnoreCase(ikinci.getAd());
+        }
 
-    if ("tamamlanma".equalsIgnoreCase(kriter)) {
-        return Double.compare(
-            birinci.tamamlanmaOraniHesapla(),
-            ikinci.tamamlanmaOraniHesapla()
-        );
-    }
-
-    throw new IllegalArgumentException("Gecersiz siralama kriteri");
-}
-
-
-
-
-    
-public void sirala(String kriter) {
-
-    if (kriter == null || (!"ad".equalsIgnoreCase(kriter) && !"sure".equalsIgnoreCase(kriter) && !"tamamlanma".equalsIgnoreCase(kriter))) {
+        if ("tamamlanma".equalsIgnoreCase(kriter)) {
+            return Double.compare(
+                    birinci.tamamlanmaOraniHesapla(),
+                    ikinci.tamamlanmaOraniHesapla());
+        }
 
         throw new IllegalArgumentException("Gecersiz siralama kriteri");
     }
 
-    for (int i = 1; i < elemanSayisi; i++) {
+    public void sirala(String kriter) {
 
-        Icerik secilen = icerikListesi[i];
+        if (kriter == null || (!"ad".equalsIgnoreCase(kriter) && !"sure".equalsIgnoreCase(kriter)
+                && !"tamamlanma".equalsIgnoreCase(kriter))) {
 
-        int j = i - 1;
-
-        while (j >= 0 && karsilastir(icerikListesi[j], secilen, kriter) > 0) {
-
-            icerikListesi[j + 1] = icerikListesi[j];
-
-            j--;
+            throw new IllegalArgumentException("Gecersiz siralama kriteri");
         }
 
-        icerikListesi[j + 1] = secilen;
-    }
-}
+        for (int i = 1; i < elemanSayisi; i++) {
 
+            Icerik secilen = icerikListesi[i];
+
+            int j = i - 1;
+
+            while (j >= 0 && karsilastir(icerikListesi[j], secilen, kriter) > 0) {
+
+                icerikListesi[j + 1] = icerikListesi[j];
+
+                j--;
+            }
+
+            icerikListesi[j + 1] = secilen;
+        }
+    }
 
     public void planiListele() {
 
@@ -233,24 +234,14 @@ public void sirala(String kriter) {
         icerikListesi = yeniDizi;
     }
 
+    public Icerik[] getAktifIcerikler() {
 
-public Icerik[] getAktifIcerikler() {
+        Icerik[] aktifIcerikler = new Icerik[elemanSayisi];
 
-    Icerik[] aktifIcerikler = new Icerik[elemanSayisi];
+        for (int i = 0; i < elemanSayisi; i++) {
+            aktifIcerikler[i] = icerikListesi[i];
+        }
 
-    for (int i = 0; i < elemanSayisi; i++) {
-        aktifIcerikler[i] = icerikListesi[i];
+        return aktifIcerikler;
     }
-
-    return aktifIcerikler;
-}
-
-
-
-
-
-
-
-
-
 }

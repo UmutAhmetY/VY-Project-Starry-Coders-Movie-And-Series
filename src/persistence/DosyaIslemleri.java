@@ -7,8 +7,10 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import model.Dizi;
 import model.Icerik;
+import model.IcerikTuru;
+import model.IzlemeDurumu;
 import java.io.BufferedWriter;
-import java.io.FileWriter; 
+import java.io.FileWriter;
 import model.Film;
 
 public class DosyaIslemleri {
@@ -23,17 +25,13 @@ public class DosyaIslemleri {
 
     private final String dosyaYolu;
 
-
-
     public DosyaIslemleri(String dosyaYolu) {
         this.dosyaYolu = dosyaYolu;
     }
 
-
     public String getDosyaYolu() {
         return dosyaYolu;
     }
-    
 
     public boolean kayitYap(String sahip, Icerik[] icerikler) {
         if (icerikler == null) {
@@ -45,8 +43,21 @@ public class DosyaIslemleri {
             return false;
         }
 
-        try (BufferedWriter yazici = new BufferedWriter(new FileWriter(dosyaYolu, StandardCharsets.UTF_8, false))) { //true yazmadık çünkü silinmek istenen satır üstte kalıyor false yazınca dosyayı baştan tekrar yazıyor
-            for (int i = 0; i < korunanSatirlar.length; i++) { //korunan satırları yazıyoruz
+        try (BufferedWriter yazici = new BufferedWriter(new FileWriter(dosyaYolu, StandardCharsets.UTF_8, false))) { // true
+                                                                                                                     // yazmadık
+                                                                                                                     // çünkü
+                                                                                                                     // silinmek
+                                                                                                                     // istenen
+                                                                                                                     // satır
+                                                                                                                     // üstte
+                                                                                                                     // kalıyor
+                                                                                                                     // false
+                                                                                                                     // yazınca
+                                                                                                                     // dosyayı
+                                                                                                                     // baştan
+                                                                                                                     // tekrar
+                                                                                                                     // yazıyor
+            for (int i = 0; i < korunanSatirlar.length; i++) { // korunan satırları yazıyoruz
                 yazici.write(korunanSatirlar[i]);
                 yazici.newLine();
             }
@@ -65,7 +76,6 @@ public class DosyaIslemleri {
             return false;
         }
     }
-
 
     public Icerik[] okumaYap(String sahip) {
         File dosya = new File(dosyaYolu);
@@ -120,7 +130,6 @@ public class DosyaIslemleri {
         return kayitYap(KATALOG_SAHIBI, icerikler);
     }
 
-
     private String satiraCevir(String sahip, Icerik icerik) {
         String etiket;
         if (icerik instanceof Dizi) {
@@ -129,18 +138,21 @@ public class DosyaIslemleri {
             etiket = FILM_ETIKETI;
         }
 
-        //Dizi ve film ortak
-        //String'in içinde ; var olmasını engellliyor alaniTemizle
-        String satir = alaniTemizle(sahip) 
+        String turStr = (icerik.getTur() != null) ? icerik.getTur().name() : "";
+        String durumStr = (icerik.getIzlemeDurumu() != null) ? icerik.getIzlemeDurumu().name() : "";
+
+        // Dizi ve film ortak
+        // String'in içinde ; var olmasını engellliyor alaniTemizle
+        String satir = alaniTemizle(sahip)
                 + AYIRICI + etiket
                 + AYIRICI + icerik.getId()
                 + AYIRICI + alaniTemizle(icerik.getAd())
-                + AYIRICI + alaniTemizle(icerik.getTur())
+                + AYIRICI + alaniTemizle(turStr)
                 + AYIRICI + icerik.getSure()
-                + AYIRICI + alaniTemizle(icerik.getIzlemeDurumu());
+                + AYIRICI + alaniTemizle(durumStr);
 
-        //Sadece bu üç bilgi dizilerde var
-        if (icerik instanceof Dizi) { 
+        // Sadece bu üç bilgi dizilerde var
+        if (icerik instanceof Dizi) {
             Dizi dizi = (Dizi) icerik;
             satir = satir
                     + AYIRICI + dizi.getBolumBasiSure()
@@ -151,7 +163,6 @@ public class DosyaIslemleri {
         return satir;
     }
 
-
     private String alaniTemizle(String metin) {
         if (metin == null) {
             return "";
@@ -159,10 +170,9 @@ public class DosyaIslemleri {
         return metin.replace(AYIRICI, ",").trim();
     }
 
-
     private String[] digerSatirlariOku(String sahip) {
         File dosya = new File(dosyaYolu);
-        if (!dosya.exists()) {  //Dosya yoksa boş bir dizi döndürür
+        if (!dosya.exists()) { // Dosya yoksa boş bir dizi döndürür
             return new String[0];
         }
 
@@ -179,27 +189,28 @@ public class DosyaIslemleri {
 
                 String satirinSahibi = satir.split(AYIRICI)[0];
                 if (satirinSahibi.equals(aranacakSahip)) {
-                    continue; //eğer eşit olursa atlıyoruz çünkü eski satır ve yeni satır çakışmasın diye
+                    continue; // eğer eşit olursa atlıyoruz çünkü eski satır ve yeni satır çakışmasın diye
                 }
 
-                if (satirSayisi == satirlar.length) { //Satır dolunca boyutu arttırıyoruz
+                if (satirSayisi == satirlar.length) { // Satır dolunca boyutu arttırıyoruz
                     satirlar = satirDizisiniBuyut(satirlar);
                 }
                 satirlar[satirSayisi] = satir;
                 satirSayisi++;
             }
-        } catch (IOException e) { //okuma yarım kalıp hata verirse yanlış bir yazma (eksik) olmasın diye catch bloğu var null döndürecek
+        } catch (IOException e) { // okuma yarım kalıp hata verirse yanlış bir yazma (eksik) olmasın diye catch
+                                  // bloğu var null döndürecek
             e.printStackTrace();
             return null;
         }
 
-        String[] sonuc = new String[satirSayisi]; //elimizdeki dizinin dolu olan kısımları ile yeni bir sonuç dizisi oluşturduk
+        String[] sonuc = new String[satirSayisi]; // elimizdeki dizinin dolu olan kısımları ile yeni bir sonuç dizisi
+                                                  // oluşturduk
         for (int i = 0; i < satirSayisi; i++) {
             sonuc[i] = satirlar[i];
         }
         return sonuc;
     }
-    
 
     private String[] satirDizisiniBuyut(String[] eskiDizi) {
         String[] yeniDizi = new String[eskiDizi.length * 2];
@@ -208,7 +219,6 @@ public class DosyaIslemleri {
         }
         return yeniDizi;
     }
-    
 
     private Icerik satirdanIcerikOlustur(String satir) {
         String[] parcalar = satir.split(AYIRICI, -1);
@@ -217,9 +227,9 @@ public class DosyaIslemleri {
             String etiket = parcalar[1].trim();
             int id = Integer.parseInt(parcalar[2].trim());
             String ad = parcalar[3].trim();
-            String tur = parcalar[4].trim();
+            IcerikTuru tur = IcerikTuru.valueOf(parcalar[4].trim());
             int sure = Integer.parseInt(parcalar[5].trim());
-            String izlemeDurumu = parcalar[6].trim();
+            IzlemeDurumu izlemeDurumu = IzlemeDurumu.valueOf(parcalar[6].trim());
 
             if (etiket.equals(FILM_ETIKETI) && parcalar.length == FILM_ALAN_SAYISI) {
                 Film film = new Film(id, sure, ad, tur);
@@ -234,13 +244,12 @@ public class DosyaIslemleri {
                 return new Dizi(id, sure, ad, tur, izlemeDurumu, bolumBasiSure, izlenenBolumSayisi, toplamBolumSayisi);
             }
 
-        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+        } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
             System.out.println("Bozuk satır atlandı: " + satir);
         }
 
         return null;
     }
-
 
     private Icerik[] icerikDizisiniBuyut(Icerik[] eskiDizi) {
         Icerik[] yeniDizi = new Icerik[eskiDizi.length * 2];

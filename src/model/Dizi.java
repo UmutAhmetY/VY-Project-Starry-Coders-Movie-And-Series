@@ -6,7 +6,8 @@ public class Dizi extends Icerik {
     private int bolumBasiSure;
 
     // Constructor
-    public Dizi(int id, int sure, String ad, String tur, String izlemeDurumu, int bolumBasiSure, int izlenenBolumSayisi, int toplamBolumSayisi) {
+    public Dizi(int id, int sure, String ad, IcerikTuru tur, IzlemeDurumu izlemeDurumu, int bolumBasiSure,
+            int izlenenBolumSayisi, int toplamBolumSayisi) {
         super(id, sure, ad, tur, izlemeDurumu);
         this.bolumBasiSure = bolumBasiSure;
         this.izlenenBolumSayisi = izlenenBolumSayisi;
@@ -15,7 +16,8 @@ public class Dizi extends Icerik {
 
     @Override
     public double tamamlanmaOraniHesapla() {
-        if (toplamBolumSayisi == 0) return 0.0;
+        if (toplamBolumSayisi == 0)
+            return 0.0;
         return ((double) izlenenBolumSayisi / toplamBolumSayisi) * 100.0;
     }
 
