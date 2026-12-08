@@ -1,6 +1,5 @@
 package view;
 
-import service.IzlemePlani;
 
 import java.io.IOException;
 import javafx.util.Duration;
@@ -204,7 +203,8 @@ public class KullaniciController {
 
     @FXML 
     private void icerikAra() {
-        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), dosyaIslemleri.okumaYap("umutahmety")));
+        kullanici.getIzlemePlani().icerikEkle(dizi1);
+        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), kullanici.getIzlemePlani().getAktifIcerikler()));
     }
 
     @FXML
@@ -219,6 +219,7 @@ public class KullaniciController {
 
     @FXML 
     private void cikisYapTiklandi(ActionEvent event) {
+        bildirimGoster("Çıkış Yapılıyor...", "#0ee812");
         ekranDegistir(event, "/view/GirisEkrani.fxml");
     }
 
