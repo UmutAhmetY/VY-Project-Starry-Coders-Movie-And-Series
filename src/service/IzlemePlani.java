@@ -4,6 +4,7 @@ import model.Icerik;
 import model.Kullanici;
 import model.Film;
 import model.Dizi;
+import model.IzlemeDurumu;
 
 public class IzlemePlani {
 
