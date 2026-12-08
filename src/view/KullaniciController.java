@@ -204,7 +204,6 @@ public class KullaniciController {
 
     @FXML 
     private void icerikAra() {
-        kullanici.getIzlemePlaniListeleri()[0].icerikEkle(dizi1);
         System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), dosyaIslemleri.okumaYap("umutahmety")));
     }
 

@@ -1,9 +1,7 @@
 
 package service;
 
-import java.util.UUID;
 import model.Icerik;
-import model.Kullanici;
 import model.Film;
 import model.Dizi;
 
@@ -11,48 +9,13 @@ public class IzlemePlani {
 
     private Icerik[] icerikListesi;
     private int elemanSayisi;
-    private String planAdi;
-    private final String planId;
-    private Kullanici sahip;
-    
-public IzlemePlani(Kullanici sahip) {
-    this.sahip = sahip;
-    this.planId = UUID.randomUUID().toString();
-    this.planAdi = "Yeni İzleme Planı";
-}
 
-//geçici olarak askıya alındı
+    public IzlemePlani() {
 
-/*public IzlemePlani(String planId, String planAdi, Kullanici sahip) {
+        icerikListesi = new Icerik[100];
 
-    if (planId == null || planId.isBlank()) {
-        throw new IllegalArgumentException("Plan ID bos olamaz");
+        elemanSayisi = 0;
     }
-
-    this.planId = planId;
-    this.planAdi = "Yeni İzleme Planı";
-    setPlanAdi(planAdi);
-
-    icerikListesi = new Icerik[10];
-    elemanSayisi = 0;
-    this.sahip = sahip;
-}*/
-
-
-            public String getPlanId() {
-            return planId;
-            }
-        
-    public String getPlanAdi() {
-        return planAdi;
-        }
-     public boolean setPlanAdi(String yeniAd) {
-            if (yeniAd == null || yeniAd.trim().isEmpty()) {
-                return false; // plan adı null veya boş ise false döndür.
-            }
-           planAdi = yeniAd.trim(); // plan adını günceller
-            return true;
-        }
 
     public boolean icerikEkle(Icerik icerik) {
 
@@ -175,7 +138,7 @@ public IzlemePlani(Kullanici sahip) {
     
 private int karsilastir(Icerik birinci, Icerik ikinci, String kriter) {
 
-    if ("sure".equalsIgnoreCase(kriter)) {
+    if ("süre".equalsIgnoreCase(kriter)) {
         return Integer.compare(birinci.getSure(), ikinci.getSure()); // süreye göre değer döndürüyoruz.
     }
 
@@ -224,10 +187,6 @@ public void sirala(String kriter) {
 
     public void planiListele() {
 
-       System.out.println("Izleme Plani: " + planAdi);
-       System.out.println("--------------------");
-       
-       
         if (elemanSayisi == 0) {
             System.out.println("Izleme plani bos.");
             return;
@@ -274,9 +233,7 @@ public Icerik[] getAktifIcerikler() {
 }
 
 
-    public void izlemePlaniOlustur() {
-        
-    }
+
 
 
 

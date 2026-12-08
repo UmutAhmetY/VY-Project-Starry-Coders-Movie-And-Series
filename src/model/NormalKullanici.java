@@ -16,7 +16,4 @@ public class NormalKullanici extends Kullanici {
             super(rol, isim, kullaniciAdi, sifre);
         }
 
-        public NormalKullanici() {
-            
-        }
 } 

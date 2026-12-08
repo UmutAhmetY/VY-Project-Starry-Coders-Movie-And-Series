@@ -7,40 +7,13 @@ public abstract class Kullanici {
     protected String sifre;
     protected String rol;
     protected String isim;
-    private int izlemePlaniKapasitesi = 2;
-    private int mevcutIzlemePlaniSayisi = 0;
-    protected IzlemePlani[] izlemePlaniListeleri = new IzlemePlani[izlemePlaniKapasitesi];
+    protected IzlemePlani izlemePlani;
     
 
-    public void izlemePlaniListesiEkle() {
-        izlemePlaniListeleri = new IzlemePlani[izlemePlaniKapasitesi];
+    public IzlemePlani getIzlemePlani() {
+        return izlemePlani;
     }
 
-    public IzlemePlani[] getIzlemePlaniListeleri() {
-        return izlemePlaniListeleri;
-    }
-
-
-    public void izlemePlaniOlustur() {
-
-        int isaretci = 0;
-        if (izlemePlaniKapasitesi == mevcutIzlemePlaniSayisi) {
-
-            IzlemePlani[] geciciIzlemePlani = izlemePlaniListeleri;
-            izlemePlaniKapasitesi *= 2;
-            izlemePlaniListeleri = new IzlemePlani[izlemePlaniKapasitesi];
-
-            for (int i = 0; i < geciciIzlemePlani.length; i++) {
-                if (geciciIzlemePlani[i] != null) {
-                    izlemePlaniListeleri[isaretci] = geciciIzlemePlani[i];
-                    isaretci++;
-                }
-            }
-        } 
-
-
-        //BU METOT YARIM!!! HENÜZ TAMAMLANMADI DOKUNMA
-    }
 
     public abstract void girisBilgileriKontrol(String kullaniciAdi, String sifre);
 
@@ -70,7 +43,7 @@ public abstract class Kullanici {
     }
 
     public boolean setSifre(String sifre) {
-        if (sifre.trim().length() < 6 || sifre == null) {
+        if (sifre == null || sifre.length() < 6) {
             return false;
         }
         this.sifre = sifre;
@@ -78,7 +51,7 @@ public abstract class Kullanici {
     }
 
     public boolean setKullaniciAdi(String kullaniciAdi) {
-        if (kullaniciAdi.contains(" ") || kullaniciAdi.trim().length() < 4 || kullaniciAdi == null || kullaniciAdi.trim().length() > 15)
+        if (kullaniciAdi == null || kullaniciAdi.contains(" ") || kullaniciAdi.trim().length() < 4 || kullaniciAdi.trim().length() > 15)
             return false;
         this.kullaniciAdi = kullaniciAdi.trim();
         return true;
@@ -89,10 +62,8 @@ public abstract class Kullanici {
         setIsim(isim);
         setKullaniciAdi(kullaniciAdi);
         setSifre(sifre);
+        this.izlemePlani = new IzlemePlani();
     }
 
-    public Kullanici() {
-        
-    }
 
 }

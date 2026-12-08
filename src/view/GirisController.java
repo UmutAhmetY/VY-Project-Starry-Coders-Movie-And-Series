@@ -39,7 +39,7 @@ import persistence.KullaniciDosyaIslemleri;
 
 public class GirisController {
 
-    NormalKullanici k = new NormalKullanici();
+    NormalKullanici k = new NormalKullanici("NORMAL", "Yakup", "yakup123", "123456");
     Image acikGozIkonu = new Image(getClass().getResourceAsStream("/view/images/eye.png"));
     Image kapaliGozIkonu = new Image(getClass().getResourceAsStream("/view/images/eye-crossed.png"));
     private final AudioClip uygulamaAcilisSesi = new AudioClip(getClass().getResource("/view/sounds/acilis.wav").toExternalForm());
