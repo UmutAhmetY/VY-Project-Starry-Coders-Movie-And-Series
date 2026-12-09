@@ -23,6 +23,15 @@ public class IzlemePlani {
         return kullanici;
     }
 
+    public Icerik[] getIcerikListesi() {
+        return icerikListesi;
+    }
+
+    public boolean setIcerikListesi(Icerik[] icerikListesi) {
+        this.icerikListesi = icerikListesi;
+        return true;
+    }
+
     public boolean setKullanici(Kullanici kullanici) {
         if (kullanici == null)
             return false;

@@ -107,8 +107,7 @@ public class KullaniciController {
 
     @FXML
     public void initialize() {
-        
-        kullanici.setIzlemePlani(DosyaIslemleri.okumaYap(kullanici.getKullaniciAdi()));
+
         seciliButton = anaSayfaBtn;
         anaScrollPane.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
@@ -134,7 +133,12 @@ public class KullaniciController {
 
     public void setKullanici(Kullanici kullanici) {
         this.kullanici = kullanici;
+        kullanicininIzlemeListesiniAyarla();
         sahneyiAyarla();
+    }
+
+    public void kullanicininIzlemeListesiniAyarla() {
+        kullanici.getIzlemePlani().setIcerikListesi(dosyaIslemleri.okumaYap(kullanici.getKullaniciAdi()));
     }
 
     private void sahneyiAyarla() {
@@ -316,7 +320,10 @@ public class KullaniciController {
 
     @FXML
     private void planimListele() {
-
+        Icerik[] kullanicininIcerikListesi = kullanici.getIzlemePlani().getAktifIcerikler();
+        for (Icerik icerik : kullanicininIcerikListesi) {
+            System.out.println(icerik.getAd());
+        }
     }
 
     @FXML
