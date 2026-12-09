@@ -1,20 +1,33 @@
 package service;
 
 import model.Icerik;
-import model.IzlemeDurumu;
+import model.Kullanici;
 import model.Film;
 import model.Dizi;
+import model.IzlemeDurumu;
 
 public class IzlemePlani {
 
     private Icerik[] icerikListesi;
     private int elemanSayisi;
+    private Kullanici kullanici;
 
     public IzlemePlani() {
 
-        icerikListesi = new Icerik[100];
+        icerikListesi = new Icerik[10];
 
         elemanSayisi = 0;
+    }
+
+    public Kullanici getKullanici() {
+        return kullanici;
+    }
+
+    public boolean setKullanici(Kullanici kullanici) {
+        if (kullanici == null)
+            return false;
+        this.kullanici = kullanici;
+        return true;
     }
 
     public boolean icerikEkle(Icerik icerik) {

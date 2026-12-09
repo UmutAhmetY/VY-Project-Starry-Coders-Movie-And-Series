@@ -1,6 +1,5 @@
 package view;
 
-import service.IzlemePlani;
 
 import java.io.IOException;
 import javafx.util.Duration;
@@ -8,10 +7,14 @@ import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.SequentialTransition;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import model.Dizi;
+import model.Icerik;
+import model.Film;
 import model.IcerikTuru;
 import model.IzlemeDurumu;
 import model.Kullanici;
@@ -25,8 +28,11 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import javafx.scene.chart.PieChart;
 
 public class KullaniciController {
 
@@ -34,9 +40,14 @@ public class KullaniciController {
     private DosyaIslemleri dosyaIslemleri = new DosyaIslemleri("icerikler.txt");
     private final Dizi dizi1 = new Dizi(80, 100, "Breaking Bad", IcerikTuru.AKSIYON, IzlemeDurumu.IZLENMEDI, 10,
             3, 10);
+    private final Film film1 = new Film(001, 120, "Interstellar", IcerikTuru.BILIM_KURGU);
 
     @FXML
     private Pane izlemeOrani;
+    @FXML
+    private Pane diziOraniArkaPlan;
+    @FXML
+    private StackPane filmOraniArkaPlan;
     @FXML
     private Pane izlemeOraniArkaPlan;
     @FXML
@@ -71,7 +82,28 @@ public class KullaniciController {
     private HBox bildirimHBox;
     @FXML
     private VBox solMenuVBox;
+    @FXML
     private Button seciliButton;
+    @FXML
+    private PieChart durumPieChart;
+    @FXML
+    private Label iceriklerinIzlenmeOraniLabel;
+    @FXML
+    private Label toplamIcerikLabel;
+    @FXML
+    private Label diziIzlemeOraniLabel;
+    @FXML
+    private Label filmIzlemeOraniLabel;
+    @FXML
+    private Pane diziIzlemeOrani;
+    @FXML
+    private Pane filmIzlemeOrani;
+    @FXML
+    private Rectangle izlemeOraniRectangle;
+    @FXML
+    private Rectangle diziIzlemeOraniRectangle;
+    @FXML
+    private Rectangle filmIzlemeOraniRectangle;
 
     @FXML
     public void initialize() {
@@ -84,8 +116,9 @@ public class KullaniciController {
                 viewport.setStyle("-fx-background-color: transparent;");
         });
 
-        solMenuVBox.widthProperty()
-                .addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
+        solMenuVBox.widthProperty().addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
+
+        izlemeOraniArkaPlan.widthProperty().addListener((obs, eski, yeni) -> {anaSayfadakiIcerikSayilariniGosterenBarlariGuncelle(yeni.doubleValue());});
 
         anaScrollPane.setFocusTraversable(false);
 
@@ -113,6 +146,8 @@ public class KullaniciController {
             adminPaneliBtn.setVisible(false);
             adminPaneliBtn.setManaged(false);
         }
+
+        daireGrafiginiAyarla();
 
     }
 
@@ -203,6 +238,75 @@ public class KullaniciController {
         buton.setOnMouseExited(e -> buton.setStyle(normalStil));
     }
 
+    private void daireGrafiginiAyarla() {
+        Icerik[] liste = kullanici.getIzlemePlani().getAktifIcerikler();
+
+        int izlendi = 0, izleniyor = 0, izlenmedi = 0;
+
+        for (Icerik icerik : liste) {
+            
+            if (icerik == null)
+                continue;
+
+            if (icerik.getIzlemeDurumu() == IzlemeDurumu.IZLENDI)
+                izlendi++;
+            else if (icerik.getIzlemeDurumu() == IzlemeDurumu.IZLENIYOR)
+                izleniyor++;
+            else if (icerik.getIzlemeDurumu() == IzlemeDurumu.IZLENMEDI)
+                izlenmedi++;
+
+        }
+
+        ObservableList<PieChart.Data> veriler = FXCollections.observableArrayList(
+            new PieChart.Data("İzlendi ("+izlendi+")", izlendi),
+            new PieChart.Data("İzleniyor ("+izleniyor+")", izleniyor),
+            new PieChart.Data("İzlenmedi ("+izlenmedi+")", izlenmedi)
+        );
+
+        durumPieChart.setData(veriler);
+    }
+
+
+    private void anaSayfadakiIcerikSayilariniGosterenBarlariGuncelle(double yeni) {
+        double izlenenIcerik = 0;
+        double izlenenDizi = 0;
+        double izlenenFilm = 0;
+        int toplamDizi = 0;
+        int toplamIcerik = 0;
+        int toplamFilm = 0;
+
+        Icerik[] liste = kullanici.getIzlemePlani().getAktifIcerikler();
+        for (Icerik icerik : liste) {
+            toplamIcerik++;
+
+            if (icerik instanceof Dizi)
+                if (icerik.getIzlemeDurumu() == IzlemeDurumu.IZLENDI) {
+                    izlenenDizi++;
+                    izlenenIcerik++;
+                }
+                toplamDizi++;
+
+            if (icerik instanceof Film)
+                if (icerik.getIzlemeDurumu() == IzlemeDurumu.IZLENDI) {
+                    izlenenFilm++;
+                    izlenenIcerik++;
+                }
+                toplamFilm++;
+        }
+
+
+        double toplamIceriklerinIzlenmeOrani = (toplamIcerik == 0) ? 0 : (double)izlenenIcerik/(double)toplamIcerik;
+        double dizilerinIzlenmeOrani = (toplamDizi == 0) ? 0 : (double) izlenenDizi/(double)toplamDizi;
+        double filmlerinIzlenmeOrani = (toplamFilm == 0) ? 0 : (double) izlenenFilm/(double)toplamFilm;
+        toplamIcerikLabel.setText("İzleme Listenizde "+toplamIcerik+" İçerik Var");
+        iceriklerinIzlenmeOraniLabel.setText("İçeriklerin İzlenme Oranı: %"+(int)toplamIceriklerinIzlenmeOrani*100);
+        diziIzlemeOraniLabel.setText("Dizilerin İzlenme Oranı: %"+(int)izlenenDizi*100);
+        filmIzlemeOraniLabel.setText("Filmlerin İzlenme Oranı: %"+(int)izlenenFilm*100);
+        izlemeOraniRectangle.setWidth(toplamIceriklerinIzlenmeOrani*yeni);
+        diziIzlemeOraniRectangle.setWidth(dizilerinIzlenmeOrani*yeni);
+        filmIzlemeOraniRectangle.setWidth(filmlerinIzlenmeOrani*yeni);
+    }
+
     @FXML
     private void anaEkranListele() {
 
@@ -215,7 +319,10 @@ public class KullaniciController {
 
     @FXML
     private void icerikAra() {
-        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), dosyaIslemleri.okumaYap("umutahmety")));
+        kullanici.getIzlemePlani().icerikEkle(dizi1);
+        kullanici.getIzlemePlani().icerikEkle(film1);
+        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), kullanici.getIzlemePlani().getAktifIcerikler()));
+        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), kullanici.getIzlemePlani().getAktifIcerikler()));
     }
 
     @FXML
@@ -230,6 +337,7 @@ public class KullaniciController {
 
     @FXML
     private void cikisYapTiklandi(ActionEvent event) {
+        bildirimGoster("Çıkış Yapılıyor...", "#0ee812");
         ekranDegistir(event, "/view/GirisEkrani.fxml");
     }
 
