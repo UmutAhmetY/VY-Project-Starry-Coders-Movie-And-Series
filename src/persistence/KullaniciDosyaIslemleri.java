@@ -128,7 +128,7 @@ public class KullaniciDosyaIslemleri {
                     continue;
 
                 String[] ayrik = satir.split(";");
-                String ad = ayrik[1];
+                String ad = ayrik[2];
                 if (!(ad.equals(kullaniciAdi)))
                     continue;
 

@@ -25,7 +25,7 @@ public class IcerikFiltre {
     }
 
 
-    public static Icerik[] filtrele(Icerik[] kaynak, IcerikTipi tip, IzlemeDurumu durum,IcerikTuru tur, String arananKelime, int ayrilanSure) {
+    public static Icerik[] filtrele(Icerik[] kaynak, IcerikTipi tip, IzlemeDurumu durum, IcerikTuru tur, String arananKelime, int ayrilanSure) {
         if (kaynak == null) {
             return new Icerik[0];
         }

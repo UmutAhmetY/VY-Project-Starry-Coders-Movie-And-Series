@@ -223,7 +223,7 @@ public class GirisController {
     private void hesapOlusturTiklandi() {
         
 
-        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setKullaniciAdi(sifrePasswordField.getText()) == true && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false && kullaniciAdiTextField.getText().matches("^[a-zA-Z0-9_]+$")) {
+        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setSifre(sifrePasswordField.getText()) == true && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false && kullaniciAdiTextField.getText().matches("^[a-zA-Z0-9_]+$")) {
 
             if ((sifreGorunuyorMu == true && sifreTekrariGorunuyorMu == true) && sifreTextField.getText().equals(sifreTekrariTextField.getText()))
                 KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(isimTextField.getText().trim(), kullaniciAdiTextField.getText(), sifreTextField.getText());

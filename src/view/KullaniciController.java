@@ -107,6 +107,8 @@ public class KullaniciController {
 
     @FXML
     public void initialize() {
+        
+        kullanici.setIzlemePlani(DosyaIslemleri.okumaYap(kullanici.getKullaniciAdi()));
         seciliButton = anaSayfaBtn;
         anaScrollPane.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 

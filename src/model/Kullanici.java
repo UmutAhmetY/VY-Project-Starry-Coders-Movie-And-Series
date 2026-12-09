@@ -14,6 +14,10 @@ public abstract class Kullanici {
         return izlemePlani;
     }
 
+    public boolean setIzlemePlani(IzlemePlani izlemePlani) {
+        this.izlemePlani = izlemePlani;
+        return true;
+    }
 
     public abstract void girisBilgileriKontrol(String kullaniciAdi, String sifre);
 
