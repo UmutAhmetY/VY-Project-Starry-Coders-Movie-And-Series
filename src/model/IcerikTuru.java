@@ -6,7 +6,7 @@ public enum IcerikTuru {
     KOMEDI("Komedi"),
     DRAM("Dram"),
     KORKU("Korku"),
-    ANIMASYON("Animasyon"),
+    GERILIM("Gerilim"),
     BILIM_KURGU("Bilim Kurgu");
 
     private final String gorunenTur;

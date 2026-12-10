@@ -28,7 +28,16 @@ public class IzlemePlani {
     }
 
     public boolean setIcerikListesi(Icerik[] icerikListesi) {
+        if (icerikListesi == null)
+            return false;
+
         this.icerikListesi = icerikListesi;
+        int sayac = 0;
+        for (Icerik icerik : icerikListesi) {
+            if (icerik != null)
+                sayac++;
+        }
+        this.elemanSayisi = sayac;
         return true;
     }
 
@@ -47,9 +56,9 @@ public class IzlemePlani {
 
         for (int i = 0; i < elemanSayisi; i++) {
 
+            //aynı içerik varsa eklememek için false döndürüyoruz
             if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd())
-                    && icerikListesi[i].getClass() == icerik.getClass()) { // aynı içerik varsa eklememek için false
-                                                                           // döndürüyoruz.
+                    && icerikListesi[i].getClass() == icerik.getClass()) {
 
                 return false;
             }

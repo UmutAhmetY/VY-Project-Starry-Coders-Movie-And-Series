@@ -28,52 +28,52 @@
                      <children>
                         <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/breaking_bad.jpg" />
+                              <Image url="@images/001.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/12_maymun.jpg" />
+                              <Image url="@images/003.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/prison_break.jpg" />
+                              <Image url="@images/009.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/the_office.jpg" />
+                              <Image url="@images/011.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/inception.jpg" />
+                              <Image url="@images/008.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/breaking_bad.jpg" />
+                              <Image url="@images/001.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/12_maymun.jpg" />
+                              <Image url="@images/003.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/prison_break.jpg" />
+                              <Image url="@images/009.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/the_office.jpg" />
+                              <Image url="@images/011.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/inception.jpg" />
+                              <Image url="@images/008.jpg" />
                            </image>
                         </ImageView>
                      </children>
@@ -84,52 +84,52 @@
                      <children>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/stranger_things.png" />
+                              <Image url="@images/010.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/interstellar.jpg" />
+                              <Image url="@images/002.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="325.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/fight_club.jpg" />
+                              <Image url="@images/005.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="320.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/godfather.jpg" />
+                              <Image url="@images/007.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="305.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/esaretin_bedeli.jpg" />
+                              <Image url="@images/004.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="330.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/stranger_things.png" />
+                              <Image url="@images/010.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="290.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/interstellar.jpg" />
+                              <Image url="@images/002.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="325.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/fight_club.jpg" />
+                              <Image url="@images/005.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="320.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/godfather.jpg" />
+                              <Image url="@images/007.jpg" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="191.0" fitWidth="305.0" opacity="0.4" pickOnBounds="true">
                            <image>
-                              <Image url="@images/esaretin_bedeli.jpg" />
+                              <Image url="@images/004.jpg" />
                            </image>
                         </ImageView>
                      </children>

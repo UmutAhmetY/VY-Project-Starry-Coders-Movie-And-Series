@@ -1,2 +1,2 @@
-umutahmety;DIZI;80;Breaking Bad;AKSIYON;100;IZLENMEDI;10;3;10
-umutahmety;FILM;1;Interstellar;BILIM_KURGU;120;IZLENMEDI
+umutahmety;DIZI;1;Breaking Bad;AKSIYON;100;IZLENMEDI;10;0;10
+umutahmety;FILM;2;Interstellar;BILIM_KURGU;120;IZLENMEDI
