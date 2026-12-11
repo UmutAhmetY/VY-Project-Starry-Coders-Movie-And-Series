@@ -926,6 +926,12 @@ public class KullaniciController {
                 adminYapBtn.setStyle(BUTON_STIL);
                 adminYapBtn.setOnAction(e -> adminYap(k.getKullaniciAdi(), isim));
                 satir.getChildren().add(adminYapBtn);
+            } else if (adminKullanici && k.getKullaniciAdi() != null
+                    && !k.getKullaniciAdi().equalsIgnoreCase(kullanici.getKullaniciAdi())) {
+                Button yetkiAlBtn = new Button("Yetkiyi Al");
+                yetkiAlBtn.setStyle(TEHLIKE_BUTON_STIL);
+                yetkiAlBtn.setOnAction(e -> adminYetkisiniAl(k.getKullaniciAdi(), isim));
+                satir.getChildren().add(yetkiAlBtn);
             }
             adminKullaniciListeVBox.getChildren().add(satir);
         }
@@ -1043,7 +1049,7 @@ public class KullaniciController {
         }
 
         try {
-            if (rolunuAdminYap(kullaniciAdi)) {
+            if (rolDegistir(kullaniciAdi, "ADMIN")) {
                 bildirimGoster("@" + kullaniciAdi + " artık admin. (Bir sonraki girişinde geçerli olur.)", BASARI_RENGI);
             } else {
                 bildirimGoster("Kullanıcı dosyada bulunamadı.", HATA_RENGI);
@@ -1055,9 +1061,9 @@ public class KullaniciController {
         adminPaneliniYenile();
     }
 
-    // kullanicilar.txt içinde ilgili satırın rolünü ADMIN yapar; diğer satırlar aynen korunur.
+    // kullanicilar.txt içinde ilgili satırın rolünü değiştirir; diğer satırlar aynen korunur.
     // Önce geçici dosyaya yazılıp sonra asıl dosyanın yerine konur, yarım yazma riski olmaz.
-    private boolean rolunuAdminYap(String kullaniciAdi) throws IOException {
+    private boolean rolDegistir(String kullaniciAdi, String yeniRol) throws IOException {
         Path dosya = Path.of(KullaniciDosyaIslemleri.getDOSYA_YOLU());
         if (!Files.exists(dosya)) {
             return false;
@@ -1068,7 +1074,7 @@ public class KullaniciController {
         for (int i = 0; i < satirlar.size(); i++) {
             String[] parcalar = satirlar.get(i).split(";", -1);
             if (parcalar.length >= 4 && parcalar[2].trim().equalsIgnoreCase(kullaniciAdi)) {
-                parcalar[0] = "ADMIN";
+                parcalar[0] = yeniRol;
                 satirlar.set(i, String.join(";", parcalar));
                 bulundu = true;
                 break;
@@ -1082,6 +1088,53 @@ public class KullaniciController {
         Files.write(gecici, satirlar, StandardCharsets.UTF_8);
         Files.move(gecici, dosya, StandardCopyOption.REPLACE_EXISTING);
         return true;
+    }
+
+    private void adminYetkisiniAl(String kullaniciAdi, String isim) {
+        if (!adminMi()) {
+            bildirimGoster("Bu işlem için yetkiniz yok.", HATA_RENGI);
+            return;
+        }
+        if (kullaniciAdi.equalsIgnoreCase(kullanici.getKullaniciAdi())) {
+            bildirimGoster("Kendi admin yetkini alamazsın.", HATA_RENGI);
+            return;
+        }
+
+        int adminSayisi = 0;
+        for (Kullanici k : KullaniciDosyaIslemleri.tumKullanicilariDiziOlarakDondur()) {
+            if (k != null && "ADMIN".equalsIgnoreCase(k.getRol())) {
+                adminSayisi++;
+            }
+        }
+        if (adminSayisi <= 1) {
+            bildirimGoster("Son adminin yetkisi alınamaz.", HATA_RENGI);
+            return;
+        }
+
+        Alert onay = new Alert(Alert.AlertType.CONFIRMATION,
+                "\"" + isim + "\" (@" + kullaniciAdi + ") kullanıcısının admin yetkisi alınsın mı?",
+                ButtonType.YES, ButtonType.NO);
+        onay.setTitle("Admin Yetkisini Al");
+        onay.setHeaderText(null);
+        if (anaBorderPane.getScene() != null) {
+            onay.initOwner(anaBorderPane.getScene().getWindow());
+        }
+        Optional<ButtonType> cevap = onay.showAndWait();
+        if (cevap.isEmpty() || cevap.get() != ButtonType.YES) {
+            return;
+        }
+
+        try {
+            if (rolDegistir(kullaniciAdi, "NORMAL")) {
+                bildirimGoster("@" + kullaniciAdi + " artık admin değil. (Bir sonraki girişinde geçerli olur.)", BASARI_RENGI);
+            } else {
+                bildirimGoster("Kullanıcı dosyada bulunamadı.", HATA_RENGI);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            bildirimGoster("Kullanıcı dosyası güncellenemedi.", HATA_RENGI);
+        }
+        adminPaneliniYenile();
     }
 
     private void katalogdanSil(Icerik icerik) {
