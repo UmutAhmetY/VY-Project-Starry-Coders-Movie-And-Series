@@ -1,6 +1,5 @@
 package view;
 
-
 import java.io.IOException;
 import java.util.Random;
 
@@ -63,12 +62,12 @@ public class KullaniciController {
     @SuppressWarnings("unused")
     private final Dizi dizi4 = new Dizi(9, 500, "Prison Break", IcerikTuru.AKSIYON, IzlemeDurumu.IZLENMEDI, 10, 0, 50);
     @SuppressWarnings("unused")
-    private final Dizi dizi5 = new Dizi(10, 360, "Stranger Things", IcerikTuru.AKSIYON, IzlemeDurumu.IZLENMEDI, 20, 0, 18);
+    private final Dizi dizi5 = new Dizi(10, 360, "Stranger Things", IcerikTuru.AKSIYON, IzlemeDurumu.IZLENMEDI, 20, 0,
+            18);
     @SuppressWarnings("unused")
     private final Dizi dizi6 = new Dizi(11, 600, "The Office", IcerikTuru.KOMEDI, IzlemeDurumu.IZLENMEDI, 10, 0, 60);
     @SuppressWarnings("unused")
     private final Film film6 = new Film(12, 200, "Your Name", IcerikTuru.BILIM_KURGU);
-
 
     @FXML
     private VBox planimFiltrelemeVBox;
@@ -160,7 +159,8 @@ public class KullaniciController {
 
         siralaComboBox.getItems().addAll("Sırala", "İsme Göre (A-Z)", "Süreye Göre");
         izlemeDurumuComboBox.getItems().addAll("İzleme Durumu", "İzlendi", "İzleniyor", "İzlenmedi");
-        icerikTuruComboBox.getItems().addAll("İçerik Türü", "Aksiyon", "Bilim Kurgu", "Dram", "Komedi", "Korku", "Gerilim");
+        icerikTuruComboBox.getItems().addAll("İçerik Türü", "Aksiyon", "Bilim Kurgu", "Dram", "Komedi", "Korku",
+                "Gerilim");
 
         seciliButton = anaSayfaBtn;
         anaScrollPane.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
@@ -173,7 +173,8 @@ public class KullaniciController {
                 viewport.setStyle("-fx-background-color: transparent;");
         });
 
-        solMenuVBox.widthProperty().addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
+        solMenuVBox.widthProperty()
+                .addListener((obs, eski, yeni) -> bildirimHBox.setTranslateX(-(yeni.doubleValue() / 2.0)));
 
         anaScrollPane.setFocusTraversable(false);
 
@@ -312,7 +313,7 @@ public class KullaniciController {
         int gerilim = 0;
 
         for (Icerik icerik : liste) {
-            
+
             if (icerik == null)
                 continue;
 
@@ -332,17 +333,15 @@ public class KullaniciController {
         }
 
         ObservableList<PieChart.Data> veriler = FXCollections.observableArrayList(
-            new PieChart.Data("Aksiyon "+aksiyon, aksiyon),
-            new PieChart.Data("Bilim Kurgu "+bilim_kurgu, bilim_kurgu),
-            new PieChart.Data("Komedi "+komedi, komedi),
-            new PieChart.Data("Korku "+korku, korku),
-            new PieChart.Data("Dram "+dram, dram),
-            new PieChart.Data("Gerilim "+gerilim, gerilim)
-        );
+                new PieChart.Data("Aksiyon " + aksiyon, aksiyon),
+                new PieChart.Data("Bilim Kurgu " + bilim_kurgu, bilim_kurgu),
+                new PieChart.Data("Komedi " + komedi, komedi),
+                new PieChart.Data("Korku " + korku, korku),
+                new PieChart.Data("Dram " + dram, dram),
+                new PieChart.Data("Gerilim " + gerilim, gerilim));
 
         durumPieChart.setData(veriler);
     }
-
 
     private void anaSayfadakiIcerikSayilariniGosterenBarlariGuncelle() {
         double izlenenIcerik = 0;
@@ -361,31 +360,31 @@ public class KullaniciController {
                     izlenenDizi++;
                     izlenenIcerik++;
                 }
-                toplamDizi++;
+            toplamDizi++;
 
             if (icerik instanceof Film)
                 if (icerik.getIzlemeDurumu() == IzlemeDurumu.IZLENDI) {
                     izlenenFilm++;
                     izlenenIcerik++;
                 }
-                toplamFilm++;
+            toplamFilm++;
         }
 
-
-        double toplamIceriklerinIzlenmeOrani = (toplamIcerik == 0) ? 0 : (double)izlenenIcerik/(double)toplamIcerik;
-        double dizilerinIzlenmeOrani = (toplamDizi == 0) ? 0 : (double) izlenenDizi/(double)toplamDizi;
-        double filmlerinIzlenmeOrani = (toplamFilm == 0) ? 0 : (double) izlenenFilm/(double)toplamFilm;
-        toplamIcerikLabel.setText("İzleme Listenizde "+toplamIcerik+" İçerik Var");
-        iceriklerinIzlenmeOraniLabel.setText("İçeriklerin İzlenme Oranı: %"+(int)toplamIceriklerinIzlenmeOrani*100);
-        diziIzlemeOraniLabel.setText("Dizilerin İzlenme Oranı: %"+(int)izlenenDizi*100);
-        filmIzlemeOraniLabel.setText("Filmlerin İzlenme Oranı: %"+(int)izlenenFilm*100);
+        double toplamIceriklerinIzlenmeOrani = (toplamIcerik == 0) ? 0 : (double) izlenenIcerik / (double) toplamIcerik;
+        double dizilerinIzlenmeOrani = (toplamDizi == 0) ? 0 : (double) izlenenDizi / (double) toplamDizi;
+        double filmlerinIzlenmeOrani = (toplamFilm == 0) ? 0 : (double) izlenenFilm / (double) toplamFilm;
+        toplamIcerikLabel.setText("İzleme Listenizde " + toplamIcerik + " İçerik Var");
+        iceriklerinIzlenmeOraniLabel
+                .setText("İçeriklerin İzlenme Oranı: %" + (int) toplamIceriklerinIzlenmeOrani * 100);
+        diziIzlemeOraniLabel.setText("Dizilerin İzlenme Oranı: %" + (int) izlenenDizi * 100);
+        filmIzlemeOraniLabel.setText("Filmlerin İzlenme Oranı: %" + (int) izlenenFilm * 100);
 
         Platform.runLater(() -> {
 
-            izlemeOraniRectangle.setWidth(toplamIceriklerinIzlenmeOrani*izlemeOraniArkaPlan.getWidth());
-            diziIzlemeOraniRectangle.setWidth(dizilerinIzlenmeOrani*diziIzlemeOrani.getWidth());
-            filmIzlemeOraniRectangle.setWidth(filmlerinIzlenmeOrani*filmIzlemeOrani.getWidth());
-    
+            izlemeOraniRectangle.setWidth(toplamIceriklerinIzlenmeOrani * izlemeOraniArkaPlan.getWidth());
+            diziIzlemeOraniRectangle.setWidth(dizilerinIzlenmeOrani * diziIzlemeOrani.getWidth());
+            filmIzlemeOraniRectangle.setWidth(filmlerinIzlenmeOrani * filmIzlemeOrani.getWidth());
+
         });
     }
 
@@ -397,13 +396,12 @@ public class KullaniciController {
         }
 
         String formatId = String.format("%03d", icerik.getId());
-        String gorselYolu = "/view/images/"+formatId+".jpg";
+        String gorselYolu = "/view/images/" + formatId + ".jpg";
         var stream = getClass().getResourceAsStream(gorselYolu);
 
         if (stream != null) {
             imageView.setImage(new Image(stream));
-        }
-        else {
+        } else {
             var varsayilan = getClass().getResourceAsStream("/view/images/varsayilan.jpg");
             if (varsayilan != null) {
                 imageView.setImage(new Image(varsayilan));
@@ -413,14 +411,15 @@ public class KullaniciController {
     }
 
     private void izlemeyeDevamEtAyarla() {
-        Icerik[] devamEdilenDiziler2 = IcerikFiltre.filtrele(kullanici.getIzlemePlani().getAktifIcerikler(), IcerikTipi.DIZI, IzlemeDurumu.IZLENIYOR, null, null, 0);
-        
+        Icerik[] devamEdilenDiziler2 = IcerikFiltre.filtrele(kullanici.getIzlemePlani().getAktifIcerikler(),
+                IcerikTipi.DIZI, IzlemeDurumu.IZLENIYOR, null, null, 0);
+
         int dizidekiElemanSayisi = 0;
         for (Icerik icerik : devamEdilenDiziler2) {
-            
+
             if (icerik == null)
                 continue;
-            
+
             dizidekiElemanSayisi++;
         }
         Icerik[] devamEdilenDiziler = new Icerik[dizidekiElemanSayisi];
@@ -433,7 +432,6 @@ public class KullaniciController {
             sayac++;
         }
 
-        
         if (dizidekiElemanSayisi <= 4) {
 
             if (dizidekiElemanSayisi > 0)
@@ -466,14 +464,14 @@ public class KullaniciController {
             sayi4 = randomSayiSec(dizidekiElemanSayisi);
             if (sayi4 == sayi3 || sayi4 == sayi2 || sayi4 == sayi1 || devamEdilenDiziler[sayi4] == null)
                 continue;
-            break;            
+            break;
         }
 
         gorselAyarla(izlemeyeDevamEt1, devamEdilenDiziler[sayi1]);
         gorselAyarla(izlemeyeDevamEt2, devamEdilenDiziler[sayi2]);
         gorselAyarla(izlemeyeDevamEt3, devamEdilenDiziler[sayi3]);
         gorselAyarla(izlemeyeDevamEt4, devamEdilenDiziler[sayi4]);
-        
+
     }
 
     private int randomSayiSec(int dizidekiElemanSayisi) {
@@ -510,11 +508,12 @@ public class KullaniciController {
         anaSayfaGorunurlugunuAyarla(false);
 
         /*
-        Icerik[] kullanicininIcerikListesi = kullanici.getIzlemePlani().getAktifIcerikler();
-        for (Icerik icerik : kullanicininIcerikListesi) {
-            System.out.println(icerik.getAd());
-        }
-        */
+         * Icerik[] kullanicininIcerikListesi =
+         * kullanici.getIzlemePlani().getAktifIcerikler();
+         * for (Icerik icerik : kullanicininIcerikListesi) {
+         * System.out.println(icerik.getAd());
+         * }
+         */
 
     }
 
@@ -524,11 +523,13 @@ public class KullaniciController {
         planimGorunurlugunuAyarla(false);
 
         /*
-        kullanici.getIzlemePlani().icerikEkle(dizi1);
-        kullanici.getIzlemePlani().icerikEkle(film1);
-        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), kullanici.getIzlemePlani().getAktifIcerikler()));
-        System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(), kullanici.getIzlemePlani().getAktifIcerikler()));
-        */
+         * kullanici.getIzlemePlani().icerikEkle(dizi1);
+         * kullanici.getIzlemePlani().icerikEkle(film1);
+         * System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(),
+         * kullanici.getIzlemePlani().getAktifIcerikler()));
+         * System.out.println(dosyaIslemleri.kayitYap(kullanici.getKullaniciAdi(),
+         * kullanici.getIzlemePlani().getAktifIcerikler()));
+         */
     }
 
     @FXML
@@ -536,16 +537,16 @@ public class KullaniciController {
         anaSayfaGorunurlugunuAyarla(false);
         planimGorunurlugunuAyarla(false);
         /*
-        kullanici.getIzlemePlani().icerikGuncelle(dizi1.getId(), IzlemeDurumu.IZLENIYOR);
-        izlemeyeDevamEtAyarla();
-        */
+         * kullanici.getIzlemePlani().icerikGuncelle(dizi1.getId(),
+         * IzlemeDurumu.IZLENIYOR);
+         * izlemeyeDevamEtAyarla();
+         */
     }
 
     @FXML
     private void adminPaneliListele() {
         anaSayfaGorunurlugunuAyarla(false);
         planimGorunurlugunuAyarla(false);
-
     }
 
     @FXML
