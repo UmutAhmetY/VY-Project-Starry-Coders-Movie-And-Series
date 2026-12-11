@@ -116,7 +116,7 @@ public class KullaniciDosyaIslemleri {
     public static boolean buKullaniciAdindaBiriVarMi(String kullaniciAdi) {
         File dosya = new File(DOSYA_YOLU);
         if (!(dosya.exists()))
-            return true; //dosya olmadığı için true demek zorundayız.
+            return false;
 
         try (BufferedReader okuyucu = new BufferedReader(new FileReader(dosya))) {
 

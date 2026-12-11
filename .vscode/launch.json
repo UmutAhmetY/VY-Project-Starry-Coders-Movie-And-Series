@@ -4,19 +4,6 @@
 
 "configurations": [
 
-{
-
-"type": "java",
-
-"name": "AppStarter",
-
-"request": "launch",
-
-"mainClass": "view.AppStarter",
-
-"projectName": "VY-Project-Starry-Coders_bd5e7570"
-
-},
 
 {
 

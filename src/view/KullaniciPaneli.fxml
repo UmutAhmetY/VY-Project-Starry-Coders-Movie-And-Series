@@ -7,12 +7,12 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -22,7 +22,7 @@
 
 <BorderPane fx:id="anaBorderPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #1e1824;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.KullaniciController">
    <left>
-      <VBox fx:id="solMenuVBox" alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="280.0" minHeight="0.0" minWidth="240.0" prefWidth="260.0" style="-fx-background-color: #170030; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 0 3 0 0; -fx-border-color: #320157;" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="280.0" minHeight="0.0" minWidth="240.0" prefWidth="260.0" style="-fx-background-color: #170030; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 0 3 0 0; -fx-border-color: #320157;" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER" prefHeight="76.0" prefWidth="237.0" spacing="5.0" style="-fx-border-width: 0; -fx-border-color: #320157;">
                <VBox.margin>
@@ -172,7 +172,7 @@
                               </Label>
                               <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="166.0" spacing="5.0">
                                  <children>
-                                    <Label fx:id="rolLabel" prefWidth="55.0" style="-fx-font-weight: regular;" text="{rol}" textFill="#625194">
+                                    <Label fx:id="rolLabel" prefWidth="55.0" style="-fx-font-weight: normal;" text="{rol}" textFill="#625194">
                                        <padding>
                                           <Insets left="8.0" />
                                        </padding>
@@ -223,284 +223,254 @@
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </BorderPane.margin>
          <children>
-            <VBox prefHeight="107.0" prefWidth="975.0">
-               <children>
-                  <ScrollPane fx:id="anaScrollPane" fitToWidth="true" prefHeight="681.0" prefWidth="980.0" style="-fx-background-color: #1e1824;">
-                     <content>
-                        <VBox prefHeight="680.0" prefWidth="965.0">
+            <ScrollPane fx:id="anaScrollPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: #1e1824; -fx-background-color: #1e1824; -fx-border-color: transparent;">
+               <content>
+                  <VBox spacing="15.0" style="-fx-background-color: #1e1824;">
+                     <padding>
+                        <Insets bottom="10.0" left="15.0" right="15.0" top="0.0" />
+                     </padding>
+                     <children>
+                        <Label fx:id="merhabaLabel" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 25px;">
+                           <VBox.margin>
+                              <Insets left="10.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+
+                        <!-- ANA SAYFA -->
+                        <HBox fx:id="anaSayfaIcerikveDurumDagilimi" alignment="CENTER" spacing="25.0">
                            <children>
-                              <Label fx:id="merhabaLabel" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 25px;">
-                                 <font>
-                                    <Font size="25.0" />
-                                 </font>
-                                 <VBox.margin>
-                                    <Insets left="25.0" top="10.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <HBox fx:id="anaSayfaIcerikveDurumDagilimi" alignment="CENTER" prefHeight="252.0" prefWidth="978.0" spacing="25.0">
-                                 <children>
-                                    <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="222.0" prefWidth="420.0" spacing="10.0" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #29252b; -fx-border-color: #7711d6; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
-                                       <children>
-                                          <Label fx:id="toplamIcerikLabel" alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold; -fx-alignment: top-center;" text="İzleme listenizde {sayı} içerik var" VBox.vgrow="ALWAYS">
-                                             <VBox.margin>
-                                                <Insets top="8.0" />
-                                             </VBox.margin>
-                                          </Label>
-                                          <VBox maxWidth="1.7976931348623157E308" spacing="15.0" VBox.vgrow="ALWAYS">
-                                             <VBox.margin>
-                                                <Insets left="15.0" right="15.0" />
-                                             </VBox.margin>
-                                             <children>
-                                                <Label fx:id="iceriklerinIzlenmeOraniLabel" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white;" text="İçeriklerin izlenme oranı: %{sayı}" VBox.vgrow="ALWAYS">
-                                                   <VBox.margin>
-                                                      <Insets left="30.0" top="-5.0" />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <StackPane alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
-                                                   <children>
-                                                      <Pane fx:id="izlemeOraniArkaPlan" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #591c85; -fx-background-radius: 10;">
-                                                         <StackPane.margin>
-                                                            <Insets left="15.0" right="15.0" />
-                                                         </StackPane.margin>
-                                                      </Pane>
-                                                      <HBox maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0">
-                                                         <children>
-                                                            <Rectangle fx:id="izlemeOraniRectangle" arcHeight="5.0" arcWidth="5.0" fill="#9f32ed" height="20.0" stroke="TRANSPARENT" strokeType="INSIDE" width="200.0">
-                                                               <effect>
-                                                                  <DropShadow>
-                                                                     <color>
-                                                                        <Color red="0.6235294342041016" green="0.19607843458652496" blue="0.929411768913269" />
-                                                                     </color>
-                                                                  </DropShadow>
-                                                               </effect>
-                                                            </Rectangle>
-                                                            <Pane fx:id="izlemeOrani" managed="false" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="20.0" prefWidth="0.0" style="-fx-background-color: #9f32ed; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
-                                                               <effect>
-                                                                  <DropShadow>
-                                                                     <color>
-                                                                        <Color red="0.6235294342041016" green="0.19607843458652496" blue="0.929411768913269" />
-                                                                     </color>
-                                                                  </DropShadow>
-                                                               </effect>
-                                                            </Pane>
-                                                            <Region maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                                                         </children>
-                                                         <StackPane.margin>
-                                                            <Insets left="15.0" right="15.0" />
-                                                         </StackPane.margin>
-                                                      </HBox>
-                                                   </children>
-                                                   <VBox.margin>
-                                                      <Insets left="15.0" right="15.0" top="-10.0" />
-                                                   </VBox.margin>
-                                                </StackPane>
-                                                <Label fx:id="diziIzlemeOraniLabel" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white;" text="Dizilerin izlenme oranı: %{sayı}" VBox.vgrow="ALWAYS">
-                                                   <VBox.margin>
-                                                      <Insets left="30.0" top="-5.0" />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <StackPane maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
-                                                   <children>
-                                                      <Pane fx:id="diziOraniArkaPlan" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #7d4c02; -fx-background-radius: 10;">
-                                                         <StackPane.margin>
-                                                            <Insets left="15.0" right="15.0" />
-                                                         </StackPane.margin>
-                                                      </Pane>
-                                                      <HBox prefHeight="100.0" prefWidth="200.0">
-                                                         <children>
-                                                            <Rectangle fx:id="diziIzlemeOraniRectangle" arcHeight="5.0" arcWidth="5.0" fill="#de8704" height="20.0" stroke="TRANSPARENT" strokeType="INSIDE" width="200.0">
-                                                               <effect>
-                                                                  <DropShadow>
-                                                                     <color>
-                                                                        <Color red="0.8705882430076599" green="0.529411792755127" blue="0.01568627543747425" />
-                                                                     </color>
-                                                                  </DropShadow>
-                                                               </effect>
-                                                            </Rectangle>
-                                                            <Pane fx:id="diziIzlemeOrani" managed="false" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #de8704; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
-                                                               <effect>
-                                                                  <DropShadow>
-                                                                     <color>
-                                                                        <Color red="0.8705882430076599" green="0.529411792755127" blue="0.01568627543747425" />
-                                                                     </color>
-                                                                  </DropShadow>
-                                                               </effect>
-                                                            </Pane>
-                                                            <Region maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                                                         </children>
-                                                         <StackPane.margin>
-                                                            <Insets left="15.0" right="15.0" />
-                                                         </StackPane.margin>
-                                                      </HBox>
-                                                   </children>
-                                                   <VBox.margin>
-                                                      <Insets left="15.0" right="15.0" top="-10.0" />
-                                                   </VBox.margin>
-                                                </StackPane>
-                                                <Label fx:id="filmIzlemeOraniLabel" style="-fx-text-fill: white;" text="Filmlerin izlenme oranı: %{sayı}" VBox.vgrow="ALWAYS">
-                                                   <VBox.margin>
-                                                      <Insets left="30.0" top="-5.0" />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <StackPane fx:id="filmOraniArkaPlan" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
-                                                   <VBox.margin>
-                                                      <Insets left="30.0" right="30.0" top="-10.0" />
-                                                   </VBox.margin>
-                                                   <children>
-                                                      <HBox maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #010169; -fx-background-radius: 10;">
-                                                         <children>
-                                                            <Rectangle fx:id="filmIzlemeOraniRectangle" arcHeight="5.0" arcWidth="5.0" fill="#0202e0" height="20.0" stroke="TRANSPARENT" strokeType="INSIDE" width="200.0">
-                                                               <effect>
-                                                                  <DropShadow>
-                                                                     <color>
-                                                                        <Color red="0.007843137718737125" green="0.007843137718737125" blue="0.8784313797950745" />
-                                                                     </color>
-                                                                  </DropShadow>
-                                                               </effect>
-                                                            </Rectangle>
-                                                            <Pane fx:id="filmIzlemeOrani" managed="false" maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #0202e0; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
-                                                               <effect>
-                                                                  <DropShadow>
-                                                                     <color>
-                                                                        <Color red="0.007843137718737125" green="0.007843137718737125" blue="0.8784313797950745" />
-                                                                     </color>
-                                                                  </DropShadow>
-                                                               </effect>
-                                                            </Pane>
-                                                            <Region maxWidth="1.7976931348623157E308" prefHeight="20.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                                                         </children>
-                                                      </HBox>
-                                                   </children>
-                                                </StackPane>
-                                             </children>
-                                          </VBox>
-                                       </children></VBox>
-                                    <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="420.0" spacing="10.0" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #29252b; -fx-border-color: #7711d6; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
-                                       <children>
-                                          <Label alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;" text="Durum Dağılımı" VBox.vgrow="ALWAYS">
-                                             <VBox.margin>
-                                                <Insets top="8.0" />
-                                             </VBox.margin>
-                                          </Label>
-                                          <PieChart fx:id="durumPieChart" labelsVisible="false" legendSide="RIGHT" maxWidth="1.7976931348623157E308" prefHeight="172.0" prefWidth="420.0" VBox.vgrow="ALWAYS">
-                                             <padding>
-                                                <Insets left="15.0" right="15.0" />
-                                             </padding></PieChart>
-                                       </children></VBox>
-                                 </children>
+                              <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="230.0" prefWidth="420.0" spacing="10.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
                                  <padding>
-                                    <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
+                                    <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
                                  </padding>
-                                 <VBox.margin>
-                                    <Insets top="15.0" />
-                                 </VBox.margin>
-                              </HBox>
-                              <VBox fx:id="anaSayfaIzlemeyeDevamEt" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="222.0" prefWidth="420.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3; -fx-managed: true;" VBox.vgrow="ALWAYS">
-                                 <padding>
-                                    <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
-                                 </padding>
-                                 <VBox.margin>
-                                    <Insets bottom="15.0" left="15.0" right="30.0" />
-                                 </VBox.margin>
                                  <children>
-                                    <Label style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;" text="İzlemeye Devam Et" />
-                                    <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="ALWAYS">
-                                       <padding>
-                                          <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
-                                       </padding>
+                                    <Label fx:id="toplamIcerikLabel" maxWidth="1.7976931348623157E308" alignment="CENTER" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="İzleme Listenizde 0 İçerik Var" />
+                                    <VBox maxWidth="1.7976931348623157E308" spacing="8.0" VBox.vgrow="ALWAYS">
                                        <children>
-                                          <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="5.0" style="-fx-border-color: #272329; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
-                                             <padding>
-                                                <Insets bottom="3.0" left="3.0" right="3.0" top="5.0" />
-                                             </padding>
-                                             <children>
-                                                <ImageView fx:id="izlemeyeDevamEt1" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                                   <VBox.margin>
-                                                      <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                                   </VBox.margin></ImageView>
-                                             </children>
-                                          </VBox>
-                                          <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="5.0" style="-fx-border-color: #272329; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
-                                             <padding>
-                                                <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                             </padding>
-                                             <children>
-                                                <ImageView fx:id="izlemeyeDevamEt2" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                                   <VBox.margin>
-                                                      <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                                   </VBox.margin>
-                                                </ImageView>
-                                             </children>
-                                          </VBox>
-                                          <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="5.0" style="-fx-border-color: #272329; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
-                                             <padding>
-                                                <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                             </padding>
-                                             <children>
-                                                <ImageView fx:id="izlemeyeDevamEt3" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                                   <VBox.margin>
-                                                      <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                                   </VBox.margin></ImageView>
-                                             </children>
-                                          </VBox>
-                                          <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="5.0" style="-fx-border-color: #272329; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
-                                             <padding>
-                                                <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                             </padding>
-                                             <children>
-                                                <ImageView fx:id="izlemeyeDevamEt4" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                                   <VBox.margin>
-                                                      <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                                   </VBox.margin></ImageView>
-                                             </children>
-                                          </VBox>
+                        <Label fx:id="iceriklerinIzlenmeOraniLabel" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white;" text="İçeriklerin İzlenme Oranı: %0">
+                           <VBox.margin>
+                              <Insets left="15.0" />
+                           </VBox.margin>
+                        </Label>
+                        <StackPane fx:id="izlemeOraniArkaPlan" alignment="CENTER_LEFT" maxHeight="20.0" minHeight="20.0" minWidth="0.0" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #591c85; -fx-background-radius: 10;">
+                           <VBox.margin>
+                              <Insets left="15.0" right="15.0" />
+                           </VBox.margin>
+                           <children>
+                              <Rectangle fx:id="izlemeOraniRectangle" arcHeight="20.0" arcWidth="20.0" fill="#9f32ed" height="20.0" managed="false" stroke="TRANSPARENT" strokeType="INSIDE" width="0.0">
+                                 <effect>
+                                    <DropShadow>
+                                       <color>
+                                          <Color red="0.6235" green="0.1961" blue="0.9294" />
+                                       </color>
+                                    </DropShadow>
+                                 </effect>
+                              </Rectangle>
+                           </children>
+                        </StackPane>
+                        <Label fx:id="diziIzlemeOraniLabel" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white;" text="Dizilerin İzlenme Oranı: %0">
+                           <VBox.margin>
+                              <Insets left="15.0" />
+                           </VBox.margin>
+                        </Label>
+                        <StackPane fx:id="diziOraniArkaPlan" alignment="CENTER_LEFT" maxHeight="20.0" minHeight="20.0" minWidth="0.0" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #7d4c02; -fx-background-radius: 10;">
+                           <VBox.margin>
+                              <Insets left="15.0" right="15.0" />
+                           </VBox.margin>
+                           <children>
+                              <Rectangle fx:id="diziIzlemeOraniRectangle" arcHeight="20.0" arcWidth="20.0" fill="#de8704" height="20.0" managed="false" stroke="TRANSPARENT" strokeType="INSIDE" width="0.0">
+                                 <effect>
+                                    <DropShadow>
+                                       <color>
+                                          <Color red="0.8706" green="0.5294" blue="0.0157" />
+                                       </color>
+                                    </DropShadow>
+                                 </effect>
+                              </Rectangle>
+                           </children>
+                        </StackPane>
+                        <Label fx:id="filmIzlemeOraniLabel" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white;" text="Filmlerin İzlenme Oranı: %0">
+                           <VBox.margin>
+                              <Insets left="15.0" />
+                           </VBox.margin>
+                        </Label>
+                        <StackPane fx:id="filmOraniArkaPlan" alignment="CENTER_LEFT" maxHeight="20.0" minHeight="20.0" minWidth="0.0" prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: #010169; -fx-background-radius: 10;">
+                           <VBox.margin>
+                              <Insets left="15.0" right="15.0" />
+                           </VBox.margin>
+                           <children>
+                              <Rectangle fx:id="filmIzlemeOraniRectangle" arcHeight="20.0" arcWidth="20.0" fill="#0202e0" height="20.0" managed="false" stroke="TRANSPARENT" strokeType="INSIDE" width="0.0">
+                                 <effect>
+                                    <DropShadow>
+                                       <color>
+                                          <Color red="0.0078" green="0.0078" blue="0.8784" />
+                                       </color>
+                                    </DropShadow>
+                                 </effect>
+                              </Rectangle>
+                           </children>
+                        </StackPane>
                                        </children>
-                                    </HBox>
+                                    </VBox>
                                  </children>
                               </VBox>
-                              <VBox fx:id="planimFiltrelemeVBox" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="420.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" VBox.vgrow="ALWAYS">
-                                 <VBox.margin>
-                                    <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
-                                 </VBox.margin>
+                              <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="230.0" prefWidth="420.0" spacing="10.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
+                                 <padding>
+                                    <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+                                 </padding>
                                  <children>
-                                    <Label style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;" text="Filtrele" />
-                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
-                                       <children>
-                                          <ComboBox fx:id="siralaComboBox" prefWidth="150.0" promptText="Sırala" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
-                                          <ComboBox fx:id="izlemeDurumuComboBox" prefWidth="150.0" promptText="İzleme Durumu" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
-                                          <ComboBox fx:id="icerikTuruComboBox" prefWidth="150.0" promptText="İçerik Türü" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
-                                       </children>
-                                    </HBox>
+                                    <Label alignment="CENTER" maxWidth="1.7976931348623157E308" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="Tür Dağılımı" />
+                                    <PieChart fx:id="durumPieChart" labelsVisible="false" legendSide="RIGHT" maxWidth="1.7976931348623157E308" prefHeight="172.0" prefWidth="420.0" VBox.vgrow="ALWAYS" />
                                  </children>
-                                 <padding>
-                                    <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox fx:id="filtrelenenSonuclariIcerenVBox" alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #29252b; -fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" VBox.vgrow="ALWAYS">
-                                 <padding>
-                                    <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
-                                 </padding>
-                                 <VBox.margin>
-                                    <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
-                                 </VBox.margin>
                               </VBox>
                            </children>
+                        </HBox>
+                        <VBox fx:id="anaSayfaIzlemeyeDevamEt" alignment="TOP_CENTER" spacing="10.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="İzlemeye Devam Et" />
+                              <HBox alignment="CENTER" spacing="15.0">
+                                 <children>
+                     <VBox alignment="CENTER" minWidth="0.0" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: #7711d6; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
+                        <children>
+                           <ImageView fx:id="izlemeyeDevamEt1" fitHeight="150.0" fitWidth="190.0" pickOnBounds="true" preserveRatio="true" />
+                        </children>
+                     </VBox>
+                     <VBox alignment="CENTER" minWidth="0.0" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: #7711d6; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
+                        <children>
+                           <ImageView fx:id="izlemeyeDevamEt2" fitHeight="150.0" fitWidth="190.0" pickOnBounds="true" preserveRatio="true" />
+                        </children>
+                     </VBox>
+                     <VBox alignment="CENTER" minWidth="0.0" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: #7711d6; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
+                        <children>
+                           <ImageView fx:id="izlemeyeDevamEt3" fitHeight="150.0" fitWidth="190.0" pickOnBounds="true" preserveRatio="true" />
+                        </children>
+                     </VBox>
+                     <VBox alignment="CENTER" minWidth="0.0" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: #7711d6; -fx-border-radius: 10; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
+                        <children>
+                           <ImageView fx:id="izlemeyeDevamEt4" fitHeight="150.0" fitWidth="190.0" pickOnBounds="true" preserveRatio="true" />
+                        </children>
+                     </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
                         </VBox>
-                     </content>
-                  </ScrollPane>
-               </children>
-            </VBox>
-            <HBox fx:id="bildirimHBox" alignment="TOP_CENTER" managed="false" prefHeight="100.0" prefWidth="200.0">
-               <children>
-                  <Label fx:id="bildirimLabel" scaleX="1.6" scaleY="1.5" style="-fx-font-weight: bold;">
-                     <HBox.margin>
-                        <Insets top="40.0" />
-                     </HBox.margin>
-                  </Label>
-               </children>
+
+                        <!-- PLANIM -->
+                        <VBox fx:id="planimFiltrelemeVBox" alignment="TOP_CENTER" managed="false" spacing="10.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" visible="false">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="Filtrele" />
+                              <HBox alignment="CENTER" spacing="15.0">
+                                 <children>
+                                    <ComboBox fx:id="siralaComboBox" prefWidth="200.0" promptText="Sırala" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <ComboBox fx:id="izlemeDurumuComboBox" prefWidth="175.0" promptText="İzleme Durumu" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <ComboBox fx:id="icerikTuruComboBox" prefWidth="175.0" promptText="İçerik Türü" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <Button fx:id="planimKaydetBtn" disable="true" mnemonicParsing="false" onAction="#kaydetTiklandi" style="-fx-background-color: #7711d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Kaydet" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox fx:id="filtrelenenSonuclariIcerenVBox" alignment="TOP_CENTER" managed="false" spacing="12.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" visible="false" VBox.vgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </VBox>
+
+                        <!-- İÇERİK ARA -->
+                        <VBox fx:id="aramaFiltreVBox" alignment="TOP_CENTER" managed="false" spacing="10.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" visible="false">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="İçerik Ara" />
+                              <HBox alignment="CENTER" spacing="15.0">
+                                 <children>
+                                    <TextField fx:id="aramaTextField" prefWidth="300.0" promptText="Film veya dizi adı..." style="-fx-background-color: #38323b; -fx-text-fill: white; -fx-prompt-text-fill: #a1a1aa; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <ComboBox fx:id="aramaTipiComboBox" prefWidth="120.0" promptText="Tür" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <ComboBox fx:id="aramaTuruComboBox" prefWidth="160.0" promptText="İçerik Türü" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <TextField fx:id="aramaSureTextField" prefWidth="190.0" promptText="Ayırabileceğin süre (dk)" style="-fx-background-color: #38323b; -fx-text-fill: white; -fx-prompt-text-fill: #a1a1aa; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <Button mnemonicParsing="false" onAction="#aramayiTemizle" style="-fx-background-color: #7711d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Temizle" />
+                                    <Button fx:id="aramaKaydetBtn" disable="true" mnemonicParsing="false" onAction="#kaydetTiklandi" style="-fx-background-color: #7711d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Kaydet" />
+                                 </children>
+                              </HBox>
+                              <Label fx:id="aramaSonucBilgiLabel" style="-fx-text-fill: #a1a1aa; -fx-font-size: 12px;" text="Süre filtresinde filmlerde toplam süre, dizilerde bölüm süresi karşılaştırılır." />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="aramaSonuclariVBox" alignment="TOP_CENTER" managed="false" spacing="12.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" visible="false" VBox.vgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </VBox>
+
+                        <!-- KATALOG -->
+                        <VBox fx:id="katalogVBox" alignment="TOP_CENTER" managed="false" spacing="12.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" visible="false" VBox.vgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER" spacing="15.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="Katalog" />
+                                    <Button fx:id="katalogKaydetBtn" disable="true" mnemonicParsing="false" onAction="#kaydetTiklandi" style="-fx-background-color: #7711d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Kaydet" />
+                                 </children>
+                              </HBox>
+                              <VBox fx:id="katalogListeVBox" spacing="12.0" />
+                           </children>
+                        </VBox>
+
+                        <!-- ADMIN PANELİ -->
+                        <VBox fx:id="adminPaneliVBox" managed="false" spacing="12.0" style="-fx-background-color: #29252b; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #7711d6; -fx-border-width: 3;" visible="false" VBox.vgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <Label maxWidth="1.7976931348623157E308" alignment="CENTER" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="Admin Paneli" />
+                              <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="Kataloğa İçerik Ekle" />
+                              <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                 <children>
+                                    <ComboBox fx:id="adminTurComboBox" prefWidth="110.0" promptText="Film / Dizi" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <TextField fx:id="adminAdTextField" prefWidth="300.0" promptText="İçerik adı" style="-fx-background-color: #38323b; -fx-text-fill: white; -fx-prompt-text-fill: #a1a1aa; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <ComboBox fx:id="adminIcerikTuruComboBox" prefWidth="160.0" promptText="İçerik Türü" style="-fx-background-color: #38323b; -fx-text-base-color: white; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                 <children>
+                                    <TextField fx:id="adminSureTextField" prefWidth="150.0" promptText="Film süresi (dk)" style="-fx-background-color: #38323b; -fx-text-fill: white; -fx-prompt-text-fill: #a1a1aa; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <TextField fx:id="adminBolumSureTextField" prefWidth="150.0" promptText="Bölüm süresi (dk)" style="-fx-background-color: #38323b; -fx-text-fill: white; -fx-prompt-text-fill: #a1a1aa; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <TextField fx:id="adminBolumSayisiTextField" prefWidth="130.0" promptText="Bölüm sayısı" style="-fx-background-color: #38323b; -fx-text-fill: white; -fx-prompt-text-fill: #a1a1aa; -fx-border-color: #7711d6; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" />
+                                    <Button fx:id="adminEkleBtn" mnemonicParsing="false" onAction="#adminIcerikEkle" style="-fx-background-color: #7711d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Kataloğa Ekle" />
+                                 </children>
+                              </HBox>
+                              <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="Katalog Yönetimi">
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <VBox fx:id="adminKatalogListeVBox" spacing="12.0" />
+                              <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="Kullanıcılar">
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <VBox fx:id="adminKullaniciListeVBox" spacing="8.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+            <HBox fx:id="bildirimHBox" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" mouseTransparent="true" visible="false" StackPane.alignment="TOP_CENTER">
                <StackPane.margin>
                   <Insets top="20.0" />
                </StackPane.margin>
+               <children>
+                  <Label fx:id="bildirimLabel" />
+               </children>
             </HBox>
          </children>
       </StackPane>

@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Locale;
+
 import service.IzlemePlani;
 
 public abstract class Kullanici {
@@ -57,7 +59,7 @@ public abstract class Kullanici {
     public boolean setKullaniciAdi(String kullaniciAdi) {
         if (kullaniciAdi == null || kullaniciAdi.contains(" ") || kullaniciAdi.trim().length() < 4 || kullaniciAdi.trim().length() > 15)
             return false;
-        this.kullaniciAdi = kullaniciAdi.trim();
+        this.kullaniciAdi = kullaniciAdi.trim().toLowerCase(Locale.ENGLISH);
         return true;
     }
 
