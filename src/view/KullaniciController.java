@@ -967,18 +967,29 @@ public class KullaniciController {
         int sure;
         int bolumSure = 0;
         int bolumSayisi = 0;
+        int icerikAdiKarakterSayisi = 0;
         if (dizi) {
             bolumSure = sayiOku(adminBolumSureTextField.getText());
             bolumSayisi = sayiOku(adminBolumSayisiTextField.getText());
+            icerikAdiKarakterSayisi = adminAdTextField.getText().trim().length();
             if (bolumSure <= 0 || bolumSayisi <= 0) {
                 bildirimGoster("Bölüm süresi ve bölüm sayısı 0'dan büyük olmalı.", HATA_RENGI);
+                return;
+            }
+            if (icerikAdiKarakterSayisi > 50) {
+                bildirimGoster("İçerik adı çok uzun (Sınır 50 karakter).", HATA_RENGI);
                 return;
             }
             sure = bolumSure * bolumSayisi;
         } else {
             sure = sayiOku(adminSureTextField.getText());
+            icerikAdiKarakterSayisi = adminAdTextField.getText().trim().length();
             if (sure <= 0) {
                 bildirimGoster("Film süresi 0'dan büyük olmalı.", HATA_RENGI);
+                return;
+            }
+            if (icerikAdiKarakterSayisi > 50) {
+                bildirimGoster("İçerik adı çok uzun (Sınır 50 karakter).", HATA_RENGI);
                 return;
             }
         }
