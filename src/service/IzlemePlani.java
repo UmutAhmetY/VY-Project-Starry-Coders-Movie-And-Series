@@ -27,19 +27,36 @@ public class IzlemePlani {
         return icerikListesi;
     }
 
-    public boolean setIcerikListesi(Icerik[] icerikListesi) {
-        if (icerikListesi == null)
-            return false;
+    
+public boolean setIcerikListesi(Icerik[] yeniIcerikler) {
 
-        this.icerikListesi = icerikListesi;
-        int sayac = 0;
-        for (Icerik icerik : icerikListesi) {
-            if (icerik != null)
-                sayac++;
+    if (yeniIcerikler == null) {
+        return false;}                               /*  Gelen dizinin null olup olmadığını kontrol ediyoruz.
+                                                     Kapasitesi en az 10 olan yeni bir dizi oluşturuyoruz.
+                                                    Gelen dizideki boş olmayan içerikleri yeni dizinin başından itibaren yerleştiriyoruz.
+                                                     this.icerikListesi = yeniDizi; ile izleme planımızın kullandığı diziyi değiştiriyoruz.
+                                                     this.elemanSayisi = sayac; ile aktif içerik sayısını güncelliyoruz.
+                                                     return true; ile işlemin başarılı olduğunu bildiriyoruz.                    */
+
+    Icerik[] yeniDizi =
+            new Icerik[Math.max(10, yeniIcerikler.length)];
+
+    int sayac = 0;
+
+    for (Icerik icerik : yeniIcerikler) {
+
+        if (icerik != null) {
+            yeniDizi[sayac] = icerik;
+            sayac++;
         }
-        this.elemanSayisi = sayac;
-        return true;
     }
+
+    this.icerikListesi = yeniDizi;
+    this.elemanSayisi = sayac;
+
+    return true;
+}
+
 
     public boolean setKullanici(Kullanici kullanici) {
         if (kullanici == null)
@@ -247,7 +264,9 @@ public class IzlemePlani {
 
     private void kapasiteArttir() {
 
-        Icerik[] yeniDizi = new Icerik[icerikListesi.length * 2];
+        int yeniKapasite = Math.max(10, icerikListesi.length * 2);
+
+        Icerik[] yeniDizi = new Icerik[yeniKapasite];
 
         for (int i = 0; i < elemanSayisi; i++) {
             yeniDizi[i] = icerikListesi[i];
