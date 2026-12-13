@@ -56,7 +56,7 @@ public class IzlemePlani {
 
         for (int i = 0; i < elemanSayisi; i++) {
 
-            //aynı içerik varsa eklememek için false döndürüyoruz
+            // aynı içerik varsa eklememek için false döndürüyoruz
             if (icerikListesi[i].getAd().equalsIgnoreCase(icerik.getAd())
                     && icerikListesi[i].getClass() == icerik.getClass()) {
 
@@ -100,7 +100,8 @@ public class IzlemePlani {
 
     public void icerikGuncelle(int id, IzlemeDurumu yeniDurum) {
 
-        //tüm icerik listesini dolaşıyoruz ve aradığımız içerikse izleme durumunu değiştiriyoruz
+        // tüm icerik listesini dolaşıyoruz ve aradığımız içerikse izleme durumunu
+        // değiştiriyoruz
         for (int i = 0; i < elemanSayisi; i++) {
             if (icerikListesi[i].getId() == id) {
 
@@ -117,14 +118,14 @@ public class IzlemePlani {
 
         for (int i = 0; i < elemanSayisi; i++) {
 
-            //burada hem istediğimiz içerik mi ve dizi olup olmadığını kontrol ediyoruz
+            // burada hem istediğimiz içerik mi ve dizi olup olmadığını kontrol ediyoruz
             if (icerikListesi[i].getId() == id && icerikListesi[i] instanceof Dizi) {
 
                 Dizi dizi = (Dizi) icerikListesi[i]; // dizi nesnesine erişebilmek için yeni bir referans oluşturyoruz.
 
-
-                //burda izlenen bölüm değişkenimizi 0 dan küçük ve toplam bölümden az olduğundan emin oluyoruz.
-                if (izlenenBolum >= 0 && izlenenBolum <= dizi.getToplamBolumSayisi()) { 
+                // burda izlenen bölüm değişkenimizi 0 dan küçük ve toplam bölümden az
+                // olduğundan emin oluyoruz.
+                if (izlenenBolum >= 0 && izlenenBolum <= dizi.getToplamBolumSayisi()) {
 
                     dizi.setIzlenenBolumSayisi(izlenenBolum); // izlenen bölümü güncelliyoruz.
 
@@ -136,7 +137,7 @@ public class IzlemePlani {
         }
     }
 
-    public Icerik[] sorgula(String kelime) {
+    public Icerik[] sorgula(String kelime) { // Doğrusal Arama yapıyor
 
         if (kelime == null) {
             return new Icerik[0]; // kelime yazılmazsa boş dizi döndür.
@@ -145,19 +146,19 @@ public class IzlemePlani {
 
         for (int i = 0; i < elemanSayisi; i++) {
 
-            //eğer isim eşleşiyorsa sayaç artırıyoruz
+            // eğer isim eşleşiyorsa sayaç artırıyoruz
             if (icerikListesi[i].getAd().toLowerCase().contains(kelime.toLowerCase())) {
                 bulunanElemanSayisi++;
             }
         }
-        //bulunan eleman sayısı kadar yeni bir dizi oluşturuyoruz
-        Icerik[] bulunanIcerikler = new Icerik[bulunanElemanSayisi]; 
+        // bulunan eleman sayısı kadar yeni bir dizi oluşturuyoruz
+        Icerik[] bulunanIcerikler = new Icerik[bulunanElemanSayisi];
 
         int indeks = 0;
 
         for (int i = 0; i < elemanSayisi; i++) {
 
-            //eşleşen içerikleri yeni diziye kopyalıyoruz
+            // eşleşen içerikleri yeni diziye kopyalıyoruz
             if (icerikListesi[i].getAd().toLowerCase().contains(kelime.toLowerCase())) {
 
                 bulunanIcerikler[indeks] = icerikListesi[i];
@@ -195,7 +196,7 @@ public class IzlemePlani {
             throw new IllegalArgumentException("Geçersiz sıralama kriteri");
         }
 
-        //null elemanlardan kurtulmak için yeni dizi açtık
+        // null elemanlardan kurtulmak için yeni dizi açtık
         Icerik[] sonuc = new Icerik[elemanSayisi];
         int sayac = 0;
         for (int i = 0; i < icerikListesi.length; i++) {
@@ -204,7 +205,7 @@ public class IzlemePlani {
             }
         }
 
-        //yeni diziyi sıralıyoruz
+        // yeni diziyi sıralıyoruz
         for (int i = 1; i < sayac; i++) {
             Icerik secilen = sonuc[i];
             int j = i - 1;
