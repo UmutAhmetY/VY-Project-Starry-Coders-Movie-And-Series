@@ -94,14 +94,13 @@ public class KullaniciController {
         PLAN, KATALOG, ADMIN_KATALOG
     }
 
-    //durum
     private Kullanici kullanici;
     private final DosyaIslemleri dosyaIslemleri = new DosyaIslemleri(ICERIK_DOSYASI);
     private Icerik[] katalog = new Icerik[0];
     private boolean planKaydedilebilir = true;
     private boolean katalogKaydedilebilir = true;
 
-    // Ana sayfa yalnızca kayitloı planı gösterir; plan üzerindeki değişiklikler Kaydete basılana kadar bekler.
+    // Ana sayfa yalnızca kayitloı planı gösterir plan üzerindeki değişiklikler kaydete basılana kadar bekler
     private Icerik[] kayitliPlan = new Icerik[0];
     private boolean degisiklikVar = false;
 

@@ -36,8 +36,12 @@ public abstract class Kullanici {
         this.rol = rol;
     }
 
-    public void setIsim(String isim) {
-        this.isim = isim;
+    public boolean setIsim(String isim) {
+        if (isim ==  null || isim.trim().length() < 3 || isim.trim().length() > 30 || !(isim.matches(("^[a-zA-ZçÇğĞıİöÖşŞüÜ ]+$"))))
+            return false;
+
+        this.isim = isim.trim(); 
+        return true;
     }
 
     public String getKullaniciAdi() {
