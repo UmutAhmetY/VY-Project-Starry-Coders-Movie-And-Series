@@ -1,6 +1,6 @@
 package model;
 
-public class Admin extends Kullanici{
+public class Admin extends Kullanici {
 
     public void girisBilgileriKontrol(String kullaniciAdi, String sifre) {
 
