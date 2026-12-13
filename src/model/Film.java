@@ -6,14 +6,8 @@ public class Film extends Icerik {
         super(id, sure, ad, tur, IzlemeDurumu.IZLENMEDI);
     }
 
-    /*
-     * - Metin karşılaştırıyor örneğin kullanıcı izlendi butonuna bastı metod
-     * izlendi
-     * - kelimesi ile
-     * - izlenmeDurumu içindeki mesaj(kullanıcının bastığı buton) aynı ise %100
-     * değeri
-     * - döndürecektir
-     */
+    // İzleme durumuna göre tamamlanma yüzdesi: IZLENDI ise %100, IZLENIYOR ise %50,
+    // IZLENMEDI ise %0 döner.
 
     @Override
     public double tamamlanmaOraniHesapla() {
