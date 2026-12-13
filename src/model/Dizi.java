@@ -9,9 +9,15 @@ public class Dizi extends Icerik {
     public Dizi(int id, int sure, String ad, IcerikTuru tur, IzlemeDurumu izlemeDurumu, int bolumBasiSure, int izlenenBolumSayisi, int toplamBolumSayisi) {
         super(id, sure, ad, tur, izlemeDurumu);
 
-        setBolumBasiSure(bolumBasiSure);
-        setToplamBolumSayisi(toplamBolumSayisi);
-        setIzlenenBolumSayisi(izlenenBolumSayisi);
+        if (!setBolumBasiSure(bolumBasiSure)) {
+            throw new IllegalArgumentException("Bölüm başı süre 0'dan büyük olmalıdır.");
+        }
+        if (!setToplamBolumSayisi(toplamBolumSayisi)) {
+            throw new IllegalArgumentException("Toplam bölüm sayısı 0'dan büyük olmalıdır.");
+        }
+        if (!setIzlenenBolumSayisi(izlenenBolumSayisi)) {
+            throw new IllegalArgumentException("İzlenen bölüm sayısı negatif olamaz.");
+        }
 
         int hataPayi = sure/20;
         int sureKisitlamasi = (this.toplamBolumSayisi*this.bolumBasiSure) - hataPayi;
