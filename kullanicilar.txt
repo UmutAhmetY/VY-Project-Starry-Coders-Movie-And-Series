@@ -7,3 +7,6 @@ NORMAL;Hasan Adar Yakut;hasanadar;212121
 NORMAL;Absol;nazmimalikov;anahtar67
 NORMAL;Mahmut;mahmut_tumosan;1234qwer
 NORMAL;Göksu Vural;goksuvrl;goksuu27
+NORMAL;Cemal;cemal26;123456
+NORMAL;Deneme 1;deneme1;1234qwer
+NORMAL;Deneme 2;deneme2;1234qwer
