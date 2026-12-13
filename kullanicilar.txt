@@ -1,5 +1,5 @@
 ADMIN;Umut Ahmet Yıldırım;umutahmety;umutahmet1
-ADMIN;Mahmut;mahmut_tumo;1234qwer
+NORMAL;Mahmut;mahmut_tumo;1234qwer
 NORMAL;Samet;sametdlc7;001976
 NORMAL;Hasan Adar Yakut;adaryakut;12345
 NORMAL;Daryakut;hasana;212121

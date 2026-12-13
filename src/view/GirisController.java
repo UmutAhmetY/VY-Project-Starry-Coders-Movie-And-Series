@@ -93,9 +93,11 @@ public class GirisController {
 
         Tooltip tooltip = new Tooltip(
             "Kayıt Şartları:\n"+
-            "- Kullanıcı adı boşluk, türkçe karakter ve özel karakter içeremez.\n"+
+            "- Kullanıcı adı boşluk, büyük harf, türkçe karakter ve özel karakter içeremez.\n"+
             "- Kullanıcı adı benzersiz olmalıdır.\n"+
             "- Kullanıcı adı en az 4, en fazla 15 karakter olmalıdır.\n"+
+            "- İsim en az 3, en fazla 30 karakter olabilir.\n"+
+            "- İsim özel karakter ve sayı içeremez.\n"+
             "- Şifre en az 6 karakter olmalıdır.\n"
         );
 
@@ -223,7 +225,7 @@ public class GirisController {
     private void hesapOlusturTiklandi() {
         
 
-        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) == true && k.setSifre(sifrePasswordField.getText()) == true && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false && kullaniciAdiTextField.getText().matches("^[a-zA-Z0-9_]+$")) {
+        if (k.setKullaniciAdi(kullaniciAdiTextField.getText()) && k.setSifre(sifrePasswordField.getText()) && KullaniciDosyaIslemleri.buKullaniciAdindaBiriVarMi(kullaniciAdiTextField.getText()) == false && kullaniciAdiTextField.getText().matches("^[a-zA-Z0-9_]+$") && k.setIsim(isimTextField.getText())) {
 
             if ((sifreGorunuyorMu == true && sifreTekrariGorunuyorMu == true) && sifreTextField.getText().equals(sifreTekrariTextField.getText()))
                 KullaniciDosyaIslemleri.txtDosyasinaNormalKullaniciKaydet(isimTextField.getText().trim(), kullaniciAdiTextField.getText(), sifreTextField.getText());
