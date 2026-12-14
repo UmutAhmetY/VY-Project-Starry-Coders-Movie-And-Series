@@ -13,6 +13,6 @@ public enum IzlemeDurumu {
 
     @Override // enum sabitini ekranda düzgün göstermek için Stringe çeviriyor
     public String toString() {
-        return gorunenAd;
+        return gorunenAd;// deneme
     }
 }
