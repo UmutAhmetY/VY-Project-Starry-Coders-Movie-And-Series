@@ -34,11 +34,16 @@ public class DosyaIslemleri {
     }
 
     public boolean kayitYap(String sahip, Icerik[] icerikler) {
+        if (sahip == null || sahip.trim().isEmpty()) {
+            return false;
+        }
+        
         if (icerikler == null) {
             return false;
         }
 
         String[] korunanSatirlar = digerSatirlariOku(sahip);
+
         if (korunanSatirlar == null) {
             return false;
         }
