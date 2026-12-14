@@ -15,7 +15,7 @@ public enum IcerikTuru {
         this.gorunenTur = gorunenTur;
     }
 
-    @Override
+    @Override // enum sabitini ekranda düzgün göstermek için Stringe çeviriyor
     public String toString() {
         return gorunenTur;
     }

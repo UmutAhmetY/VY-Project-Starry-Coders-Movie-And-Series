@@ -11,7 +11,7 @@ public enum IzlemeDurumu {
         this.gorunenAd = gorunenAd;
     }
 
-    @Override
+    @Override // enum sabitini ekranda düzgün göstermek için Stringe çeviriyor
     public String toString() {
         return gorunenAd;
     }
