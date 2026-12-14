@@ -61,7 +61,7 @@ public abstract class Kullanici {
     }
 
     public boolean setKullaniciAdi(String kullaniciAdi) {
-        if (kullaniciAdi == null || kullaniciAdi.contains(" ") || kullaniciAdi.contains(";") || kullaniciAdi.trim().length() < 4 || kullaniciAdi.trim().length() > 15)
+        if (kullaniciAdi == null || kullaniciAdi.contains(" ") || kullaniciAdi.trim().length() < 4 || kullaniciAdi.trim().length() > 15 || !(kullaniciAdi.matches("^[a-zA-Z0-9_]+$")))
             return false;
         this.kullaniciAdi = kullaniciAdi.trim().toLowerCase(Locale.ENGLISH);
         return true;
