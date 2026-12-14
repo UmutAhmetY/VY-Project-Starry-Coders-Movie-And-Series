@@ -6,7 +6,8 @@ public class Dizi extends Icerik {
     private int bolumBasiSure;
 
     // Constructor
-    public Dizi(int id, int sure, String ad, IcerikTuru tur, IzlemeDurumu izlemeDurumu, int bolumBasiSure, int izlenenBolumSayisi, int toplamBolumSayisi) {
+    public Dizi(int id, int sure, String ad, IcerikTuru tur, IzlemeDurumu izlemeDurumu, int bolumBasiSure,
+            int izlenenBolumSayisi, int toplamBolumSayisi) {
         super(id, sure, ad, tur, izlemeDurumu);
 
         if (!setBolumBasiSure(bolumBasiSure)) {
@@ -19,9 +20,12 @@ public class Dizi extends Icerik {
             throw new IllegalArgumentException("İzlenen bölüm sayısı negatif olamaz.");
         }
 
-        int hataPayi = sure/20;
-        int sureKisitlamasi = (this.toplamBolumSayisi*this.bolumBasiSure) - hataPayi;
-        int sureKisitlamasi2 = (this.toplamBolumSayisi*this.bolumBasiSure) + hataPayi;
+        // dizilerin özel olarak uzun veya kısa bölümleri varsa diye dizinin toplam
+        // süresini hesaplamak için sürenin 1/10'u kadar
+        // hata payı eklendi.
+        int hataPayi = sure / 10;
+        int sureKisitlamasi = (this.toplamBolumSayisi * this.bolumBasiSure) - hataPayi;
+        int sureKisitlamasi2 = (this.toplamBolumSayisi * this.bolumBasiSure) + hataPayi;
         if (sure < sureKisitlamasi)
             this.sure = sureKisitlamasi;
         if (sure > sureKisitlamasi2)
@@ -31,8 +35,6 @@ public class Dizi extends Icerik {
 
     @Override
     public double tamamlanmaOraniHesapla() {
-        if (toplamBolumSayisi == 0)
-            return 0.0;
         return ((double) izlenenBolumSayisi / toplamBolumSayisi) * 100.0;
     }
 
