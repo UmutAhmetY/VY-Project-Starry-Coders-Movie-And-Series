@@ -109,7 +109,8 @@ public class IcerikFiltre {
                 .replace("ğ", "g")
                 .replace("ü", "u")
                 .replace("ö", "o")
-                .replace("ç", "c");
+                .replace("ç", "c")
+                .replaceAll("\\s+", " ");
     }
 
 }

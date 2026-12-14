@@ -34,11 +34,16 @@ public class DosyaIslemleri {
     }
 
     public boolean kayitYap(String sahip, Icerik[] icerikler) {
+        if (sahip == null || sahip.trim().isEmpty()) {
+            return false;
+        }
+        
         if (icerikler == null) {
             return false;
         }
 
         String[] korunanSatirlar = digerSatirlariOku(sahip);
+
         if (korunanSatirlar == null) {
             return false;
         }
@@ -117,6 +122,56 @@ public class DosyaIslemleri {
 
     public boolean katalogKaydet(Icerik[] icerikler) {
         return kayitYap(KATALOG_SAHIBI, icerikler);
+    }
+
+    // Admin katalogdan bir içerik silince o içerik bütün kullanıcıların planlarından da silinir.
+    // Katalog satırlarına dokunmaz, onları katalogKaydet yönetiyor.
+    public boolean icerigiPlanlardanSil(int id) {
+        File dosya = new File(dosyaYolu);
+        if (!dosya.exists()) {
+            return true;
+        }
+
+        String aranacakId = String.valueOf(id);
+        String[] kalanSatirlar = new String[BASLANGIC_KAPASITESI];
+        int satirSayisi = 0;
+
+        try (BufferedReader okuyucu = new BufferedReader(new FileReader(dosya, StandardCharsets.UTF_8))) {
+            String satir;
+            while ((satir = okuyucu.readLine()) != null) {
+                if (satir.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] parcalar = satir.split(AYIRICI, -1);
+                boolean planSatiriMi = !parcalar[0].trim().equals(KATALOG_SAHIBI);
+                boolean ayniIdMi = parcalar.length > 2 && parcalar[2].trim().equals(aranacakId);
+
+                if (planSatiriMi && ayniIdMi) {
+                    continue; // silinecek satır, kenara koymuyoruz
+                }
+
+                if (satirSayisi == kalanSatirlar.length) {
+                    kalanSatirlar = satirDizisiniBuyut(kalanSatirlar);
+                }
+                kalanSatirlar[satirSayisi] = satir;
+                satirSayisi++;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+
+        try (BufferedWriter yazici = new BufferedWriter(new FileWriter(dosyaYolu, StandardCharsets.UTF_8, false))) {
+            for (int i = 0; i < satirSayisi; i++) {
+                yazici.write(kalanSatirlar[i]);
+                yazici.newLine();
+            }
+            return true;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     private String satiraCevir(String sahip, Icerik icerik) {
