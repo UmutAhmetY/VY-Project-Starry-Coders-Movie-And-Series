@@ -745,7 +745,7 @@ public class KullaniciController {
 
         // filtrele() her çağrıda yeni bir dizi döndürür karıştırmak plandaki sırayı etkilemez
         Icerik[] devamEdilenler = IcerikFiltre.filtrele(kayitliPlan,
-                IcerikTipi.DIZI, IzlemeDurumu.IZLENIYOR, null, null, 0);
+                null, IzlemeDurumu.IZLENIYOR, null, null, 0);
 
         if (devamEdilenler.length > gorseller.length) {
             // Rastgele 4 tanesini öne al (kısmi karıştırma)
