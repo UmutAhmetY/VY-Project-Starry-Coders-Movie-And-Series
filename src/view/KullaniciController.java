@@ -1154,7 +1154,7 @@ public class KullaniciController {
         }
 
         Alert onay = new Alert(Alert.AlertType.CONFIRMATION,
-                "\"" + icerik.getAd() + "\" kataloğdan silinsin mi?\nKullanıcıların planlarındaki kopyalar silinmez.",
+                "\"" + icerik.getAd() + "\" kataloğdan silinsin mi?\nBu içerik bütün kullanıcıların planlarından da silinecek.",
                 ButtonType.YES, ButtonType.NO);
         onay.setTitle("Silme Onayı");
         onay.setHeaderText(null);
@@ -1186,7 +1186,25 @@ public class KullaniciController {
             return;
         }
 
-        bildirimGoster("\"" + icerik.getAd() + "\" kataloğdan silindi.", BASARI_RENGI);
+        // İçerik bütün kullanıcıların planlarından da silinsin
+        boolean planlardanSilindi = dosyaIslemleri.icerigiPlanlardanSil(icerik.getId());
+
+        // Admin'in bellekteki planından da çıkar, yoksa Kaydet'e basınca dosyaya geri yazılır
+        kullanici.getIzlemePlani().icerikSil(icerik.getId());
+
+        // Ana sayfa kayıtlı planı gösterdiği için onu da dosyadan tazele
+        Icerik[] guncelKayitliPlan = dosyaIslemleri.okumaYap(kullanici.getKullaniciAdi());
+        if (guncelKayitliPlan != null) {
+            kayitliPlan = kayitliKopyaOlustur(guncelKayitliPlan);
+        }
+
+        if (!planlardanSilindi) {
+            bildirimGoster("\"" + icerik.getAd() + "\" kataloğdan silindi ama planlardan silinemedi.", UYARI_RENGI);
+            tumunuYenile();
+            return;
+        }
+
+        bildirimGoster("\"" + icerik.getAd() + "\" kataloğdan ve planlardan silindi.", BASARI_RENGI);
         tumunuYenile();
     }
 
