@@ -37,7 +37,7 @@ public abstract class Kullanici {
     }
 
     public boolean setIsim(String isim) {
-        if (isim ==  null || isim.trim().length() < 3 || isim.trim().length() > 30 || !(isim.matches(("^[a-zA-ZçÇğĞıİöÖşŞüÜ ]+$"))))
+        if (isim ==  null || isim.trim().length() < 3 || isim.trim().length() > 30 || !(isim.matches(("^[a-zA-ZçÇğĞıİöÖşŞüÜ; ]+$"))))
             return false;
 
         this.isim = isim.trim(); 
@@ -53,7 +53,7 @@ public abstract class Kullanici {
     }
 
     public boolean setSifre(String sifre) {
-        if (sifre == null || sifre.length() < 6) {
+        if (sifre == null || sifre.contains(";") || sifre.length() < 6) {
             return false;
         }
         this.sifre = sifre;
@@ -61,7 +61,7 @@ public abstract class Kullanici {
     }
 
     public boolean setKullaniciAdi(String kullaniciAdi) {
-        if (kullaniciAdi == null || kullaniciAdi.contains(" ") || kullaniciAdi.trim().length() < 4 || kullaniciAdi.trim().length() > 15)
+        if (kullaniciAdi == null || kullaniciAdi.contains(" ") || kullaniciAdi.trim().length() < 4 || kullaniciAdi.trim().length() > 15 || !(kullaniciAdi.matches("^[a-zA-Z0-9_]+$")))
             return false;
         this.kullaniciAdi = kullaniciAdi.trim().toLowerCase(Locale.ENGLISH);
         return true;
